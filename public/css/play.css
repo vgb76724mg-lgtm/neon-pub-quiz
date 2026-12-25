@@ -235,3 +235,10 @@ body.reduce .nudge-glow { animation: none; box-shadow: 0 0 0 4px #ffc23d, 0 0 18
 .waitvenue { font-size: 16px; }
 .waitvenue.hidden { display: none; }
 @media (max-width: 380px), (max-height: 700px) { .waitvenue { font-size: 14px; padding: 4px 12px; } }
+
+/* Bonnie cartoon visual-pun cards on the phone: as big as fits above the answers, never cropped. Credit: JS47 */
+.picstage picture.puncard { display: flex; align-items: center; justify-content: center; width: 100%; max-width: 100%; min-height: 0; }
+.picstage img.punimg { display: block; width: auto; height: auto; max-width: 100%; max-height: min(34dvh, 290px); object-fit: contain; border-radius: 12px; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 0 14px rgba(255,63,209,.5); background: #120a2a; -webkit-user-drag: none; }
+.picstage.revealpic img.punimg { max-height: min(28dvh, 230px); }
+@media (max-height: 700px) { .picstage img.punimg { max-height: min(32dvh, 220px); } }
+@media (orientation: landscape) and (max-height: 520px) { .picstage img.punimg { max-height: min(46dvh, 200px); } }

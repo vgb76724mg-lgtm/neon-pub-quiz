@@ -119,8 +119,23 @@ export function ballSVG(kind, x, y) {
 }
 
 /** Returns an SVG string for an art key. opts.ball = {x,y} draws the real ball back in (reveal). */
+// Bonnie cartoon visual-pun cards (25 Dec 2026, JS47): original Arcades on Acid mascot scenes, no text in the art.
+export const PUN_CARDS = {
+  pun_bonnie_butterfly: "tp6_butterfly",
+  pun_bonnie_starfish: "tp7_starfish",
+  pun_bonnie_break_the_ice: "tp8_break_the_ice",
+  pun_bonnie_walking_on_eggshells: "tp9_walking_on_eggshells",
+  pun_bonnie_sitting_on_the_fence: "tp10_sitting_on_the_fence",
+  pun_bonnie_under_the_weather: "tp11_under_the_weather",
+};
+function punCard(key) {
+  const f = "/art/puns/" + PUN_CARDS[key];
+  return '<picture class="puncard"><source srcset="' + f + '.webp" type="image/webp"><img class="punimg" src="' + f + '.jpg" width="800" height="600" alt="Bonnie cartoon picture clue" decoding="async" draggable="false"></picture>';
+}
+
 export function artSVG(key, opts = {}) {
   if (!key) return "";
+  if (PUN_CARDS[key]) return punCard(key);
   if (key.startsWith("flag_")) return flag(key.slice(5));
   if (key === "sign_no_entry") return signNoEntry();
   if (key === "sign_give_way") return signGiveWay();

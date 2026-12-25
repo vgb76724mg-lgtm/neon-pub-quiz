@@ -676,8 +676,8 @@
       "id": "tp6",
       "type": "tv_picture",
       "round": "pub",
-      "art": "rebus_butter_fly",
-      "q": "Say what you see: which creature is this picture clue?",
+      "art": "pun_bonnie_butterfly",
+      "q": "Say what you see: what is Bonnie looking at?",
       "options": [
         "Dragonfly",
         "Butterfly",
@@ -685,7 +685,7 @@
         "Bumblebee"
       ],
       "answer": 1,
-      "fact": "A pat of butter plus a fly = butterfly.",
+      "fact": "A stick of butter with butterfly wings = butterfly.",
       "sources": [
         "Original question written for Neon Pub Quiz (JS47)"
       ],
@@ -695,8 +695,8 @@
       "id": "tp7",
       "type": "tv_picture",
       "round": "science",
-      "art": "rebus_star_fish",
-      "q": "Say what you see: which sea creature is this picture clue?",
+      "art": "pun_bonnie_starfish",
+      "q": "Say what you see: what has Bonnie caught?",
       "options": [
         "Starfish",
         "Jellyfish",
@@ -704,7 +704,83 @@
         "Catfish"
       ],
       "answer": 0,
-      "fact": "A star plus a fish = starfish.",
+      "fact": "A star with a fish tail = starfish.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp8",
+      "type": "tv_picture",
+      "round": "pub",
+      "art": "pun_bonnie_break_the_ice",
+      "q": "Say what you see: which phrase is Bonnie acting out?",
+      "options": [
+        "Break the Ice",
+        "Cold Shoulder",
+        "Thin Ice",
+        "Freeze Frame"
+      ],
+      "answer": 0,
+      "fact": "Bonnie smashes a giant block of ice, so the phrase is break the ice.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp9",
+      "type": "tv_picture",
+      "round": "pub",
+      "art": "pun_bonnie_walking_on_eggshells",
+      "q": "Say what you see: which phrase is Bonnie acting out?",
+      "options": [
+        "Good Egg",
+        "Walking on Eggshells",
+        "Egg on Your Face",
+        "Put All Eggs in One Basket"
+      ],
+      "answer": 1,
+      "fact": "Bonnie tiptoes barefoot over giant cracked eggshells, so the phrase is walking on eggshells.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp10",
+      "type": "tv_picture",
+      "round": "pub",
+      "art": "pun_bonnie_sitting_on_the_fence",
+      "q": "Say what you see: which phrase is Bonnie acting out?",
+      "options": [
+        "Over the Moon",
+        "Out of the Woods",
+        "Sitting on the Fence",
+        "Jump the Gun"
+      ],
+      "answer": 2,
+      "fact": "Bonnie sits on top of a garden fence, unable to pick a side, so the phrase is sitting on the fence.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp11",
+      "type": "tv_picture",
+      "round": "pub",
+      "art": "pun_bonnie_under_the_weather",
+      "q": "Say what you see: which phrase is Bonnie acting out?",
+      "options": [
+        "Rain Check",
+        "Under the Weather",
+        "Storm in a Teacup",
+        "Every Cloud"
+      ],
+      "answer": 1,
+      "fact": "Bonnie shivers under her own little rain cloud, so the phrase is under the weather.",
       "sources": [
         "Original question written for Neon Pub Quiz (JS47)"
       ],
@@ -1100,10 +1176,10 @@
       "round": "film",
       "q": "Put these films in order from OLDEST to NEWEST release.",
       "items": [
-        "The Wizard of Oz (1939)",
-        "Jaws (1975)",
-        "Toy Story (1995)",
-        "Titanic (1997)"
+        "The Wizard of Oz",
+        "Jaws",
+        "Toy Story",
+        "Titanic"
       ],
       "orderLabel": "Oldest → Newest",
       "fact": "1939, 1975, then 1995, then 1997.",

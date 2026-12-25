@@ -486,3 +486,27 @@ body.tv .toast { pointer-events: none; }
 @media (max-width: 640px) and (orientation: portrait) {
   .venue-badge { font-size: 18px; text-align: center; }
 }
+
+/* Bonnie cartoon visual-pun cards on the TV: big, crisp, never cropped (object-fit contain). Credit: JS47 */
+.tvstage .artwrap picture.puncard { display: flex; align-items: center; justify-content: center; height: 100%; max-height: 100%; max-width: 100%; min-height: 0; }
+.tvstage .artwrap img.punimg { display: block; height: 100%; width: auto; max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 18px; border: 4px solid rgba(255,255,255,.85); box-shadow: 0 0 22px rgba(255,63,209,.55), 0 8px 24px rgba(0,0,0,.5); background: #120a2a; }
+/* Bonnie cartoon cards get the big share of the TV: answers shrink to compact rows so the cartoon is large and readable. Credit: JS47 */
+#question.punq .tvstage { flex: 1 1 auto; }
+#question.punq .tvans { flex: 0 0 auto; }
+#question.punq .tvans .ans { min-height: 0; padding-top: 8px; padding-bottom: 8px; }
+#question.punq .timerwrap { flex: 0 0 auto; }
+/* Big-screen TV only: Bonnie card on the left, the four answers stacked on the right, so the cartoon is large and readable. Credit: JS47 */
+@media (min-width: 961px) and (min-height: 541px) {
+  #question.punq { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto auto minmax(0, 1fr) auto auto; column-gap: 22px; row-gap: 10px; }
+  #question.punq > .qhead { grid-column: 1 / -1; grid-row: 1; }
+  #question.punq > .qtext { grid-column: 1 / -1; grid-row: 2; }
+  #question.punq > .tvstage { grid-column: 1; grid-row: 3 / 5; min-height: 0; }
+  #question.punq > .tvans { grid-column: 2; grid-row: 3; grid-template-columns: 1fr; grid-auto-rows: minmax(64px, auto); align-content: center; gap: 12px; }
+  #question.punq > .tvans .ans { font-size: 30px; }
+  #question.punq > .timerwrap { grid-column: 2; grid-row: 4; }
+  #question.punq > .fact { grid-column: 1 / -1; grid-row: 5; }
+}
+/* Keep the ✓ CORRECT badge from covering long answer text in the narrower side column. Credit: JS47 */
+@media (min-width: 961px) and (min-height: 541px) {
+  #question.punq > .tvans .ans.right::after { position: static; transform: none; margin-left: auto; flex: none; font-size: 18px; padding: 4px 10px; border-width: 2px; }
+}

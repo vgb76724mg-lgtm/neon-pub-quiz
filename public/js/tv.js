@@ -202,7 +202,8 @@ function renderQuestion() {
     stage.classList.add("col");
     const k2 = "pic" + key;
     if (stage.dataset.key !== k2) { stage.innerHTML = '<div class="artwrap">' + artSVG(q.art) + "</div>"; stage.dataset.key = k2; }
-  } else stage.dataset.key = "";
+    $("question").classList.toggle("punq", String(q.art || "").startsWith("pun_bonnie_"));
+  } else { stage.dataset.key = ""; $("question").classList.remove("punq"); }
   let fact = "";
   if (reveal) {
     if (type === "mcq" || type === "tv_picture") fact = "Answer: " + ["A", "B", "C", "D"][q.answer] + " · " + q.options[q.answer] + (q.fact ? " — " + q.fact : "");
