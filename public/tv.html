@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Pub Quiz — TV</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/tv.css"></head>
+<body class="tv">
+<header class="topbar">
+  <div class="brand neon-mag">NEON PUB QUIZ<small class="neon-cyan" style="text-shadow:none;color:#9ff9ff">ARCADES ON ACID · FREE PLAY</small></div>
+  <div class="spacer"></div>
+  <div id="roomPill" class="pill">ROOM ----</div>
+  <div id="countPill" class="pill">0 / 30 PLAYERS</div>
+  <button id="spk" class="iconbtn" type="button">🔊</button>
+  <button id="gear" class="iconbtn" type="button" aria-label="Settings">⚙️</button>
+  <button id="hostBtn" class="iconbtn" type="button" aria-label="Host controls">🎛️</button>
+</header>
+
+<main id="stage">
+  <!-- LOBBY -->
+  <section id="lobby" class="screen lobby">
+    <div class="lobby-left tube">
+      <div class="scan neon-amber">SCAN TO JOIN</div>
+      <div class="qrbox"><img id="qr" alt="QR code to join on your phone"></div>
+      <div class="orline">or open <b id="joinHost">this site</b>/play and type</div>
+      <div class="roomcode neon-cyan" id="roomBig">----</div>
+      <div class="free">No login · no app · up to 30 phones</div>
+    </div>
+    <div class="lobby-right">
+      <h1 class="neon-mag title">TONIGHT'S QUIZ</h1>
+      <div class="lobby-meta"><span class="badge" id="lobbyQs">20 QUESTIONS</span> <span class="badge" id="lobbySecs">20 SECONDS EACH</span></div>
+      <div class="rounds" id="lobbyRounds"></div>
+      <div class="plist" id="lobbyPlayers"></div>
+      <div class="lobby-actions"><button id="startBtn" class="btn primary big">▶ START QUIZ</button><span class="note" id="lobbyHint">Waiting for players… host can fill house players from 🎛️</span></div>
+    </div>
+  </section>
+
+  <!-- QUESTION / REVEAL -->
+  <section id="question" class="screen qscreen hidden">
+    <div class="qhead">
+      <span class="badge" id="qRound">ROUND</span>
+      <span class="rounddots" id="qDots"></span>
+      <span class="qnum" id="qNum">Question 1 of 20</span>
+      <span class="spacer"></span>
+      <span class="answered" id="qAnswered"></span>
+    </div>
+    <div class="qtext tube-mag" id="qText"></div>
+    <div id="tvStage" class="tvstage hidden"></div>
+    <div class="timerwrap" id="qTimer"><div class="timenum neon-cyan" id="qSecs">20</div><div class="bar"><i id="qBar"></i></div><div class="paused-flag hidden" id="qPaused">PAUSED</div></div>
+    <div class="answers tvans" id="qAnswers"></div>
+    <div class="fact hidden" id="qFact"></div>
+  </section>
+
+  <!-- LEADERBOARD overlay sits inside reveal on right? keep simple: reveal shows answers; leaderboard strip below -->
+  <section id="boardSec" class="screen hidden">
+    <h1 class="neon-amber title" id="boardTitle">LEADERBOARD</h1>
+    <ol class="lb tvlb" id="boardList"></ol>
+  </section>
+
+  <!-- TIEBREAK -->
+  <section id="tie" class="screen tiescreen hidden">
+    <div class="tie-title neon-amber" id="tieTitle">QUICK-FIRE BUZZER TIE-BREAKER</div>
+    <div class="tie-sub" id="tieSub"></div>
+    <div class="contenders" id="tieContenders"></div>
+    <div class="qtext tube-mag hidden" id="tieQ"></div>
+    <div class="answers tvans hidden" id="tieAnswers"></div>
+    <div class="timerwrap" id="tieTimer"><div class="timenum neon-cyan" id="tieSecs"></div><div class="bar"><i id="tieBar"></i></div></div>
+    <div class="tie-result hidden" id="tieResult"></div>
+  </section>
+
+  <!-- WINNER -->
+  <section id="winner" class="screen winscreen hidden">
+    <div class="win-title neon-amber">🏆 WINNER 🏆</div>
+    <div class="champ" id="champ"></div>
+    <div class="podium" id="podium"></div>
+    <div class="win-note" id="winNote"></div>
+  </section>
+</main>
+
+<aside id="hostPanel" class="hostpanel hidden" aria-label="Host controls">
+  <div class="hp-head"><b class="neon-cyan">HOST CONTROLS</b><button class="iconbtn" id="hpClose" type="button">✕</button></div>
+  <div class="row"><button class="btn primary" id="hpStart">▶ Start</button><button class="btn" id="hpPause">⏸ Pause</button><button class="btn" id="hpSkip">⏭ Skip / Next</button><button class="btn" id="hpLobby">↩ Lobby</button></div>
+  <div id="pinBox" class="pinbox">
+    <div class="row"><label for="pinIn">Owner PIN</label><input id="pinIn" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="width:110px"><button class="btn small" id="pinGo">Unlock</button></div>
+  </div>
+  <div id="ownerBox" class="hidden">
+    <div class="row"><label>Questions</label><span class="seg" id="qcSeg"><button data-qc="10">10</button><button data-qc="20">20</button><button data-qc="30">30</button></span></div>
+    <div class="row"><label for="secRange">Seconds per question <b id="secVal">20</b></label><input id="secRange" type="range" min="10" max="30" step="1"></div>
+    <div class="row"><label for="speedTog">Speed bonus</label><input id="speedTog" type="checkbox" style="width:26px;height:26px"></div>
+    <div class="row"><label>House players</label><button class="btn small" id="hpAdd10">+10</button><button class="btn small" id="hpFill">Fill to 30</button><button class="btn small" id="hpClear">Clear house</button></div>
+    <div class="row"><button class="btn amber" id="hpTie">⚡ Test Tie-Breaker</button></div>
+    <div class="row"><label>Asked questions <b id="askedN">0</b> / <b id="bankN">30</b></label><button class="btn small" id="hpResetAsked">↺ Reset asked questions</button></div>
+  </div>
+  <p class="note">Owner dials sit behind the PIN. Fun points only · no cash.</p>
+</aside>
+
+<div id="settings" class="sheet hidden" role="dialog" aria-label="Settings"><div class="card">
+  <h2 class="neon-cyan">TV Settings</h2>
+  <div class="row"><label for="volMaster">Sound volume</label><input id="volMaster" type="range" min="0" max="100"></div>
+  <div class="row"><label for="volTick">Tick volume</label><input id="volTick" type="range" min="0" max="100"></div>
+  <div class="row"><label for="reduceMotion">Reduce motion</label><input id="reduceMotion" type="checkbox" style="width:28px;height:28px"></div>
+  <div class="row"><label>Screen fit</label><span class="seg"><button data-fit="compact">Compact</button><button data-fit="normal">Normal</button><button data-fit="large">Large</button></span></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Done</button></div>
+</div></div>
+<div class="credit">JS47</div>
+<script type="module" src="/js/tv.js"></script>
+</body></html>

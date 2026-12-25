@@ -1,0 +1,27 @@
+{
+  "name": "neon_pub_quiz",
+  "version": "1.0.0",
+  "description": "Arcades on Acid: Neon Pub Quiz Mk 2 \u2014 free-play TV + phone pub quiz (JS47)",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.3.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.66.1",
+    "pngjs": "^7.0.0"
+  },
+  "private": true
+}

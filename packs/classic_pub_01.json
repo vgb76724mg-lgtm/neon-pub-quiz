@@ -1,0 +1,1230 @@
+{
+  "pack": "neon_pub_classic_01",
+  "title": "Neon Pub Quiz — Classic Pack 1 (Mk 2 mixed question types)",
+  "credit": "JS47",
+  "notice": "Original questions written for Arcades on Acid. Free play only: fun points, no cash, no cash-out.",
+  "checkedOn": "2026-12-24",
+  "rounds": [
+    {
+      "id": "gk",
+      "name": "Warm-Up Pot Pourri",
+      "topic": "General Knowledge"
+    },
+    {
+      "id": "music",
+      "name": "Tunes at the Bar",
+      "topic": "Music"
+    },
+    {
+      "id": "film",
+      "name": "Picture House",
+      "topic": "Film & TV"
+    },
+    {
+      "id": "sport",
+      "name": "Terrace & Track",
+      "topic": "Sport"
+    },
+    {
+      "id": "science",
+      "name": "Wild & Wonder",
+      "topic": "Science & Nature"
+    },
+    {
+      "id": "pub",
+      "name": "Grub & Grog",
+      "topic": "Pub & Food/Drink"
+    }
+  ],
+  "questions": [
+    {
+      "id": "gk1",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "How many sides does a hexagon have?",
+      "options": [
+        "Five",
+        "Six",
+        "Seven",
+        "Eight"
+      ],
+      "answer": 1,
+      "fact": "The prefix 'hex' comes from the Greek for six.",
+      "sources": [
+        "https://www.britannica.com/science/hexagon"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "gk2",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What is the capital city of Scotland?",
+      "options": [
+        "Glasgow",
+        "Aberdeen",
+        "Edinburgh",
+        "Dundee"
+      ],
+      "answer": 2,
+      "fact": "Edinburgh has been Scotland's capital since the 15th century.",
+      "sources": [
+        "https://www.britannica.com/place/Edinburgh"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "gk3",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "How many minutes are there in one full day?",
+      "options": [
+        "1,200",
+        "1,440",
+        "1,600",
+        "2,400"
+      ],
+      "answer": 1,
+      "fact": "24 hours × 60 minutes = 1,440 minutes.",
+      "sources": [
+        "https://www.britannica.com/science/day-time"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "gk4",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which is the largest ocean on Earth?",
+      "options": [
+        "Atlantic Ocean",
+        "Indian Ocean",
+        "Arctic Ocean",
+        "Pacific Ocean"
+      ],
+      "answer": 3,
+      "fact": "The Pacific covers about a third of the Earth's surface.",
+      "sources": [
+        "https://www.britannica.com/place/Pacific-Ocean"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "gk5",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What is the currency of the United Kingdom?",
+      "options": [
+        "Euro",
+        "Dollar",
+        "Pound sterling",
+        "Krone"
+      ],
+      "answer": 2,
+      "fact": "Pound sterling is the oldest currency still in continuous use.",
+      "sources": [
+        "https://www.britannica.com/topic/pound-sterling"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "mu1",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "How many strings does a standard violin have?",
+      "options": [
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ],
+      "answer": 1,
+      "fact": "The four strings are tuned G, D, A and E.",
+      "sources": [
+        "https://www.britannica.com/art/violin"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "mu2",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "How many keys are on a standard modern piano?",
+      "options": [
+        "76",
+        "82",
+        "88",
+        "92"
+      ],
+      "answer": 2,
+      "fact": "A standard piano has 52 white keys and 36 black keys.",
+      "sources": [
+        "https://www.classicfm.com/discover-music/instruments/piano/why-88-keys/"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "mu3",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which country's national anthem is \"God Save the King\"?",
+      "options": [
+        "France",
+        "Ireland",
+        "United Kingdom",
+        "Canada"
+      ],
+      "answer": 2,
+      "fact": "The anthem switches between 'King' and 'Queen' with the monarch.",
+      "sources": [
+        "https://www.royal.uk/national-anthem"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "mu4",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "How many members were in the Beatles?",
+      "options": [
+        "Three",
+        "Four",
+        "Five",
+        "Six"
+      ],
+      "answer": 1,
+      "fact": "John, Paul, George and Ringo made up the band.",
+      "sources": [
+        "https://www.britannica.com/topic/the-Beatles"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "mu5",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "What is a piece of music for two performers called?",
+      "options": [
+        "Solo",
+        "Duet",
+        "Trio",
+        "Quartet"
+      ],
+      "answer": 1,
+      "fact": "A trio is for three performers and a quartet for four.",
+      "sources": [
+        "https://www.britannica.com/art/duet-music"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "fi1",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Who directed the 1997 film Titanic?",
+      "options": [
+        "Steven Spielberg",
+        "Ridley Scott",
+        "James Cameron",
+        "Peter Jackson"
+      ],
+      "answer": 2,
+      "fact": "James Cameron also co-wrote the film.",
+      "sources": [
+        "https://www.britannica.com/topic/Titanic-film-by-Cameron"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "fi2",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "In the 1939 film The Wizard of Oz, what colour are Dorothy's slippers?",
+      "options": [
+        "Silver",
+        "Gold",
+        "Ruby",
+        "Emerald"
+      ],
+      "answer": 2,
+      "fact": "In L. Frank Baum's book the slippers are silver; the film made them ruby to show off Technicolor.",
+      "sources": [
+        "https://www.britannica.com/topic/The-Wizard-of-Oz-film-1939"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "fi3",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Who played James Bond in the 1962 film Dr. No?",
+      "options": [
+        "Roger Moore",
+        "Sean Connery",
+        "Pierce Brosnan",
+        "Timothy Dalton"
+      ],
+      "answer": 1,
+      "fact": "Dr. No was the first James Bond film.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dr._No_(film)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "fi4",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "In which year was the first Toy Story film released?",
+      "options": [
+        "1993",
+        "1995",
+        "1997",
+        "1999"
+      ],
+      "answer": 1,
+      "fact": "Toy Story was the first feature film made entirely with computer animation.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Toy_Story"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "fi5",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Who directed the 1975 film Jaws?",
+      "options": [
+        "George Lucas",
+        "Steven Spielberg",
+        "Francis Ford Coppola",
+        "Ridley Scott"
+      ],
+      "answer": 1,
+      "fact": "Jaws is often called the first summer blockbuster.",
+      "sources": [
+        "https://www.britannica.com/topic/Jaws-film-by-Spielberg"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sp1",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many players does one football team have on the pitch at kick-off?",
+      "options": [
+        "Nine",
+        "Ten",
+        "Eleven",
+        "Twelve"
+      ],
+      "answer": 2,
+      "fact": "Each side starts with ten outfield players and a goalkeeper.",
+      "sources": [
+        "https://www.britannica.com/sports/football-soccer"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sp2",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "In tennis, which word is used for a score of zero?",
+      "options": [
+        "Nil",
+        "Duck",
+        "Love",
+        "Blank"
+      ],
+      "answer": 2,
+      "fact": "A score of 40–0 is called 'forty love'.",
+      "sources": [
+        "https://www.britannica.com/sports/tennis"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sp3",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many interlocking rings make up the Olympic symbol?",
+      "options": [
+        "Four",
+        "Five",
+        "Six",
+        "Seven"
+      ],
+      "answer": 1,
+      "fact": "The five rings stand for the five inhabited continents.",
+      "sources": [
+        "https://www.britannica.com/story/what-do-the-olympic-rings-and-flame-represent"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sp4",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "Which city hosted the 2012 Summer Olympics?",
+      "options": [
+        "Paris",
+        "Athens",
+        "Beijing",
+        "London"
+      ],
+      "answer": 3,
+      "fact": "London became the first city to host the modern Summer Olympics three times.",
+      "sources": [
+        "https://www.britannica.com/event/London-2012-Olympic-Games"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sp5",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "What is the official distance of a marathon?",
+      "options": [
+        "21.1 km",
+        "42.195 km",
+        "50 km",
+        "10 km"
+      ],
+      "answer": 1,
+      "fact": "42.195 km is the same as 26 miles and 385 yards.",
+      "sources": [
+        "https://worldathletics.org/"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sc1",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "What is the chemical symbol for gold?",
+      "options": [
+        "Ag",
+        "Au",
+        "Gd",
+        "Go"
+      ],
+      "answer": 1,
+      "fact": "Au comes from 'aurum', the Latin word for gold.",
+      "sources": [
+        "https://www.britannica.com/science/gold-chemical-element"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sc2",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "How many planets are there in our solar system?",
+      "options": [
+        "Seven",
+        "Eight",
+        "Nine",
+        "Ten"
+      ],
+      "answer": 1,
+      "fact": "Pluto was reclassified as a dwarf planet in 2006, leaving eight planets.",
+      "sources": [
+        "https://science.nasa.gov/solar-system/planets/"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sc3",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "Which gas do plants take in from the air for photosynthesis?",
+      "options": [
+        "Oxygen",
+        "Nitrogen",
+        "Carbon dioxide",
+        "Helium"
+      ],
+      "answer": 2,
+      "fact": "Plants release oxygen as a by-product of photosynthesis.",
+      "sources": [
+        "https://www.britannica.com/science/photosynthesis"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sc4",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which of these is the hardest natural substance?",
+      "options": [
+        "Gold",
+        "Iron",
+        "Quartz",
+        "Diamond"
+      ],
+      "answer": 3,
+      "fact": "Diamond scores 10, the top of the Mohs hardness scale.",
+      "sources": [
+        "https://www.britannica.com/science/diamond-mineral"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "sc5",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "How many bones are there in a typical adult human body?",
+      "options": [
+        "186",
+        "206",
+        "226",
+        "256"
+      ],
+      "answer": 1,
+      "fact": "Babies are born with around 300 bones, and some fuse together as they grow.",
+      "sources": [
+        "https://my.clevelandclinic.org/health/body/25176-bones"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "pu1",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "What is the main ingredient in guacamole?",
+      "options": [
+        "Tomato",
+        "Avocado",
+        "Pea",
+        "Cucumber"
+      ],
+      "answer": 1,
+      "fact": "Guacamole comes from the Nahuatl words for avocado and mixture.",
+      "sources": [
+        "https://www.britannica.com/topic/guacamole"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "pu2",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "Which spirit is mixed with tonic water to make a gin and tonic?",
+      "options": [
+        "Vodka",
+        "Rum",
+        "Gin",
+        "Whisky"
+      ],
+      "answer": 2,
+      "fact": "Gin gets its distinctive flavour from juniper berries.",
+      "sources": [
+        "https://www.britannica.com/topic/gin"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "pu3",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "What is the main ingredient in hummus?",
+      "options": [
+        "Lentils",
+        "Chickpeas",
+        "Potatoes",
+        "Rice"
+      ],
+      "answer": 1,
+      "fact": "Hummus is usually blended with tahini, lemon and garlic.",
+      "sources": [
+        "https://www.britannica.com/topic/hummus"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "pu4",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "Cheddar cheese is named after a village in which English county?",
+      "options": [
+        "Devon",
+        "Somerset",
+        "Yorkshire",
+        "Kent"
+      ],
+      "answer": 1,
+      "fact": "The village of Cheddar sits at the foot of the Mendip Hills.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cheddar_cheese"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "pu5",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "A traditional ploughman's lunch is built around which food?",
+      "options": [
+        "Sushi",
+        "Cheese",
+        "Curry",
+        "Pasta"
+      ],
+      "answer": 1,
+      "fact": "A ploughman's is usually cheese, bread and pickle, often with salad.",
+      "sources": [
+        "https://www.britannica.com/topic/ploughmans-lunch"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "tp1",
+      "type": "tv_picture",
+      "round": "gk",
+      "art": "flag_japan",
+      "q": "Which country flies this flag?",
+      "options": [
+        "Japan",
+        "China",
+        "South Korea",
+        "Thailand"
+      ],
+      "answer": 0,
+      "fact": "Japan's flag is a red disc on white.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp2",
+      "type": "tv_picture",
+      "round": "gk",
+      "art": "flag_france",
+      "q": "Which country flies this flag?",
+      "options": [
+        "Italy",
+        "France",
+        "Netherlands",
+        "Ireland"
+      ],
+      "answer": 1,
+      "fact": "The French tricolour has blue, white and red vertical stripes.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp3",
+      "type": "tv_picture",
+      "round": "gk",
+      "art": "flag_italy",
+      "q": "Which country flies this flag?",
+      "options": [
+        "Ireland",
+        "Mexico",
+        "Italy",
+        "Hungary"
+      ],
+      "answer": 2,
+      "fact": "Italy's flag has green, white and red vertical stripes.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp4",
+      "type": "tv_picture",
+      "round": "gk",
+      "art": "sign_no_entry",
+      "q": "What does this UK road sign mean?",
+      "options": [
+        "No entry for vehicles",
+        "No stopping",
+        "One way street",
+        "Give way"
+      ],
+      "answer": 0,
+      "fact": "A red circle with a white horizontal bar means no entry for vehicles.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp5",
+      "type": "tv_picture",
+      "round": "gk",
+      "art": "sign_give_way",
+      "q": "What does this UK road sign mean?",
+      "options": [
+        "Stop",
+        "No overtaking",
+        "Give way",
+        "Road narrows"
+      ],
+      "answer": 2,
+      "fact": "An upside-down triangle with a red border means give way.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp6",
+      "type": "tv_picture",
+      "round": "pub",
+      "art": "rebus_butter_fly",
+      "q": "Say what you see: which creature is this picture clue?",
+      "options": [
+        "Dragonfly",
+        "Butterfly",
+        "Ladybird",
+        "Bumblebee"
+      ],
+      "answer": 1,
+      "fact": "A pat of butter plus a fly = butterfly.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "tp7",
+      "type": "tv_picture",
+      "round": "science",
+      "art": "rebus_star_fish",
+      "q": "Say what you see: which sea creature is this picture clue?",
+      "options": [
+        "Starfish",
+        "Jellyfish",
+        "Swordfish",
+        "Catfish"
+      ],
+      "answer": 0,
+      "fact": "A star plus a fish = starfish.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "wb1",
+      "type": "wheres_ball",
+      "round": "sport",
+      "art": "real_photo_01",
+      "ball": {
+        "x": 46.41,
+        "y": 17.08
+      },
+      "ballKind": "football",
+      "q": "Where's the Ball? The ball is up in the air over the players — tap where it is!",
+      "fact": "The ball was hanging in the air above the players.",
+      "sources": [
+        "Real match photograph, free licence — see public/img/wheres_ball/LICENSES.json"
+      ],
+      "difficulty": "medium",
+      "photo": true,
+      "guessImg": "/img/wheres_ball/guess_01.jpg",
+      "revealImg": "/img/wheres_ball/reveal_01.jpg"
+    },
+    {
+      "id": "wb2",
+      "type": "wheres_ball",
+      "round": "sport",
+      "art": "real_photo_02",
+      "ball": {
+        "x": 38.52,
+        "y": 12.43
+      },
+      "ballKind": "football",
+      "q": "Where's the Ball? Two players are jumping for a header — tap where the ball is!",
+      "fact": "The ball was in the sky, just above the two players jumping for the header.",
+      "sources": [
+        "Real match photograph, free licence — see public/img/wheres_ball/LICENSES.json"
+      ],
+      "difficulty": "medium",
+      "photo": true,
+      "guessImg": "/img/wheres_ball/guess_02.jpg",
+      "revealImg": "/img/wheres_ball/reveal_02.jpg"
+    },
+    {
+      "id": "wb3",
+      "type": "wheres_ball",
+      "round": "sport",
+      "art": "real_photo_03",
+      "ball": {
+        "x": 50.82,
+        "y": 91.67
+      },
+      "ballKind": "football",
+      "q": "Where's the Ball? The ball is rolling on the pitch — tap where it is!",
+      "fact": "The ball was on the grass near the bottom of the picture.",
+      "sources": [
+        "Real match photograph, free licence — see public/img/wheres_ball/LICENSES.json"
+      ],
+      "difficulty": "medium",
+      "photo": true,
+      "guessImg": "/img/wheres_ball/guess_03.jpg",
+      "revealImg": "/img/wheres_ball/reveal_03.jpg"
+    },
+    {
+      "id": "wb4",
+      "type": "wheres_ball",
+      "round": "sport",
+      "art": "real_photo_04",
+      "ball": {
+        "x": 48.67,
+        "y": 87.92
+      },
+      "ballKind": "football",
+      "q": "Where's the Ball? Two players are chasing the ball — tap where it is!",
+      "fact": "The ball was on the grass in front of the two chasing players.",
+      "sources": [
+        "Real match photograph, free licence — see public/img/wheres_ball/LICENSES.json"
+      ],
+      "difficulty": "medium",
+      "photo": true,
+      "guessImg": "/img/wheres_ball/guess_04.jpg",
+      "revealImg": "/img/wheres_ball/reveal_04.jpg"
+    },
+    {
+      "id": "oo1",
+      "type": "odd_one_out",
+      "round": "science",
+      "q": "Odd one out: which animal does NOT lay eggs?",
+      "options": [
+        "Penguin",
+        "Crocodile",
+        "Dolphin",
+        "Ostrich"
+      ],
+      "answer": 2,
+      "why": "Dolphins are mammals and give birth to live young; the others all lay eggs.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "oo2",
+      "type": "odd_one_out",
+      "round": "gk",
+      "q": "Odd one out: which of these is NOT a continent?",
+      "options": [
+        "Africa",
+        "Greenland",
+        "Asia",
+        "Australia"
+      ],
+      "answer": 1,
+      "why": "Greenland is the world's largest island, not a continent.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "oo3",
+      "type": "odd_one_out",
+      "round": "music",
+      "q": "Odd one out: which instrument is NOT in the brass family?",
+      "options": [
+        "Trumpet",
+        "Trombone",
+        "Tuba",
+        "Violin"
+      ],
+      "answer": 3,
+      "why": "The violin is a string instrument played with a bow.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "oo4",
+      "type": "odd_one_out",
+      "round": "pub",
+      "q": "Odd one out: which of these is NOT a citrus fruit?",
+      "options": [
+        "Lemon",
+        "Lime",
+        "Banana",
+        "Orange"
+      ],
+      "answer": 2,
+      "why": "Bananas are not citrus; lemons, limes and oranges are.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "oo5",
+      "type": "odd_one_out",
+      "round": "science",
+      "q": "Odd one out: which shape does NOT belong?",
+      "options": [
+        "Triangle",
+        "Square",
+        "Circle",
+        "Pentagon"
+      ],
+      "icons": [
+        "shape_triangle",
+        "shape_square",
+        "shape_circle",
+        "shape_pentagon"
+      ],
+      "answer": 2,
+      "why": "The circle has no straight sides or corners; the others are polygons.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "oo6",
+      "type": "odd_one_out",
+      "round": "gk",
+      "q": "Odd one out: which one is NOT used to tell the time?",
+      "options": [
+        "Clock",
+        "Watch",
+        "Hourglass",
+        "Compass"
+      ],
+      "icons": [
+        "icon_clock",
+        "icon_watch",
+        "icon_hourglass",
+        "icon_compass"
+      ],
+      "answer": 3,
+      "why": "A compass shows direction, not the time.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cg1",
+      "type": "closest_guess",
+      "round": "film",
+      "q": "In what year was the first Toy Story film released?",
+      "answer": 1995,
+      "min": 1970,
+      "max": 2020,
+      "step": 1,
+      "fact": "Toy Story came out in 1995.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cg2",
+      "type": "closest_guess",
+      "round": "sport",
+      "q": "How many miles is the official marathon distance, to the nearest mile?",
+      "answer": 26,
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "unit": "miles",
+      "fact": "A marathon is 26.2 miles (42.195 km).",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cg3",
+      "type": "closest_guess",
+      "round": "science",
+      "q": "How many bones are there in a typical adult human body?",
+      "answer": 206,
+      "min": 100,
+      "max": 320,
+      "step": 1,
+      "unit": "bones",
+      "fact": "Adults have 206 bones; babies are born with around 300.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cg4",
+      "type": "closest_guess",
+      "round": "gk",
+      "q": "In what year did the Titanic sink?",
+      "answer": 1912,
+      "min": 1850,
+      "max": 1960,
+      "step": 1,
+      "fact": "The Titanic sank on 15 April 1912.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cg5",
+      "type": "closest_guess",
+      "round": "music",
+      "q": "How many keys are there on a standard modern piano?",
+      "answer": 88,
+      "min": 40,
+      "max": 120,
+      "step": 1,
+      "unit": "keys",
+      "fact": "A standard piano has 88 keys: 52 white and 36 black.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "cg6",
+      "type": "closest_guess",
+      "round": "science",
+      "q": "Roughly how many days does the Moon take to orbit the Earth?",
+      "answer": 27,
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "days",
+      "fact": "The Moon orbits the Earth in about 27.3 days.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "po1",
+      "type": "put_in_order",
+      "round": "gk",
+      "q": "Put these UK capital cities in order from NORTH to SOUTH.",
+      "items": [
+        "Edinburgh",
+        "Belfast",
+        "London",
+        "Cardiff"
+      ],
+      "orderLabel": "North → South",
+      "fact": "North to south: Edinburgh, Belfast, London, then Cardiff (just south of London).",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "po2",
+      "type": "put_in_order",
+      "round": "science",
+      "q": "Put these planets in order from SMALLEST to LARGEST.",
+      "items": [
+        "Mercury",
+        "Mars",
+        "Earth",
+        "Jupiter"
+      ],
+      "orderLabel": "Smallest → Largest",
+      "fact": "Mercury is the smallest planet, Jupiter the largest.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "po3",
+      "type": "put_in_order",
+      "round": "gk",
+      "q": "Put these British monarchs in order from EARLIEST to LATEST reign.",
+      "items": [
+        "Henry VIII",
+        "Queen Victoria",
+        "Queen Elizabeth II",
+        "King Charles III"
+      ],
+      "orderLabel": "Earliest → Latest",
+      "fact": "Henry VIII reigned 1509–1547, Victoria 1837–1901, Elizabeth II 1952–2022, Charles III from 2022.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "po4",
+      "type": "put_in_order",
+      "round": "pub",
+      "q": "Put these measures in order from SMALLEST to LARGEST.",
+      "items": [
+        "Teaspoon",
+        "Tablespoon",
+        "Pint",
+        "Gallon"
+      ],
+      "orderLabel": "Smallest → Largest",
+      "fact": "A teaspoon, then a tablespoon, then a pint (20 fl oz), then a gallon (8 pints).",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "po5",
+      "type": "put_in_order",
+      "round": "sport",
+      "q": "Put these race distances in order from SHORTEST to LONGEST.",
+      "items": [
+        "100 metres",
+        "400 metres",
+        "1500 metres",
+        "Marathon"
+      ],
+      "orderLabel": "Shortest → Longest",
+      "fact": "100 m, 400 m, 1500 m, then the marathon at 42,195 m.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "po6",
+      "type": "put_in_order",
+      "round": "film",
+      "q": "Put these films in order from OLDEST to NEWEST release.",
+      "items": [
+        "The Wizard of Oz (1939)",
+        "Jaws (1975)",
+        "Toy Story (1995)",
+        "Titanic (1997)"
+      ],
+      "orderLabel": "Oldest → Newest",
+      "fact": "1939, 1975, then 1995, then 1997.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "difficulty": "medium"
+    }
+  ],
+  "tiebreakers": [
+    {
+      "id": "tb1",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "How many sides does a triangle have?",
+      "options": [
+        "Two",
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "answer": 1,
+      "fact": "A triangle has three sides and three corners."
+    },
+    {
+      "id": "tb2",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What colour do you get when you mix blue and yellow paint?",
+      "options": [
+        "Green",
+        "Purple",
+        "Orange",
+        "Brown"
+      ],
+      "answer": 0,
+      "fact": "Blue and yellow are both primary colours in painting."
+    },
+    {
+      "id": "tb3",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "How many legs does a spider have?",
+      "options": [
+        "Six",
+        "Eight",
+        "Ten",
+        "Twelve"
+      ],
+      "answer": 1,
+      "fact": "Insects have six legs; spiders are arachnids and have eight."
+    },
+    {
+      "id": "tb4",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What is the capital city of France?",
+      "options": [
+        "Lyon",
+        "Marseille",
+        "Paris",
+        "Nice"
+      ],
+      "answer": 2,
+      "fact": "Paris sits on the River Seine."
+    },
+    {
+      "id": "tb5",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "How many hours are there in two full days?",
+      "options": [
+        "24",
+        "36",
+        "48",
+        "72"
+      ],
+      "answer": 2,
+      "fact": "Two days × 24 hours = 48 hours."
+    },
+    {
+      "id": "tb6",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which planet is known as the Red Planet?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Jupiter",
+        "Mercury"
+      ],
+      "answer": 1,
+      "fact": "Mars looks red because of iron oxide (rust) in its soil."
+    },
+    {
+      "id": "tb7",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "How many days are there in a leap year?",
+      "options": [
+        "364",
+        "365",
+        "366",
+        "367"
+      ],
+      "answer": 2,
+      "fact": "A leap year adds 29 February."
+    },
+    {
+      "id": "tb8",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "Which drink is made from fermented grapes?",
+      "options": [
+        "Beer",
+        "Wine",
+        "Cider",
+        "Perry"
+      ],
+      "answer": 1,
+      "fact": "Cider is made from apples and perry from pears."
+    }
+  ]
+}

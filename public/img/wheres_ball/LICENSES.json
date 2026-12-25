@@ -1,0 +1,42 @@
+{
+  "note": "Real-photo Where's the Ball? scenes for Neon Pub Quiz. Ball removed on guess images with OpenCV inpainting / grass cloning and matched grain. Shirt sponsor text cleaned where noted. Credit: JS47.",
+  "scenes": [
+    {
+      "id": "wb1",
+      "files": ["guess_01.jpg", "reveal_01.jpg"],
+      "ball": {"x": 46.41, "y": 17.08},
+      "source_page": "https://www.pexels.com/photo/football-players-fighting-over-ball-in-air-20795779/",
+      "photographer": "Davide Gargiulo",
+      "licence": "Pexels License (free to use, commercial use allowed, modification allowed, attribution not required)",
+      "licence_url": "https://www.pexels.com/license/",
+      "edits": "16:9 crop to 1280x720; ball painted out on guess; small shirt sponsor logos Scoiattolo and eva cleaned on both guess and reveal"
+    },
+    {
+      "id": "wb2",
+      "files": ["guess_02.jpg", "reveal_02.jpg"],
+      "ball": {"x": 38.52, "y": 12.43},
+      "source_page": "https://commons.wikimedia.org/wiki/File:Army_fights_until_the_end_in_soccer_championship_(9259740).jpg",
+      "licence": "Public domain",
+      "licence_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "edits": "16:9 crop to 1280x720; ball painted out on guess; ARMY shirt sponsor text cleaned on both guess and reveal"
+    },
+    {
+      "id": "wb3",
+      "files": ["guess_03.jpg", "reveal_03.jpg"],
+      "ball": {"x": 50.82, "y": 91.67},
+      "source_page": "https://commons.wikimedia.org/wiki/File:JejeLalpekhlua.JPG",
+      "licence": "Public domain",
+      "licence_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "edits": "16:9 crop to 1280x720; ball painted out on guess"
+    },
+    {
+      "id": "wb4",
+      "files": ["guess_04.jpg", "reveal_04.jpg"],
+      "ball": {"x": 48.67, "y": 87.92},
+      "source_page": "https://commons.wikimedia.org/wiki/File:George_Washington_Sailors_Play_Soccer_with_Vietnamese_Sailors_(9844503).jpg",
+      "licence": "Public domain",
+      "licence_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "edits": "16:9 bottom crop to 1280x720; ball painted out on guess by grass clone"
+    }
+  ]
+}

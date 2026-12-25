@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neon Pub Quiz — Play</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/play.css"></head>
+<body class="phone">
+<header class="topbar">
+  <div class="brand neon-mag">NEON<br>PUB QUIZ</div>
+  <div class="spacer"></div>
+  
+  <button id="spk" class="iconbtn" type="button">🔊</button>
+  <button id="gear" class="iconbtn" type="button" aria-label="Settings">⚙️</button>
+</header>
+
+<main id="app">
+  <!-- JOIN -->
+  <section id="join" class="pscreen">
+    <h1 class="neon-cyan ptitle">YOUR PLAYER PROFILE</h1>
+    <div class="rules tube" id="quickRules"><b class="neon-amber">Quick rules</b><ol><li>Scan the QR on the TV — no login, no app.</li><li>Answer on your phone: tap A/B/C/D, drop a pin, slide a guess or put 4 in order.</li><li>Quicker and closer answers score more. Fun points only!</li></ol></div>
+    <div id="walletNote" class="note hidden"></div>
+    <label class="lbl" for="nameIn">Your name</label>
+    <input id="nameIn" type="text" maxlength="16" placeholder="e.g. Quizzy Lizzy" autocomplete="nickname">
+    <button type="button" id="ownerTap" class="ownertap">I'm Gav (owner PIN)</button>
+    <div id="ownerPinRow" class="ownerpinrow hidden"><input id="ownerPinIn" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Owner PIN"><button type="button" class="btn small" id="ownerPinGo">Unlock</button></div>
+    <div id="nameHint" class="note hidden"></div>
+    <div class="lbl">Pick your look</div>
+    <div id="avatarPick" class="avpick"></div>
+    <div id="roomRow">
+      <label class="lbl" for="codeIn">Room code (shown on the TV)</label>
+      <input id="codeIn" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:8px;text-align:center">
+    </div>
+    <div id="joinErr" class="err"></div>
+    <button id="joinBtn" class="btn primary wide">JOIN THE QUIZ</button>
+    <div class="divider"><span>or play on your own</span></div>
+    <div class="row" style="justify-content:center"><span class="seg" id="soloCount"><button data-qc="10">10 Qs</button><button data-qc="20" class="on">20 Qs</button><button data-qc="30">30 Qs</button></span></div>
+    <button id="soloBtn" class="btn mag wide">🎯 SOLO QUICK PLAY</button>
+    <button id="soloPubBtn" class="btn amber wide">🍻 SOLO + PUB REGULARS</button>
+    <p class="note center">Free play · fun points only · no cash</p>
+  </section>
+
+  <!-- LOBBY WAIT -->
+  <section id="wait" class="pscreen center hidden">
+    <div id="waitAv"></div>
+    <h1 class="neon-cyan ptitle" id="waitName"></h1>
+    <p class="big">You're in! 🎉</p>
+    <p class="note" id="waitInfo"></p>
+    <p class="big neon-amber">Watch the TV — the quiz starts soon</p>
+    <button id="switchBtn" class="switchlink" type="button">Switch player</button>
+    <button id="soloStart" class="btn primary wide hidden">▶ START QUIZ</button>
+  </section>
+
+  <!-- QUESTION -->
+  <section id="pq" class="pscreen hidden">
+    <div class="phead"><span class="badge" id="pRound"></span><span id="pNum"></span><span class="spacer"></span><span id="pScore" class="pscore"></span></div>
+    <div class="timerwrap" id="pTimer"><div class="timenum neon-cyan" id="pSecs">20</div><div class="bar"><i id="pBar"></i></div><span class="paused-flag hidden" id="pPaused">PAUSED</span></div>
+    <div class="pqtext" id="pText"></div>
+    <div id="eyesTv" class="eyes hidden"><div class="eyes-ico">👀</div><div class="eyes-h">EYES ON THE TV!</div><div class="eyes-s">The picture clue is on the big screen</div></div>
+    <div id="ballStage" class="ballstage hidden"></div>
+    <div class="answers pans" id="pAnswers"></div>
+    <div id="guessBox" class="guessbox hidden">
+      <div class="guessval neon-amber" id="guessVal">—</div>
+      <div class="guessrow"><button type="button" class="nudge" id="guessMinus" aria-label="Minus">−</button><input id="guessSlider" type="range" aria-label="Your guess"><button type="button" class="nudge" id="guessPlus" aria-label="Plus">+</button></div>
+      <div class="guessends"><span id="guessMin"></span><span id="guessMax"></span></div>
+    </div>
+    <div id="orderBox" class="orderbox hidden"><div class="orderlabel neon-amber" id="orderLabel"></div><div class="ordercards" id="orderCards"></div><button type="button" class="btn small" id="orderClear">✖ Clear</button></div>
+    <button id="lockBtn" class="btn primary wide hidden" type="button">🔒 LOCK IN</button>
+    <div class="plock note center" id="pLock"></div>
+  </section>
+
+  <!-- REVEAL -->
+  <section id="pr" class="pscreen hidden">
+    <div id="rVerdict" class="verdict"></div>
+    <div class="note center" id="rAnswer"></div>
+    <div id="rExtra" class="rextra hidden"></div>
+    <div class="myrank tube" id="rRank"></div>
+    <ol class="lb" id="rBoard"></ol>
+  </section>
+
+  <!-- TIEBREAK -->
+  <section id="pt" class="pscreen hidden">
+    <div class="tie-h neon-amber center" id="tHead">TIE-BREAKER</div>
+    <div class="center big" id="tSub"></div>
+    <button id="buzzBtn" class="buzz hidden" type="button">BUZZ<br>IN!</button>
+    <div class="pqtext hidden" id="tText"></div>
+    <div class="answers pans hidden" id="tAnswers"></div>
+    <div class="center note" id="tNote"></div>
+    <div class="timerwrap" id="tTimer"><div class="timenum neon-cyan" id="tSecs"></div><div class="bar"><i id="tBar"></i></div></div>
+  </section>
+
+  <!-- WINNER -->
+  <section id="pw" class="pscreen hidden">
+    <div class="center win-h neon-amber">🏆 WINNER 🏆</div>
+    <div class="wchamp" id="wChamp"></div>
+    <div class="podium pmini" id="wPodium"></div>
+    <div class="myrank tube-amber tube" id="wMine"></div>
+    <button id="againBtn" class="btn primary wide hidden">↩ BACK TO LOBBY</button>
+  </section>
+</main>
+
+<div id="settings" class="sheet hidden" role="dialog" aria-label="Settings"><div class="card">
+  <h2 class="neon-cyan">Settings</h2>
+  <div class="row"><label for="volMaster">Sound volume</label><input id="volMaster" type="range" min="0" max="100"></div>
+  <div class="row"><label for="volTick">Tick volume</label><input id="volTick" type="range" min="0" max="100"></div>
+  <div class="row"><label for="reduceMotion">Reduce motion</label><input id="reduceMotion" type="checkbox" style="width:28px;height:28px"></div>
+  <div class="row"><label>Screen fit</label><span class="seg"><button data-fit="compact">Compact</button><button data-fit="normal">Normal</button><button data-fit="large">Large</button></span></div>
+  <div id="hostTools" class="hidden">
+    <hr style="border-color:rgba(255,255,255,.15)">
+    <h3 class="neon-amber">Host controls</h3>
+    <div class="row"><button class="btn small" id="hPause">⏸ Pause</button><button class="btn small" id="hSkip">⏭ Skip / Next</button></div>
+    <div class="row"><label for="hPin">Owner PIN</label><input id="hPin" class="pin" type="password" inputmode="numeric" maxlength="4" style="width:100px"><button class="btn small" id="hUnlock">Unlock</button></div>
+    <div id="hOwner" class="hidden">
+      <div class="row"><label>Questions</label><span class="seg"><button data-hqc="10">10</button><button data-hqc="20">20</button><button data-hqc="30">30</button></span></div>
+      <div class="row"><label for="hSecs">Seconds <b id="hSecsV">20</b></label><input id="hSecs" type="range" min="10" max="30"></div>
+      <div class="row"><button class="btn small" id="hAdd">+10 house players</button><button class="btn small" id="hFill">Fill to 30</button></div>
+      <div class="row"><button class="btn small amber" id="hTie">⚡ Test Tie-Breaker</button></div>
+      <div class="row"><label>Asked <b id="hAskedN">0</b>/<b id="hBankN">30</b></label><button class="btn small" id="hResetAsked">↺ Reset asked questions</button></div>
+    </div>
+  </div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Done</button></div>
+</div></div>
+<div class="credit">JS47</div>
+<script type="module" src="/js/play.js"></script>
+</body></html>

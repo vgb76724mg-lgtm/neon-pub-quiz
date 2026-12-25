@@ -1,0 +1,294 @@
+// Neon Pub Quiz — TV / host screen. Credit: JS47.
+import * as A from "./audio.js";
+import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet } from "./common.js";
+import { artSVG, iconSVG, pinsSVG } from "./art.js";
+
+const PIN_COLS = ["#ff3fd1", "#2df3ff", "#ffc23d", "#7dff6b", "#ff8a3d", "#b388ff", "#ff5a6e", "#ffffff"];
+function photoPinsHTML(pins) {
+  return (pins || []).map((p, i) => {
+    const col = p.closest ? "#7dff6b" : PIN_COLS[i % PIN_COLS.length];
+    return '<span class="photopin' + (p.closest ? " closest" : "") + '" style="left:' + p.x + '%;top:' + p.y + '%;--pin:' + col + '"></span>';
+  }).join("");
+}
+function photoSceneHTML(q, reveal, pins) {
+  const guess = q.guessImg || "";
+  const rev = q.revealImg || guess;
+  const ring = reveal && q.ball ? '<span class="ballring" style="left:' + q.ball.x + '%;top:' + q.ball.y + '%"></span>' : "";
+  return '<img class="shot guess" src="' + guess + '" alt="">' +
+    '<img class="shot revealshot' + (reveal ? " on" : "") + '" src="' + rev + '" alt="">' +
+    (reveal ? photoPinsHTML(pins) : "") + ring;
+}
+
+
+wireChrome();
+const USED_KEY = "npq.usedQuestionIds";
+let st = null, offset = 0, code = null, joinUrl = "", lastPhase = "", lastTickSec = null, lastQKey = "", ownerOk = false, pin = "";
+
+const sock = connect(onMsg, () => {
+  const want = new URLSearchParams(location.search).get("room") || lsGet("npq.tv.room", null);
+  sock.send({ t: "host", room: want || undefined, usedQuestionIds: lsGet(USED_KEY, []) });
+});
+
+function onMsg(m) {
+  if (m.t === "hosted") {
+    code = m.code; lsSet("npq.tv.room", code);
+    history.replaceState(null, "", "/tv?room=" + code);
+    const lan = (m.lan && m.lan[0]) || location.hostname;
+    const host = /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname) && m.lan && m.lan[0] ? lan + (location.port ? ":" + location.port : "") : location.host;
+    joinUrl = location.protocol + "//" + host + "/play?room=" + code;
+    $("qr").src = "/qr.svg?text=" + encodeURIComponent(joinUrl);
+    $("joinHost").textContent = host;
+    $("roomBig").textContent = code; $("roomPill").textContent = "ROOM " + code;
+    return;
+  }
+  if (m.t === "pinNeeded") { $("pinBox").classList.remove("hidden"); toast("Enter the owner PIN to use host dials"); return; }
+  if (m.t === "pinBad") { toast("Wrong PIN"); return; }
+  if (m.t === "unlocked") { ownerOk = true; $("ownerBox").classList.remove("hidden"); $("pinBox").classList.add("hidden"); return; }
+  if (m.t === "settingsSaved") { ownerOk = true; $("ownerBox").classList.remove("hidden"); $("pinBox").classList.add("hidden"); return; }
+  if (m.t === "askedReset") { lsSet(USED_KEY, []); toast("Asked questions reset — the full bank is back"); return; }
+  if (m.t !== "state") return;
+  offset = m.serverNow - Date.now();
+  st = m;
+  if (Array.isArray(st.usedQuestionIds)) lsSet(USED_KEY, st.usedQuestionIds);
+  render();
+}
+
+function show(id) { ["lobby", "question", "boardSec", "tie", "winner"].forEach(s => $(s).classList.toggle("hidden", s !== id)); }
+
+function roundsHTML(rounds) { return rounds.map(r => "<span>" + esc(r.name) + " · " + esc(r.topic) + "</span>").join(""); }
+
+function render() {
+  $("countPill").textContent = st.playerCount + " / " + st.maxPlayers + " PLAYERS";
+  const phase = st.phase;
+  if (phase === "lobby") {
+    show("lobby");
+    $("lobbyQs").textContent = st.settings.questionCount + " QUESTIONS";
+    $("lobbySecs").textContent = st.settings.seconds + " SECONDS EACH";
+    $("lobbyRounds").innerHTML = roundsHTML(st.rounds);
+    $("lobbyPlayers").innerHTML = st.players.map(p => '<div class="pcard' + (p.isHouse ? " house" : "") + '">' + avatarHTML(p, 54) + '<div class="pn">' + esc(p.name) + "</div>" + (p.isHouse ? "" : "") + "</div>").join("") || '<div class="note" style="grid-column:1/-1;font-size:22px;padding:20px">Players appear here as they scan the QR code.</div>';
+    $("startBtn").disabled = st.playerCount < 1;
+    $("lobbyHint").textContent = st.playerCount ? st.playerCount + " in the room — press START when everyone is in" : "Waiting for players… host can fill house players from 🎛️";
+  } else if (phase === "question" || phase === "reveal") {
+    show("question");
+    renderQuestion();
+  } else if (phase.startsWith("tiebreak")) {
+    show("tie");
+    renderTie();
+  } else if (phase === "finished") {
+    show("winner");
+    renderWinner();
+  }
+  if (phase !== lastPhase) onPhaseChange(lastPhase, phase);
+  lastPhase = phase;
+  syncHost();
+}
+
+function dots(q) {
+  const roundsSeen = [];
+  // show one dot per question, grouped visually — cap at 30
+  let s = "";
+  for (let i = 0; i < q.total; i++) s += '<i class="' + (i < q.index ? "done" : i === q.index ? "now" : "") + '"></i>';
+  return s;
+}
+
+function oddCardsHTML(q) {
+  return '<div class="oocards">' + q.options.map((o, i) => '<button class="ans ' + ["a", "b", "c", "d"][i] + '" data-i="' + i + '" disabled>' + (q.icons ? iconSVG(q.icons[i]) : "") + '<span class="txt">' + esc(o) + "</span></button>").join("") + "</div>";
+}
+
+
+const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk" };
+function applyCategory(el, q) {
+  const cat = q && CAT_BY_ROUND[q.round] ? CAT_BY_ROUND[q.round] : "gk";
+  if (el) el.dataset.category = cat;
+  document.body.dataset.category = cat;
+}
+function renderQuestion() {
+  const q = st.q; if (!q) return;
+  applyCategory($("question"), q);
+  const reveal = st.phase === "reveal";
+  const type = q.type || "mcq";
+  $("qRound").textContent = q.roundName.toUpperCase() + " · " + q.topic.toUpperCase() + (type !== "mcq" ? "  ·  " + q.typeLabel.toUpperCase() : "");
+  $("qDots").innerHTML = dots(q);
+  $("qNum").textContent = "Question " + q.number + " of " + q.total;
+  $("qAnswered").textContent = reveal ? "" : (q.answered + " / " + st.playerCount + " locked in");
+  $("qText").textContent = q.text;
+  const stage = $("tvStage"), ans = $("qAnswers");
+  const key = q.index + "|" + reveal + "|" + type;
+  const choice = type === "mcq" || type === "tv_picture";
+  ans.classList.toggle("hidden", !choice);
+  stage.classList.toggle("hidden", choice);
+  stage.className = "tvstage" + (choice ? " hidden" : "");
+  if (choice) {
+    if (key !== lastQKey || ans.children.length !== 4) { ans.innerHTML = answersHTML(q, { disabled: true }); lastQKey = key; }
+    paintAnswers(ans, q, { reveal });
+  } else if (key !== lastQKey) {
+    lastQKey = key;
+    if (type === "tv_picture") { /* handled above */ }
+    if (type === "odd_one_out") {
+      stage.classList.add("col");
+      stage.innerHTML = oddCardsHTML(q) + '<div class="fact whyline hidden" id="whyLine"></div>';
+      if (reveal) {
+        stage.querySelectorAll(".ans").forEach((b, i) => { if (i === q.answer) b.classList.add("right", "odd"); else b.classList.add("dim"); });
+        const w = stage.querySelector("#whyLine"); w.classList.remove("hidden"); w.textContent = "Odd one out: " + q.options[q.answer] + " — " + (q.why || "");
+      }
+    } else if (type === "wheres_ball") {
+      const pins = reveal ? (q.pins || []) : [];
+      const scene = q.guessImg
+        ? '<div class="scenebox photo' + (reveal ? " revealed" : "") + '">' + photoSceneHTML(q, reveal, pins) + "</div>"
+        : '<div class="scenebox">' + artSVG(q.art, { ball: reveal ? q.ball : null, ballKind: q.ballKind, pins: pinsSVG(pins) }) + "</div>";
+      stage.innerHTML = scene +
+        '<div class="side">' + (reveal ? '<h3 class="neon-lime" style="color:#7dff6b">CLOSEST PINS</h3>' + pins.slice().sort((a, b) => a.dist - b.dist).slice(0, 6).map(p => '<div class="pinrow' + (p.closest ? " closest" : "") + '">' + avatarHTML(p, 30) + "<span>" + esc(p.name) + '</span><span class="pts">+' + p.points + "</span></div>").join("") + '<div class="note">' + pins.length + " pins on the pitch</div>"
+          : '<h3 class="neon-amber">📍 WHERE\'S THE BALL?</h3><div class="lbl">Tap your phone where you think the ball is!</div><div class="eyesnote">' + (q.responded || 0) + " pins dropped so far</div>") + "</div>";
+    } else if (type === "closest_guess") {
+      stage.classList.add("col");
+      if (!reveal) stage.innerHTML = '<div class="lbl neon-cyan">CLOSEST GUESS</div><div class="guessbig neon-amber">?</div><div class="lbl">Slide to your guess on your phone · ' + q.min + " to " + q.max + (q.unit ? " " + q.unit : "") + "</div>";
+      else {
+        const gs = q.guesses || [];
+        stage.innerHTML = '<div class="lbl neon-cyan">THE ANSWER</div><div class="guessbig neon-amber">' + esc(q.answer) + (q.unit ? '<small style="font-size:48px"> ' + esc(q.unit) + "</small>" : "") + "</div>" +
+          '<div class="guesslist">' + gs.slice(0, 14).map(g => '<span class="guesschip' + (g.closest || g.exact ? " closest" : "") + '">' + esc(g.name) + ": " + esc(g.value) + " (+" + g.points + ")</span>").join("") + "</div>";
+      }
+    } else if (type === "put_in_order") {
+      stage.classList.add("col");
+      const list = reveal ? (q.correctItems || []) : q.items;
+      stage.innerHTML = '<div class="lbl neon-amber">' + esc(q.orderLabel) + (reveal ? " — CORRECT ORDER" : " — put these in order on your phone") + "</div>" +
+        '<div class="orderlist' + (reveal ? " reveal" : "") + '">' + list.map((it, i) => '<div class="oi">' + (reveal ? '<span class="n">' + (i + 1) + "</span>" : '<span class="n" style="background:transparent;color:#9ff9ff;border:3px dashed #9ff9ff">?</span>') + "<span>" + esc(it) + "</span></div>").join("") + "</div>";
+    }
+  }
+  if (type === "tv_picture") {
+    stage.classList.remove("hidden");
+    stage.classList.add("col");
+    const k2 = "pic" + key;
+    if (stage.dataset.key !== k2) { stage.innerHTML = '<div class="artwrap">' + artSVG(q.art) + "</div>"; stage.dataset.key = k2; }
+  } else stage.dataset.key = "";
+  let fact = "";
+  if (reveal) {
+    if (type === "mcq" || type === "tv_picture") fact = "Answer: " + ["A", "B", "C", "D"][q.answer] + " · " + q.options[q.answer] + (q.fact ? " — " + q.fact : "");
+    else if (type === "odd_one_out") fact = "";
+    else fact = q.fact || "";
+  }
+  $("qFact").classList.toggle("hidden", !fact);
+  $("qFact").textContent = fact;
+  $("qTimer").style.visibility = reveal ? "hidden" : "visible";
+  if (reveal && st.board) {
+    const top = st.board.slice(0, 5).map(p => p.rank + ". " + esc(p.name) + " " + p.score).join("   ·   ");
+    $("qAnswered").innerHTML = '<span style="color:#ffc23d">TOP:</span> ' + top;
+  }
+}
+
+function renderTie() {
+  const tie = st.tie, q = st.q;
+  const buzzed = tie && tie.buzzedPid;
+  $("tieTitle").textContent = "QUICK-FIRE BUZZER TIE-BREAKER";
+  if (st.phase === "tiebreak" && !buzzed) $("tieSub").textContent = "Level at the top! Tied players: BUZZ IN on your phone — first to buzz answers.";
+  else if (st.phase === "tiebreak" && buzzed) $("tieSub").textContent = tie.buzzedName + " buzzed first! Answering now…";
+  else $("tieSub").textContent = "";
+  const outNames = new Set((tie && tie.out) || []);
+  $("tieContenders").classList.toggle("many", !!tie && tie.contenders.length > 8);
+  $("tieContenders").innerHTML = (tie ? tie.contenders : []).map(p => '<div class="cont' + (buzzed === p.pid ? " buzzed" : "") + (outNames.has(p.name) ? " out" : "") + '">' + avatarHTML(p, tie.contenders.length > 8 ? 40 : 70) + "<div>" + esc(p.name) + "</div><div style=\"font-size:16px;color:#9ff9ff\">" + p.score + " pts</div></div>").join("");
+  const showQ = !!buzzed || st.phase === "tiebreakReveal";
+  $("tieQ").classList.toggle("hidden", !showQ);
+  $("tieAnswers").classList.toggle("hidden", !showQ);
+  if (q && showQ) {
+    $("tieQ").textContent = q.text;
+    if ($("tieAnswers").dataset.key !== q.text + st.phase) { $("tieAnswers").innerHTML = answersHTML(q, { disabled: true }); $("tieAnswers").dataset.key = q.text + st.phase; }
+    const last = tie.history[tie.history.length - 1];
+    paintAnswers($("tieAnswers"), q, { reveal: st.phase === "tiebreakReveal", wrongPick: last && !last.correct ? last.choice : null });
+  }
+  const res = $("tieResult");
+  if (st.phase === "tiebreakReveal") {
+    const last = tie.history[tie.history.length - 1];
+    res.classList.remove("hidden");
+    res.innerHTML = last ? (last.correct ? '<span class="neon-cyan">' + esc(last.name) + " got it right!</span>" : '<span style="color:#ff5a6e">' + esc(last.name) + (last.choice < 0 ? " ran out of time" : " got it wrong") + " — back to the buzzers!</span>") : "";
+  } else res.classList.add("hidden");
+}
+
+function renderWinner() {
+  const w = st.winner; if (!w) return;
+  $("champ").innerHTML = avatarHTML(w, 120) + '<div><div class="cn neon-mag">' + esc(w.name) + '</div><div class="cs">' + w.score + " points" + (w.byTiebreak ? " · won the buzzer tie-breaker" : "") + "</div></div>";
+  const order = [1, 0, 2];
+  $("podium").innerHTML = order.map(i => { const p = w.podium[i]; if (!p) return ""; return '<div class="pod p' + (i + 1) + '">' + avatarHTML(p, i === 0 ? 84 : 66) + '<div class="pnm">' + esc(p.name) + '</div><div class="psc">' + p.score + ' pts</div><div class="blk">' + (i + 1) + "</div></div>"; }).join("");
+  $("winNote").textContent = "Every phone shows its own finishing place · " + w.board.length + " players · fun points only";
+}
+
+function onPhaseChange(prev, phase) {
+  lastTickSec = null;
+  if (phase === "tiebreak") A.buzzOpen();
+  if (phase === "reveal") A.timeUp();
+  if (phase === "finished") { A.fanfare(); confetti(); }
+  if (phase === "tiebreakReveal" && st.tie) {
+    const last = st.tie.history[st.tie.history.length - 1];
+    if (last) (last.correct ? A.correct : A.wrong)();
+  }
+  if (phase !== "finished") clearConfetti();
+}
+
+function confetti() {
+  if (document.body.classList.contains("reduce")) return;
+  clearConfetti();
+  const c = document.createElement("div"); c.className = "confetti"; c.id = "confetti";
+  const cols = ["#ff3fd1", "#2df3ff", "#ffc23d", "#7dff6b", "#fff"];
+  for (let i = 0; i < 90; i++) { const e = document.createElement("i"); e.style.left = Math.random() * 100 + "vw"; e.style.background = cols[i % cols.length]; e.style.animationDuration = 2.5 + Math.random() * 2.5 + "s"; e.style.animationDelay = Math.random() * 1.5 + "s"; c.appendChild(e); }
+  document.body.appendChild(c);
+}
+function clearConfetti() { const c = $("confetti"); if (c) c.remove(); }
+
+// countdown loop + ticks in final 6 seconds
+function loop() {
+  requestAnimationFrame(loop);
+  if (!st) return;
+  const scale = st.timeScale || 1;
+  if (st.phase === "question" && st.q) {
+    const rem = remaining(st, offset) / 1000 / scale;
+    const total = st.q.seconds;
+    $("qSecs").textContent = Math.ceil(rem);
+    $("qBar").style.width = Math.max(0, Math.min(100, rem / total * 100)) + "%";
+    $("qTimer").classList.toggle("urgent", rem <= 6 && rem > 0 && !st.paused);
+    $("qPaused").classList.toggle("hidden", !st.paused);
+    tickCheck(rem);
+  } else if (st.phase === "tiebreak") {
+    const rem = remaining(st, offset) / 1000 / scale;
+    const total = st.tie && st.tie.buzzedPid ? 12 : 15;
+    $("tieSecs").textContent = Math.ceil(rem);
+    $("tieBar").style.width = Math.max(0, Math.min(100, rem / total * 100)) + "%";
+    $("tieTimer").classList.toggle("urgent", rem <= 6 && rem > 0);
+    if (st.tie && st.tie.buzzedPid) tickCheck(rem);
+  }
+}
+function tickCheck(rem) {
+  if (st.paused) return;
+  const s = Math.ceil(rem);
+  if (s <= 6 && s >= 1 && s !== lastTickSec) { lastTickSec = s; A.tick(s); }
+}
+requestAnimationFrame(loop);
+
+// controls
+$("startBtn").onclick = () => { A.unlock(); sock.send({ t: "start" }); };
+$("hostBtn").onclick = () => $("hostPanel").classList.toggle("hidden");
+$("hpClose").onclick = () => $("hostPanel").classList.add("hidden");
+$("hpStart").onclick = () => sock.send({ t: st && st.phase === "finished" ? "lobby" : "start" });
+$("hpPause").onclick = () => sock.send({ t: st && st.paused ? "resume" : "pause" });
+$("hpSkip").onclick = () => sock.send({ t: "skip" });
+$("hpLobby").onclick = () => sock.send({ t: "lobby" });
+function owner(msg) { sock.send(Object.assign({ pin }, msg)); }
+$("pinGo").onclick = () => { pin = $("pinIn").value.trim(); owner({ t: "unlock" }); };
+$("pinIn").addEventListener("keydown", e => { if (e.key === "Enter") $("pinGo").click(); });
+document.querySelectorAll("[data-qc]").forEach(b => b.onclick = () => owner({ t: "settings", questionCount: Number(b.dataset.qc) }));
+$("secRange").onchange = () => owner({ t: "settings", seconds: Number($("secRange").value) });
+$("secRange").oninput = () => { $("secVal").textContent = $("secRange").value; };
+$("speedTog").onchange = () => owner({ t: "settings", speedBonus: $("speedTog").checked });
+$("hpAdd10").onclick = () => owner({ t: "bots", add: 10 });
+$("hpFill").onclick = () => owner({ t: "bots", fill: true });
+$("hpClear").onclick = () => owner({ t: "bots", clear: true });
+$("hpTie").onclick = () => owner({ t: "testTie" });
+$("hpResetAsked").onclick = () => owner({ t: "resetAsked" });
+
+function syncHost() {
+  if (!st) return;
+  document.querySelectorAll("[data-qc]").forEach(b => b.classList.toggle("on", Number(b.dataset.qc) === st.settings.questionCount));
+  if (document.activeElement !== $("secRange")) { $("secRange").value = st.settings.seconds; $("secVal").textContent = st.settings.seconds; }
+  $("speedTog").checked = !!st.settings.speedBonus;
+  $("hpPause").textContent = st.paused ? "▶ Resume" : "⏸ Pause";
+  $("hpStart").textContent = st.phase === "finished" ? "↩ Back to lobby" : "▶ Start";
+  $("askedN").textContent = st.askedCount ?? 0; $("bankN").textContent = st.bankSize ?? 30;
+}
+window.__npq = { get state() { return st; }, get joinUrl() { return joinUrl; } };
