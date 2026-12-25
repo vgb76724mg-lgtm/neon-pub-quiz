@@ -601,3 +601,64 @@ test("real-photo Where's the Ball?: four scenes load and score", async () => {
   host.ws.close(); a.ws.close();
   await shutdown(server);
 });
+
+test("phone payloads carry every TV picture: picture-clue art, odd-one-out icons, Where's the Ball? photos + reveal", async () => {
+  const { server } = createQuizServer({ timeScale: 1 });
+  await new Promise(r => server.listen(0, "127.0.0.1", r));
+  const port = server.address().port;
+  const host = client(port); await host.open;
+  host.send({ t: "host" });
+  const { code } = await host.wait(m => m.t === "hosted");
+  const phone = client(port); await phone.open;
+  phone.send({ t: "join", room: code, name: "Pic Pat" });
+  await phone.wait(m => m.t === "joined");
+  host.send({ t: "settings", questionCount: 30, seconds: 30, pin: "4444" });
+  host.send({ t: "start" });
+  const rm = [...server.__quizRooms.values()][0];
+  const seen = { tv_picture: 0, wheres_ball: 0, odd_icons: 0 };
+  for (let qi = 0; qi < 30; qi++) {
+    let st;
+    try { st = await phone.untilState(s => s.phase === "question" && s.q && s.q.index === qi, 6000); } catch { break; }
+    const Q = rm.questions[qi];
+    if (Q.type === "tv_picture") {
+      assert.ok(Q.art && st.q.art === Q.art, Q.id + " picture art sent to phone");
+      assert.equal(st.q.answer, undefined, "answer not leaked with the picture");
+      seen.tv_picture++;
+    }
+    if (Q.type === "odd_one_out" && Q.icons) { assert.deepEqual(st.q.icons, Q.icons, "odd-one-out icons sent to phone"); seen.odd_icons++; }
+    if (Q.type === "wheres_ball") {
+      assert.equal(st.q.guessImg, Q.guessImg, "guess photo sent to phone");
+      assert.equal(st.q.revealImg, undefined, "reveal photo hidden until reveal");
+      assert.equal(st.q.ball, undefined, "ball position hidden until reveal");
+      phone.send({ t: "answer", x: 20, y: 30, lock: true });
+    } else if (Q.type === "closest_guess") phone.send({ t: "answer", value: Q.answer, lock: true });
+    else if (Q.type === "put_in_order") phone.send(answerFor(Q, true));
+    else phone.send(answerFor(Q, true));
+    await new Promise(r => setTimeout(r, 60));
+    if (rm.phase === "question" && rm.qIndex === qi) host.send({ t: "skip" });
+    let rv;
+    try { rv = await phone.untilState(s => (s.phase === "reveal" && s.q && s.q.index === qi) || s.phase === "finished" || String(s.phase).startsWith("tiebreak"), 6000); } catch { break; }
+    if (rv.phase !== "reveal") break;
+    if (Q.type === "tv_picture") assert.equal(rv.q.art, Q.art, Q.id + " picture art still on phone at reveal");
+    if (Q.type === "wheres_ball") {
+      assert.equal(rv.q.revealImg, Q.revealImg, "reveal photo sent to phone");
+      assert.ok(rv.q.ball && Number.isFinite(rv.q.ball.x), "ball position sent for the ring");
+      assert.ok(Array.isArray(rv.q.pins) && rv.q.pins.some(p => p.pid === phone.you.pid), "player's own pin in reveal");
+      seen.wheres_ball++;
+    }
+    if (seen.tv_picture && seen.wheres_ball && seen.odd_icons) break;
+    if (rm.phase === "reveal") host.send({ t: "skip" });
+  }
+  assert.ok(seen.tv_picture >= 1, "saw a TV picture clue on the phone");
+  assert.ok(seen.wheres_ball >= 1, "saw a Where's the Ball? reveal on the phone");
+  assert.ok(seen.odd_icons >= 1, "saw odd-one-out icons on the phone");
+  const html = fs.readFileSync(new URL("../public/play.html", import.meta.url), "utf8");
+  const js = fs.readFileSync(new URL("../public/js/play.js", import.meta.url), "utf8");
+  assert.ok(html.includes('id="picStage"') && !html.includes("EYES ON THE TV"));
+  assert.ok(js.includes('type === "tv_picture" && !!q.art'));
+  assert.ok(js.includes("setPointerCapture") && js.includes("requestAnimationFrame"), "pin drag uses pointer capture + animation frames");
+  const css = fs.readFileSync(new URL("../public/css/play.css", import.meta.url), "utf8");
+  assert.ok(css.includes(".ballring") && css.includes(".photopin"), "phone stylesheet draws the ball ring and pins");
+  host.ws.close(); phone.ws.close();
+  await shutdown(server);
+});

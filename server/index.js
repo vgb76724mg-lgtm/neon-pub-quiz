@@ -160,7 +160,12 @@ export function createQuizServer(opts = {}) {
       endsAt: room.paused ? 0 : room.phaseEndsAt, pausedLeft: room.paused ? room.pausedLeft : 0,
       startedAt: room.phaseStartedAt,
       playerCount: room.players.size, humanCount: humans(room).length, houseCount: houses(room).length, maxPlayers: MAX_PLAYERS,
-      players: [...room.players.values()].sort((a, b) => a.joinedAt - b.joinedAt).map(publicPlayer),
+      players: [...room.players.values()].sort((a, b) => a.joinedAt - b.joinedAt).map(p => {
+        const pub = publicPlayer(p);
+        // Stats tab: locked-in tick only (never what they answered).
+        if (room.phase === "question") { const a = p.answer && p.answer.q === room.qIndex ? p.answer : null; pub.locked = !!(a && a.locked); }
+        return pub;
+      }),
       rounds: PACK.rounds,
       usedQuestionIds: [...room.usedQuestionIds], askedCount: room.usedQuestionIds.size, bankSize: PACK.questions.length, recycledLast: room.recycledLast,
     };

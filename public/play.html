@@ -6,6 +6,7 @@
   <div class="brand neon-mag">NEON<br>PUB QUIZ</div>
   <div class="spacer"></div>
   
+  <div id="viewTabs" class="viewtabs hidden" role="tablist" aria-label="Play or Stats"><button type="button" role="tab" data-view="play" class="on">PLAY</button><button type="button" role="tab" data-view="stats">STATS</button></div>
   <button id="spk" class="iconbtn" type="button">🔊</button>
   <button id="gear" class="iconbtn" type="button" aria-label="Settings">⚙️</button>
 </header>
@@ -31,7 +32,7 @@
     <button id="joinBtn" class="btn primary wide">JOIN THE QUIZ</button>
     <div class="divider"><span>or play on your own</span></div>
     <div class="row" style="justify-content:center"><span class="seg" id="soloCount"><button data-qc="10">10 Qs</button><button data-qc="20" class="on">20 Qs</button><button data-qc="30">30 Qs</button></span></div>
-    <button id="soloBtn" class="btn mag wide">🎯 SOLO QUICK PLAY</button>
+    <button id="soloBtn" class="btn mag wide">🎯 PLAY ON THIS PHONE — NO TV NEEDED</button>
     <button id="soloPubBtn" class="btn amber wide">🍻 SOLO + PUB REGULARS</button>
     <p class="note center">Free play · fun points only · no cash</p>
   </section>
@@ -42,9 +43,9 @@
     <h1 class="neon-cyan ptitle" id="waitName"></h1>
     <p class="big">You're in! 🎉</p>
     <p class="note" id="waitInfo"></p>
-    <p class="big neon-amber">Watch the TV — the quiz starts soon</p>
+    <p class="big neon-amber" id="waitHint">Watch the TV — the quiz starts soon</p>
     <button id="switchBtn" class="switchlink" type="button">Switch player</button>
-    <button id="soloStart" class="btn primary wide hidden">▶ START QUIZ</button>
+    <button id="soloStart" class="btn primary wide hidden">▶ START GAME</button>
   </section>
 
   <!-- QUESTION -->
@@ -52,7 +53,7 @@
     <div class="phead"><span class="badge" id="pRound"></span><span id="pNum"></span><span class="spacer"></span><span id="pScore" class="pscore"></span></div>
     <div class="timerwrap" id="pTimer"><div class="timenum neon-cyan" id="pSecs">20</div><div class="bar"><i id="pBar"></i></div><span class="paused-flag hidden" id="pPaused">PAUSED</span></div>
     <div class="pqtext" id="pText"></div>
-    <div id="eyesTv" class="eyes hidden"><div class="eyes-ico">👀</div><div class="eyes-h">EYES ON THE TV!</div><div class="eyes-s">The picture clue is on the big screen</div></div>
+    <div id="picStage" class="picstage hidden" aria-label="Picture clue"></div>
     <div id="ballStage" class="ballstage hidden"></div>
     <div class="answers pans" id="pAnswers"></div>
     <div id="guessBox" class="guessbox hidden">
@@ -116,6 +117,14 @@
   </div>
   <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Done</button></div>
 </div></div>
+<aside id="statsPanel" class="statspanel hidden" aria-label="Stats">
+  <div class="statshead"><b class="neon-cyan">📊 STATS</b><button type="button" class="btn small" id="statsClose">✕ Back to play</button></div>
+  <div class="statssum tube" id="statsSummary"></div>
+  <div class="statsroom"><span id="statsRoom" class="neon-amber"></span><button type="button" class="btn small" id="statsCopy">🔗 Copy invite link</button></div>
+  <div id="statsHost" class="statshost hidden"><button type="button" class="btn small primary" id="statsStart">▶ Start</button><button type="button" class="btn small" id="statsSkip">⏭ Next / Skip</button><button type="button" class="btn small" id="statsLobby">↩ Lobby</button></div>
+  <ol class="lb statslb" id="statsBoard"></ol>
+  <p class="note center statsnote">Swipe right or tap ✕ to get back to answering</p>
+</aside>
 <div class="credit">JS47</div>
 <script type="module" src="/js/play.js"></script>
 </body></html>

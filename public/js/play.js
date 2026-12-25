@@ -5,15 +5,18 @@ import { artSVG, iconSVG, pinsSVG } from "./art.js";
 
 const PIN_COLS = ["#ff3fd1", "#2df3ff", "#ffc23d", "#7dff6b", "#ff8a3d", "#b388ff", "#ff5a6e", "#ffffff"];
 function photoPinsHTML(pins) {
+  const me = you && you.pid;
   return (pins || []).map((p, i) => {
     const col = p.closest ? "#7dff6b" : PIN_COLS[i % PIN_COLS.length];
-    return '<span class="photopin' + (p.closest ? " closest" : "") + '" style="left:' + p.x + '%;top:' + p.y + '%;--pin:' + col + '"></span>';
+    const mine = !!(me && p.pid === me);
+    return (mine ? '<span class="photopin mine" style="left:' + p.x + '%;top:' + p.y + '%"></span>' : "") +
+      '<span class="photopin' + (p.closest ? " closest" : "") + (mine ? " you" : "") + '" style="left:' + p.x + '%;top:' + p.y + '%;--pin:' + col + '"></span>';
   }).join("");
 }
 function photoSceneHTML(q, reveal, pins) {
   const guess = q.guessImg || "";
   const rev = q.revealImg || guess;
-  const ring = reveal && q.ball ? '<span class="ballring" style="left:' + q.ball.x + '%;top:' + q.ball.y + '%"></span>' : "";
+  const ring = reveal && q.ball ? '<span class="ballring" style="left:' + q.ball.x + '%;top:' + q.ball.y + '%"><b class="balltag' + (q.ball.y < 22 ? " below" : "") + '">⚽ BALL</b></span>' : "";
   return '<img class="shot guess" src="' + guess + '" alt="">' +
     '<img class="shot revealshot' + (reveal ? " on" : "") + '" src="' + rev + '" alt="">' +
     (reveal ? photoPinsHTML(pins) : "") + ring;
@@ -175,6 +178,7 @@ function render() {
     $("waitName").textContent = you ? you.name : "";
     $("waitInfo").textContent = "Room " + st.code + " · " + st.playerCount + " of " + st.maxPlayers + " players · " + st.settings.questionCount + " questions";
     $("soloStart").classList.toggle("hidden", !(you && you.isHost));
+    $("waitHint").textContent = (you && you.isHost) ? "No TV needed — tap START GAME when you're ready!" : "You're in! The quiz starts soon";
   } else if (ph === "question") {
     show("pq"); renderQ();
   } else if (ph === "reveal") {
@@ -212,7 +216,14 @@ function renderQ() {
   $("pText").textContent = q.text;
   const locked = !!(you && you.locked);
   const responded = !!(you && you.responded);
-  $("eyesTv").classList.toggle("hidden", type !== "tv_picture");
+  const pic = $("picStage");
+  const showPic = type === "tv_picture" && !!q.art;
+  pic.classList.toggle("hidden", !showPic);
+  $("pq").classList.toggle("haspic", showPic);
+  if (showPic) {
+    const pk = "p" + key + "|" + q.art;
+    if (pic.dataset.key !== pk) { pic.innerHTML = artSVG(q.art); pic.dataset.key = pk; }
+  }
   $("ballStage").classList.toggle("hidden", type !== "wheres_ball");
   $("guessBox").classList.toggle("hidden", type !== "closest_guess");
   $("orderBox").classList.toggle("hidden", type !== "put_in_order");
@@ -225,7 +236,7 @@ function renderQ() {
     if (key !== qKey) { $("pAnswers").innerHTML = choiceCardsHTML(q); qKey = key; bindAnswers($("pAnswers"), "answer"); }
     paintAnswers($("pAnswers"), q, { picked: locked ? you.choice : null });
     $("pAnswers").querySelectorAll(".ans").forEach(b => b.disabled = locked);
-    $("pLock").textContent = locked ? "Locked in! Waiting for the others…" : (type === "tv_picture" ? "Look up at the TV, then tap your answer" : type === "odd_one_out" ? "Tap the odd one out" : "Tap your answer — quicker correct answers score more");
+    $("pLock").textContent = locked ? "Locked in! Waiting for the others…" : (type === "tv_picture" ? (q.art ? "Look at the picture, then tap your answer" : "Look at the picture, then tap your answer") : type === "odd_one_out" ? "Tap the odd one out" : "Tap your answer — quicker correct answers score more");
     return;
   }
   if (you && you.response != null) {
@@ -240,7 +251,7 @@ function renderQ() {
   lb.disabled = locked || (type === "wheres_ball" && !draft.pin) || (type === "put_in_order" && draft.order.length < 4) || (type === "closest_guess" && !draft.guessTouched && !responded);
   lb.textContent = locked ? "✓ LOCKED IN" : "🔒 LOCK IN";
   $("pLock").textContent = locked ? "Locked in! Waiting for the others…"
-    : type === "wheres_ball" ? (draft.pin ? "Tap again to move your pin, then LOCK IN" : "Tap the picture where you think the ball is")
+    : type === "wheres_ball" ? (draft.pin ? "Tap or drag to move your pin, then LOCK IN" : "Tap or drag on the picture to where you think the ball is")
     : type === "closest_guess" ? "Slide or nudge to your guess, then LOCK IN"
     : "Tap the items in order 1 → 4 (" + draft.order.length + "/4)";
 }
@@ -260,21 +271,116 @@ function renderBall(q, key, locked) {
     box.dataset.key = key;
   }
   const pin = box.querySelector(".mypin");
+  if (ballDrag && ballDrag.box === box) { pin.classList.toggle("locked", locked); return; }
   pin.classList.toggle("hidden", !draft.pin);
   pin.classList.toggle("locked", locked);
   if (draft.pin) { pin.style.left = draft.pin.x + "%"; pin.style.top = draft.pin.y + "%"; }
-  box.onpointerdown = (e) => {
-    if (locked || (you && you.locked)) return;
-    const r = box.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
-    const y = Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100));
-    draft.pin = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
-    A.unlock();
-    sock.send({ t: "answer", x: draft.pin.x, y: draft.pin.y, lock: false });
-    renderQ();
-  };
+  bindBallDrag(box);
+  box.dataset.locked = locked || (you && you.locked) ? "1" : "";
 }
 
+// Smooth 60fps pin drag: pointer capture + rAF direct positioning, no DOM rebuilds, throttled draft sends.
+let ballDrag = null; // { id, box, rect }
+let ballRAF = 0, ballPending = null;
+let ballLastSent = 0, ballSendTimer = 0;
+const BALL_SEND_MS = 120;
+function ballLocked(box) { return box.dataset.locked === "1" || !!(you && you.locked); }
+function ballPoint(rect, e) {
+  const x = Math.max(0, Math.min(100, (e.clientX - rect.left) / rect.width * 100));
+  const y = Math.max(0, Math.min(100, (e.clientY - rect.top) / rect.height * 100));
+  return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+}
+function paintBallPin() {
+  ballRAF = 0;
+  if (!ballPending) return;
+  const { box, pt } = ballPending; ballPending = null;
+  const pin = box.querySelector(".mypin"); if (!pin) return;
+  pin.classList.remove("hidden");
+  pin.style.left = pt.x + "%";
+  pin.style.top = pt.y + "%";
+}
+function queueBallPin(box, pt) {
+  draft.pin = pt;
+  ballPending = { box, pt };
+  if (!ballRAF) ballRAF = requestAnimationFrame(paintBallPin);
+}
+function sendBallDraft(final) {
+  clearTimeout(ballSendTimer); ballSendTimer = 0;
+  if (!draft.pin) return;
+  ballLastSent = performance.now();
+  sock.send({ t: "answer", x: draft.pin.x, y: draft.pin.y, lock: false });
+  if (final) {
+    const lb = $("lockBtn");
+    if (lb && !(you && you.locked)) { lb.disabled = false; }
+    $("pLock").textContent = "Tap or drag to move your pin, then LOCK IN";
+  }
+}
+function scheduleBallDraft() {
+  const wait = BALL_SEND_MS - (performance.now() - ballLastSent);
+  if (wait <= 0) sendBallDraft(false);
+  else if (!ballSendTimer) ballSendTimer = setTimeout(() => { ballSendTimer = 0; sendBallDraft(false); }, wait);
+}
+function endBallDrag(e, cancelled) {
+  if (!ballDrag || (e && e.pointerId !== ballDrag.id)) return;
+  const { box } = ballDrag;
+  ballDrag = null;
+  box.classList.remove("dragging");
+  try { if (e && box.hasPointerCapture && box.hasPointerCapture(e.pointerId)) box.releasePointerCapture(e.pointerId); } catch {}
+  if (ballRAF) { cancelAnimationFrame(ballRAF); paintBallPin(); }
+  if (!cancelled) sendBallDraft(true); else { clearTimeout(ballSendTimer); ballSendTimer = 0; }
+}
+function bindBallDrag(box) {
+  if (box.dataset.dragBound) return;
+  box.dataset.dragBound = "1";
+  box.addEventListener("pointerdown", (e) => {
+    if (ballLocked(box) || (e.pointerType === "mouse" && e.button !== 0)) return;
+    e.preventDefault();
+    try { box.setPointerCapture(e.pointerId); } catch {}
+    ballDrag = { id: e.pointerId, box, rect: box.getBoundingClientRect() };
+    box.classList.add("dragging");
+    A.unlock();
+    queueBallPin(box, ballPoint(ballDrag.rect, e));
+    scheduleBallDraft();
+  });
+  box.addEventListener("pointermove", (e) => {
+    if (!ballDrag || e.pointerId !== ballDrag.id) return;
+    if (ballLocked(box)) { endBallDrag(e, true); return; }
+    e.preventDefault();
+    // coalesced events: use the latest sample only, paint once per frame
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+    const last = list && list.length ? list[list.length - 1] : e;
+    queueBallPin(box, ballPoint(ballDrag.rect, last));
+    scheduleBallDraft();
+  });
+  box.addEventListener("pointerup", (e) => endBallDrag(e, false));
+  box.addEventListener("pointercancel", (e) => endBallDrag(e, true));
+  box.addEventListener("lostpointercapture", (e) => endBallDrag(e, false));
+  box.addEventListener("dragstart", (e) => e.preventDefault());
+  box.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+
+let guessDragging = false;
+let guessLastSent = 0, guessSendTimer = 0;
+const GUESS_SEND_MS = 120;
+function guessStep() { return (st && st.q && st.q.step) || 1; }
+function paintGuess(q) {
+  const sl = $("guessSlider");
+  const v = draft.guess ?? Number(sl.value);
+  if (!guessDragging && Number(sl.value) !== v) sl.value = v;
+  $("guessVal").innerHTML = esc(v) + (q && q.unit ? "<small>" + esc(q.unit) + "</small>" : "");
+  $("guessVal").style.opacity = draft.guessTouched || (you && you.locked) ? "1" : ".55";
+  sl.style.setProperty("--fill", ((v - Number(sl.min)) / Math.max(1, Number(sl.max) - Number(sl.min)) * 100) + "%");
+}
+function sendGuessDraft(lock = false) {
+  clearTimeout(guessSendTimer); guessSendTimer = 0;
+  guessLastSent = performance.now();
+  sock.send({ t: "answer", value: draft.guess, lock });
+}
+function scheduleGuessDraft() {
+  const wait = GUESS_SEND_MS - (performance.now() - guessLastSent);
+  if (wait <= 0) sendGuessDraft(false);
+  else if (!guessSendTimer) guessSendTimer = setTimeout(() => { guessSendTimer = 0; sendGuessDraft(false); }, wait);
+}
 function renderGuess(q, key, locked) {
   const sl = $("guessSlider");
   if (sl.dataset.key !== key) {
@@ -282,46 +388,97 @@ function renderGuess(q, key, locked) {
     $("guessMin").textContent = q.min + (q.unit ? " " + q.unit : "");
     $("guessMax").textContent = q.max + (q.unit ? " " + q.unit : "");
   }
-  sl.value = draft.guess; sl.disabled = locked;
-  $("guessMinus").disabled = locked; $("guessPlus").disabled = locked;
-  $("guessVal").innerHTML = esc(draft.guess) + (q.unit ? "<small>" + esc(q.unit) + "</small>" : "");
-  $("guessVal").style.opacity = draft.guessTouched || locked ? "1" : ".55";
+  // Never fight the finger: while sliding, incoming state ticks leave the thumb alone.
+  if (!(guessDragging && !locked)) {
+    sl.disabled = locked;
+    $("guessMinus").disabled = locked; $("guessPlus").disabled = locked;
+    paintGuess(q);
+  }
+  if (locked) sl.disabled = true;
 }
-function setGuess(v) {
-  const q = st.q; if (!q || (you && you.locked)) return;
-  draft.guess = Math.max(q.min, Math.min(q.max, Math.round(v)));
+function setGuess(v, { send = true, final = false } = {}) {
+  const q = st && st.q; if (!q || (you && you.locked)) return;
+  const step = q.step || 1;
+  let n = Math.round(Number(v));
+  if (step !== 1) n = q.min + Math.round((n - q.min) / step) * step;
+  draft.guess = Math.max(q.min, Math.min(q.max, n));
   draft.guessTouched = true;
-  sock.send({ t: "answer", value: draft.guess, lock: false });
-  renderQ();
+  paintGuess(q);
+  const lb = $("lockBtn"); if (lb) lb.disabled = false;
+  if (final) sendGuessDraft(false); else if (send) scheduleGuessDraft();
 }
-$("guessSlider").oninput = () => setGuess(Number($("guessSlider").value));
-$("guessMinus").onclick = () => { A.unlock(); setGuess((draft.guess ?? 0) - ((st.q && st.q.step) || 1)); };
-$("guessPlus").onclick = () => { A.unlock(); setGuess((draft.guess ?? 0) + ((st.q && st.q.step) || 1)); };
+{
+  const sl = $("guessSlider");
+  sl.addEventListener("pointerdown", () => { guessDragging = true; A.unlock(); });
+  const release = () => { if (!guessDragging) return; guessDragging = false; if (draft.guessTouched && !(you && you.locked)) sendGuessDraft(false); };
+  sl.addEventListener("pointerup", release);
+  sl.addEventListener("pointercancel", release);
+  sl.addEventListener("change", () => { guessDragging = false; if (draft.guessTouched && !(you && you.locked)) sendGuessDraft(false); });
+  sl.addEventListener("input", () => setGuess(Number(sl.value)));
+  sl.addEventListener("keydown", () => { A.unlock(); });
+}
+// Fine-nudge buttons: tap = 1 step, hold = repeat (accelerates gently).
+function bindNudge(btn, dir) {
+  let holdT = 0, repT = 0, held = false, count = 0;
+  const stop = () => {
+    clearTimeout(holdT); clearInterval(repT); holdT = repT = 0;
+    if (held && draft.guessTouched && !(you && you.locked)) sendGuessDraft(false);
+    held = false;
+  };
+  btn.addEventListener("pointerdown", (e) => {
+    if (btn.disabled || (you && you.locked)) return;
+    e.preventDefault();
+    try { btn.setPointerCapture(e.pointerId); } catch {}
+    A.unlock();
+    held = true; count = 0;
+    setGuess((draft.guess ?? 0) + dir * guessStep(), { send: false });
+    holdT = setTimeout(() => {
+      repT = setInterval(() => {
+        count++;
+        const mult = count > 30 ? 10 : count > 14 ? 5 : 1;
+        setGuess((draft.guess ?? 0) + dir * guessStep() * mult, { send: true });
+      }, 90);
+    }, 380);
+  });
+  btn.addEventListener("pointerup", stop);
+  btn.addEventListener("pointercancel", stop);
+  btn.addEventListener("lostpointercapture", stop);
+  btn.addEventListener("contextmenu", e => e.preventDefault());
+  // keyboard / assistive activation
+  btn.addEventListener("click", (e) => { if (e.detail === 0) { A.unlock(); setGuess((draft.guess ?? 0) + dir * guessStep(), { final: true }); } });
+}
+bindNudge($("guessMinus"), -1);
+bindNudge($("guessPlus"), 1);
 
+let orderSig = "";
 function renderOrder(q, key, locked) {
   $("orderLabel").textContent = q.orderLabel || "";
   const box = $("orderCards");
-  box.innerHTML = q.items.map((it, i) => {
-    const pos = draft.order.indexOf(i);
-    return '<button type="button" class="ocard' + (pos >= 0 ? " picked" : "") + '" data-i="' + i + '"' + (locked ? " disabled" : "") + '><span class="num">' + (pos >= 0 ? pos + 1 : "") + '</span><span>' + esc(it) + "</span></button>";
-  }).join("");
-  box.querySelectorAll(".ocard").forEach(b => b.onclick = () => {
-    if (locked || (you && you.locked)) return;
-    const i = Number(b.dataset.i);
-    const at = draft.order.indexOf(i);
-    if (at >= 0) draft.order.splice(at, 1); else if (draft.order.length < 4) draft.order.push(i);
-    A.unlock();
-    sock.send({ t: "answer", order: draft.order, lock: false });
-    renderQ();
-  });
+  const sig = key + "|" + draft.order.join(",") + "|" + (locked ? 1 : 0);
+  if (sig !== orderSig) {
+    orderSig = sig;
+    box.innerHTML = q.items.map((it, i) => {
+      const pos = draft.order.indexOf(i);
+      return '<button type="button" class="ocard' + (pos >= 0 ? " picked" : "") + '" data-i="' + i + '"' + (locked ? " disabled" : "") + '><span class="num">' + (pos >= 0 ? pos + 1 : "") + '</span><span>' + esc(it) + "</span></button>";
+    }).join("");
+    box.querySelectorAll(".ocard").forEach(b => b.onclick = () => {
+      if (locked || (you && you.locked)) return;
+      const i = Number(b.dataset.i);
+      const at = draft.order.indexOf(i);
+      if (at >= 0) draft.order.splice(at, 1); else if (draft.order.length < 4) draft.order.push(i);
+      A.unlock();
+      sock.send({ t: "answer", order: draft.order, lock: false });
+      renderQ();
+    });
+  }
   $("orderClear").disabled = locked || !draft.order.length;
 }
 $("orderClear").onclick = () => { if (you && you.locked) return; draft.order = []; sock.send({ t: "answer", order: [], lock: false }); renderQ(); };
 $("lockBtn").onclick = () => {
   const type = qtype();
   A.unlock(); A.lockIn();
-  if (type === "wheres_ball" && draft.pin) sock.send({ t: "answer", x: draft.pin.x, y: draft.pin.y, lock: true });
-  if (type === "closest_guess") sock.send({ t: "answer", value: draft.guess, lock: true });
+  if (type === "wheres_ball" && draft.pin) { clearTimeout(ballSendTimer); ballSendTimer = 0; sock.send({ t: "answer", x: draft.pin.x, y: draft.pin.y, lock: true }); }
+  if (type === "closest_guess") { clearTimeout(guessSendTimer); guessSendTimer = 0; draft.guessTouched = true; sock.send({ t: "answer", value: draft.guess, lock: true }); }
   if (type === "put_in_order" && draft.order.length === 4) sock.send({ t: "answer", order: draft.order, lock: true });
 };
 function bindAnswers(box, type) {
@@ -344,6 +501,28 @@ function answerLine(q) {
   if (type === "put_in_order") return "Correct order (" + q.orderLabel + "): " + (q.correctItems || []).map((x, i) => (i + 1) + ". " + x).join("  ");
   return "Answer: " + ["A", "B", "C", "D"][q.answer] + " · " + q.options[q.answer] + (q.why ? " — " + q.why : "");
 }
+// Reveal pins: every pin from the server, plus this phone's own pin if the server list missed it.
+function revealPins(q) {
+  const pins = (q.pins || []).slice();
+  const me = you && you.pid;
+  if (me && !pins.some(p => p.pid === me)) {
+    const v = you && you.last && you.last.value && typeof you.last.value === "object" ? you.last.value
+      : you && you.response && typeof you.response === "object" ? you.response : draft.pin;
+    if (v && Number.isFinite(v.x) && Number.isFinite(v.y)) pins.push({ pid: me, name: you.name, x: v.x, y: v.y, dist: you.last && you.last.dist, points: you.last && you.last.points, closest: !!(you.last && you.last.closest) });
+  }
+  return pins;
+}
+function ballReadoutHTML(q, pins, last) {
+  const me = you && you.pid;
+  const mine = pins.find(p => p.pid === me);
+  let you_ = "";
+  if (mine) {
+    const d = last && last.dist != null ? last.dist : mine.dist;
+    const pts = last ? last.points || 0 : mine.points || 0;
+    you_ = '<span class="br-you"><i class="sw you"></i>Your pin' + (d != null ? " was " + esc(d) + " away" : "") + " · +" + esc(pts) + "</span>";
+  } else you_ = '<span class="br-you"><i class="sw you"></i>You did not drop a pin</span>';
+  return '<div class="ballreadout"><span class="br-ball"><i class="sw ball"></i>The ball was here!</span>' + you_ + "</div>";
+}
 function renderReveal() {
   const q = st.q; if (!q) return;
   applyCategory($("pr"), q);
@@ -359,7 +538,7 @@ function renderReveal() {
   else if (last && (last.choice != null || last.value != null)) { v.textContent = "Not this time"; v.className = "verdict no"; }
   else { v.textContent = "Time's up!"; v.className = "verdict no"; }
   let extra = "";
-  if (last && type === "wheres_ball" && last.dist != null) extra = "  (your pin was " + last.dist + " away)";
+
   if (last && type === "closest_guess" && last.value != null) extra = "  (your guess: " + last.value + ")";
   if (last && type === "put_in_order" && last.hits != null) extra = "  (" + last.hits + " of 4 in the right place)";
   $("rAnswer").textContent = answerLine(q) + extra + (last && last.correct && last.speed ? "  (speed bonus +" + last.speed + (last.streakBonus ? ", streak +" + last.streakBonus : "") + ")" : "");
@@ -369,9 +548,23 @@ function renderReveal() {
     const k = "r" + q.index;
     if (rx.dataset.key !== k) {
       rx.classList.toggle("photo", !!q.guessImg);
-      rx.innerHTML = q.guessImg
-        ? '<div class="scenebox photo revealed">' + photoSceneHTML(q, true, q.pins) + "</div>"
-        : artSVG(q.art, { ball: q.ball, ballKind: q.ballKind, pins: pinsSVG(q.pins) });
+      const pins = revealPins(q);
+      rx.innerHTML = (q.guessImg
+        ? '<div class="scenebox photo revealed">' + photoSceneHTML(q, true, pins) + "</div>"
+        : artSVG(q.art, { ball: q.ball, ballKind: q.ballKind, pins: pinsSVG(pins) })) + ballReadoutHTML(q, pins, last);
+      rx.dataset.key = k;
+    }
+  } else if (type === "tv_picture" && q.art) {
+    rx.classList.remove("hidden");
+    rx.classList.remove("photo");
+    const k = "pic" + q.index;
+    if (rx.dataset.key !== k) { rx.innerHTML = '<div class="picstage revealpic">' + artSVG(q.art) + "</div>"; rx.dataset.key = k; }
+  } else if (type === "odd_one_out" && q.icons) {
+    rx.classList.remove("hidden");
+    rx.classList.remove("photo");
+    const k = "oo" + q.index;
+    if (rx.dataset.key !== k) {
+      rx.innerHTML = '<div class="oocards ooreveal">' + q.options.map((o, i) => '<div class="ans ' + ["a", "b", "c", "d"][i] + (i === q.answer ? " right odd" : " dim") + '">' + iconSVG(q.icons[i]) + '<span class="txt">' + esc(o) + "</span></div>").join("") + "</div>";
       rx.dataset.key = k;
     }
   } else rx.classList.add("hidden");
@@ -476,5 +669,149 @@ $("hAdd").onclick = () => sock.send({ t: "bots", add: 10, pin: hpin });
 $("hFill").onclick = () => sock.send({ t: "bots", fill: true, pin: hpin });
 $("hTie").onclick = () => sock.send({ t: "testTie", pin: hpin });
 $("hResetAsked").onclick = () => sock.send({ t: "resetAsked", pin: hpin });
+
+
+// ---------- Play / Stats tabs + ghosted stats slide-over (all players; host actions if you.isHost). Credit: JS47 ----------
+let statsOpen = false;
+function setStats(open) {
+  statsOpen = !!open && joined;
+  $("statsPanel").classList.toggle("hidden", !statsOpen);
+  document.querySelectorAll("#viewTabs [data-view]").forEach(b => b.classList.toggle("on", (b.dataset.view === "stats") === statsOpen));
+  if (statsOpen) renderStats();
+}
+document.querySelectorAll("#viewTabs [data-view]").forEach(b => b.onclick = () => { A.unlock(); setStats(b.dataset.view === "stats"); });
+$("statsClose").onclick = () => setStats(false);
+function inviteLink() { return location.origin + "/play?room=" + (room || (st && st.code) || ""); }
+$("statsCopy").onclick = async () => {
+  const link = inviteLink();
+  let ok = false;
+  try { await navigator.clipboard.writeText(link); ok = true; } catch {}
+  if (!ok) {
+    try { const ta = document.createElement("textarea"); ta.value = link; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch {}
+  }
+  $("statsCopy").textContent = ok ? "✓ Link copied" : link;
+  setTimeout(() => { $("statsCopy").textContent = "🔗 Copy invite link"; }, 1800);
+};
+$("statsStart").onclick = () => { A.unlock(); sock.send({ t: "start" }); setStats(false); };
+$("statsSkip").onclick = () => { A.unlock(); sock.send({ t: "skip" }); };
+$("statsLobby").onclick = () => { A.unlock(); sock.send({ t: "lobby" }); };
+function renderStats() {
+  if (!st) return;
+  const base = st.board && st.board.length ? st.board : (st.players || []).slice().sort((a, b) => b.score - a.score);
+  const lockedBy = Object.fromEntries((st.players || []).map(p => [p.pid, !!p.locked]));
+  const list = base.map((p, i, arr) => ({ ...p, rank: p.rank || arr.findIndex(x => x.score === p.score) + 1 }));
+  const q = st.q;
+  const inQ = st.phase === "question";
+  const phaseName = st.phase === "lobby" ? "Lobby" : inQ ? "Question" : st.phase === "reveal" ? "Answer reveal" : st.phase.startsWith("tiebreak") ? "Tie-breaker" : st.phase === "finished" ? "Finished" : st.phase;
+  const prog = q && q.number ? "Question " + q.number + " of " + q.total : phaseName;
+  $("statsSummary").innerHTML = "<div><b>" + esc(prog) + "</b> · " + esc(phaseName) + "</div>"
+    + "<div>" + st.playerCount + " player" + (st.playerCount === 1 ? "" : "s") + (st.houseCount ? " (" + st.houseCount + " house)" : "") + (inQ && q ? " · " + (q.answered ?? 0) + " locked in" : "") + "</div>"
+    + (q && q.roundName && q.number ? '<div class="note">' + esc(q.roundName) + (q.typeLabel && q.type !== "mcq" ? " · " + esc(q.typeLabel) : "") + "</div>" : "");
+  $("statsRoom").textContent = st.solo ? "Phone-only game" : "Room " + st.code;
+  $("statsCopy").classList.toggle("hidden", !!st.solo);
+  const host = !!(you && you.isHost);
+  $("statsHost").classList.toggle("hidden", !host);
+  if (host) {
+    $("statsStart").classList.toggle("hidden", !(st.phase === "lobby" || st.phase === "finished"));
+    $("statsSkip").classList.toggle("hidden", st.phase === "lobby" || st.phase === "finished");
+    $("statsLobby").classList.toggle("hidden", st.phase === "lobby");
+  }
+  $("statsBoard").innerHTML = list.map(p => '<li class="' + (you && p.pid === you.pid ? "me " : "") + "r" + p.rank + (p.isHouse ? " house" : "") + '"><span class="rk">' + p.rank + "</span>" + avatarHTML(p, 30) + '<span class="nm">' + esc(p.name) + (you && p.pid === you.pid ? " (you)" : "") + (p.isHouse ? ' <span class="housebadge">HOUSE</span>' : "") + (inQ && lockedBy[p.pid] ? ' <span class="locktick" title="Locked in">✓</span>' : "") + '</span><span class="sc">' + p.score + "</span></li>").join("") || '<li class="note">No players yet</li>';
+}
+{
+  const baseRender = render;
+  render = function () {
+    baseRender();
+    $("viewTabs").classList.toggle("hidden", !joined);
+    if (!joined && statsOpen) setStats(false);
+    if (statsOpen) renderStats();
+  };
+}
+// Horizontal swipe: left = Stats, right = Play. Never starts on the ball photo, slider, nudges, order cards or inputs.
+{
+  let sx = 0, sy = 0, sw = false;
+  const BLOCK = "#ballStage, #guessBox, #orderBox, input, textarea, .nudge, #settings";
+  document.addEventListener("touchstart", (e) => {
+    sw = false;
+    if (!joined || e.touches.length !== 1) return;
+    const t = e.target;
+    if (t.closest && t.closest(BLOCK)) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; sw = true;
+  }, { passive: true });
+  document.addEventListener("touchend", (e) => {
+    if (!sw) return; sw = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0 && !statsOpen) setStats(true);
+    else if (dx > 0 && statsOpen) setStats(false);
+  }, { passive: true });
+}
+
+
+// ---------- First-time micro-nudges (once per phone, ~2.5s, never blocks buttons). Credit: JS47 ----------
+const HINT_MS = 2500;
+const HINTS = {
+  stats: "Tip: swipe or tap Stats anytime for live scores",
+  wheres_ball: "Drag the crosshair to where the ball was, then tap Lock In",
+  closest_guess: "Slide or tap − / + to dial your guess, then Lock In",
+  put_in_order: "Tap items in order, then Lock In",
+  tiebreak: "Fastest finger on the buzzer gets to answer!",
+};
+let hintTimer = 0;
+const hintQueue = [];
+function hintSeen(id) { return lsGet("npq.hint." + id, false) === true; }
+function showNextHint() {
+  if (hintTimer || !hintQueue.length) return;
+  const item = hintQueue.shift();
+  const text = item.text;
+  glowFor(item.id);
+  let pill = document.getElementById("hintPill");
+  if (!pill) {
+    pill = document.createElement("div");
+    pill.id = "hintPill";
+    pill.className = "hintpill";
+    pill.setAttribute("role", "status");
+    document.body.appendChild(pill);
+  }
+  pill.textContent = text;
+  pill.classList.add("on");
+  hintTimer = setTimeout(() => {
+    pill.classList.remove("on");
+    hintTimer = 0;
+    setTimeout(showNextHint, 250);
+  }, HINT_MS);
+}
+// Brief pulsing neon highlight on the control the hint is introducing (~2.5s).
+const GLOW_TARGETS = {
+  stats: ['#viewTabs [data-view="stats"]'],
+  wheres_ball: ["#ballStage", "#lockBtn"],
+  closest_guess: ["#guessSlider", "#guessMinus", "#guessPlus", "#lockBtn"],
+  put_in_order: ["#orderCards", "#lockBtn"],
+  tiebreak: ["#buzzBtn"],
+};
+function glowFor(id) {
+  const els = (GLOW_TARGETS[id] || []).flatMap(sel => [...document.querySelectorAll(sel)]);
+  els.forEach(el => { el.classList.remove("nudge-glow"); void el.offsetWidth; el.classList.add("nudge-glow"); });
+  setTimeout(() => els.forEach(el => el.classList.remove("nudge-glow")), HINT_MS);
+}
+function nudgeOnce(id) {
+  if (!HINTS[id] || hintSeen(id)) return;
+  lsSet("npq.hint." + id, true);
+  hintQueue.push({ id, text: HINTS[id] });
+  showNextHint();
+}
+function nudgeForPhase() {
+  if (!joined || !st) return;
+  if (st.phase !== "lobby") nudgeOnce("stats");
+  if (st.phase === "question" && st.q) nudgeOnce(st.q.type);
+  // Between questions: if the reveal is showing and... nothing known about next question type is sent,
+  // so the mechanic hint flashes right as that question opens (still once per phone).
+  if (String(st.phase).startsWith("tiebreak")) nudgeOnce("tiebreak");
+}
+{
+  const prevRender = render;
+  render = function () { prevRender(); nudgeForPhase(); };
+}
 
 window.__npq = { get state() { return st; }, get you() { return you; } };

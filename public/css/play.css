@@ -56,3 +56,175 @@ body:not(.reduce) .buzz { animation: buzzpulse .7s ease-in-out infinite alternat
 .pmini .pod.p3 .blk { height: 46px; border-color: #e39a5b; color: #e39a5b; box-shadow: 0 0 10px #e39a5b; }
 .pmini .pnm { font-weight: 900; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pmini .psc { font-size: 13px; color: #d8feff; }
+
+/* TV pictures on the phone too (picture clues, Where's the Ball? reveal ring + pins). Credit: JS47 */
+.picstage { display: flex; align-items: center; justify-content: center; width: 100%; flex: 0 1 auto; min-height: 0; }
+.picstage.hidden { display: none; }
+.picstage svg { display: block; width: auto; height: auto; max-width: 100%; max-height: min(30dvh, 250px); }
+.picstage svg.flag { max-height: min(26dvh, 210px); }
+.picstage svg.rebus { width: 100%; max-height: min(24dvh, 190px); }
+#pq.haspic .pans { flex: 1 1 auto; grid-template-rows: repeat(4, minmax(52px, 1fr)); gap: 8px; }
+#pq.haspic .pans .ans { min-height: 52px; font-size: 20px; padding: 6px 12px; }
+#pq.haspic .pqtext { padding: 4px 6px; font-size: 20px; }
+#pq[data-category] .picstage svg, #pr[data-category] .picstage svg { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--cat-accent) 55%, transparent)); }
+.picstage.revealpic svg { max-height: min(26dvh, 210px); }
+.ooreveal .ans { min-height: 84px; }
+.ooreveal .ans.dim { opacity: .55; }
+.ooreveal .ooicon { width: 52px; height: 52px; }
+.ooreveal .ans.right::after { font-size: 12px; padding: 2px 7px; right: 6px; top: 6px; transform: none; }
+
+/* Photo pins + real-ball ring (same look as the TV; tv.css is not loaded on phones) */
+.photopin {
+  position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
+  border: 3px solid #fff; background: color-mix(in srgb, var(--pin) 60%, transparent);
+  box-shadow: 0 0 10px var(--pin); pointer-events: none; z-index: 3;
+}
+.photopin.closest { width: 30px; height: 30px; margin: -15px 0 0 -15px; border-color: #7dff6b; box-shadow: 0 0 16px #7dff6b; }
+.photopin.mine {
+  width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 3px dashed #ff3fd1; background: transparent;
+  box-shadow: 0 0 12px #ff3fd1; z-index: 5;
+}
+.photopin.mine::after {
+  content: "YOU"; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 2px;
+  font-size: 11px; font-weight: 900; color: #fff; background: #ff3fd1; padding: 0 5px; border-radius: 6px; letter-spacing: .5px;
+}
+.ballring {
+  position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+  border: 5px solid #7dff6b; box-shadow: 0 0 14px #7dff6b, inset 0 0 10px rgba(125,255,107,.7);
+  pointer-events: none; z-index: 4;
+}
+.ballring::after {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%;
+  border: 2px dashed rgba(125,255,107,.75);
+}
+@media (max-height: 700px) {
+  .picstage svg { max-height: min(27dvh, 180px); }
+  .picstage svg.flag { max-height: min(23dvh, 150px); }
+  .picstage svg.rebus { max-height: min(21dvh, 140px); }
+  #pq.haspic .pans { grid-template-rows: repeat(4, minmax(46px, 1fr)); gap: 6px; }
+  #pq.haspic .pans .ans { min-height: 46px; font-size: 18px; }
+  #pq.haspic .pqtext { font-size: 18px; }
+  .phone .topbar { min-height: 50px; }
+}
+
+/* Where's the Ball? smooth drag + unmistakable reveal (JS47) */
+.ballstage { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+.ballstage img, .ballstage svg { pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.ballstage .mypin { transition: none !important; will-change: left, top; }
+.ballstage.dragging .mypin { box-shadow: 0 0 18px #ff3fd1, 0 0 40px rgba(255,63,209,.9), inset 0 0 10px #ff3fd1; }
+.ballring .balltag {
+  position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%);
+  white-space: nowrap; font-size: 13px; font-weight: 900; letter-spacing: .5px; color: #04160a;
+  background: #7dff6b; padding: 2px 8px; border-radius: 999px; box-shadow: 0 0 12px #7dff6b;
+}
+.ballring .balltag.below { bottom: auto; top: calc(100% + 12px); }
+.ballring { animation: ballpulse 1s ease-in-out infinite alternate; }
+@keyframes ballpulse { from { box-shadow: 0 0 10px #7dff6b, inset 0 0 8px rgba(125,255,107,.6); } to { box-shadow: 0 0 26px #7dff6b, 0 0 44px rgba(125,255,107,.8), inset 0 0 14px rgba(125,255,107,.9); } }
+body.reduce .ballring { animation: none; }
+.ballreadout { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 8px; font-size: 17px; font-weight: 900; }
+.ballreadout .br-ball { color: #d9ffd2; text-shadow: 0 0 8px #7dff6b; }
+.ballreadout .br-you { color: #ffd6f6; text-shadow: 0 0 8px #ff3fd1; }
+.ballreadout .sw { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 6px; vertical-align: -2px; }
+.ballreadout .sw.ball { border: 3px solid #7dff6b; box-shadow: 0 0 8px #7dff6b; }
+.ballreadout .sw.you { border: 3px dashed #ff3fd1; box-shadow: 0 0 8px #ff3fd1; }
+#pr .rextra.photo .scenebox.photo, #pr .rextra .scenebox.photo { max-height: 46dvh; }
+
+/* Closest Guess slider: big tactile thumb, tall track, smooth drag (JS47) */
+.guessrow { touch-action: none; }
+.guessrow input[type=range] {
+  -webkit-appearance: none; appearance: none; height: 56px; background: transparent; touch-action: none;
+  user-select: none; -webkit-user-select: none; margin: 0; padding: 0;
+}
+.guessrow input[type=range]::-webkit-slider-runnable-track {
+  height: 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,.25);
+  background: linear-gradient(90deg, #ff3fd1 0 var(--fill, 50%), rgba(255,255,255,.14) var(--fill, 50%) 100%);
+  box-shadow: 0 0 10px rgba(255,63,209,.45);
+}
+.guessrow input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 40px; height: 40px; margin-top: -14px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #ffe08a 35%, #ffc23d 70%);
+  border: 3px solid #fff; box-shadow: 0 0 14px #ffc23d, 0 0 28px rgba(255,194,61,.8);
+}
+.guessrow input[type=range]::-moz-range-track {
+  height: 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,.25);
+  background: linear-gradient(90deg, #ff3fd1 0 var(--fill, 50%), rgba(255,255,255,.14) var(--fill, 50%) 100%);
+}
+.guessrow input[type=range]::-moz-range-thumb {
+  width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffe08a 35%, #ffc23d 70%);
+  border: 3px solid #fff; box-shadow: 0 0 14px #ffc23d, 0 0 28px rgba(255,194,61,.8);
+}
+.guessrow input[type=range]:disabled { opacity: .7; }
+.nudge { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; width: 68px; height: 68px; }
+.nudge:disabled { opacity: .45; }
+
+/* Play / Stats tabs + ghosted stats slide-over (JS47) */
+.viewtabs { display: flex; gap: 4px; padding: 3px; border-radius: 999px; border: 2px solid rgba(45,243,255,.55); background: rgba(10,14,28,.6); }
+.viewtabs.hidden { display: none; }
+.viewtabs button { border: 0; border-radius: 999px; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 900; letter-spacing: .5px; color: #cfefff; background: transparent; }
+.viewtabs button.on { background: var(--cyan); color: #04121a; box-shadow: 0 0 10px var(--cyan); }
+.statspanel {
+  position: fixed; top: 58px; right: 0; bottom: 0; width: min(92vw, 420px); z-index: 40;
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  background: rgba(10, 14, 28, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-left: 3px solid var(--cyan); border-radius: 18px 0 0 18px;
+  box-shadow: -8px 0 30px rgba(0,0,0,.45), 0 0 18px rgba(45,243,255,.45);
+  overflow-y: auto; overflow-x: hidden;
+  animation: statsin .22s ease-out;
+}
+.statspanel.hidden { display: none; }
+@keyframes statsin { from { transform: translateX(100%); } to { transform: translateX(0); } }
+body.reduce .statspanel { animation: none; }
+.statshead { display: flex; align-items: center; justify-content: space-between; font-size: 22px; }
+.statssum { padding: 8px 12px; font-weight: 800; font-size: 16px; line-height: 1.35; }
+.statsroom { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 900; font-size: 17px; }
+.statshost { display: flex; flex-wrap: wrap; gap: 8px; }
+.statshost.hidden, .statsroom .hidden { display: none; }
+.statslb { margin: 0; padding: 0; list-style: none; font-size: 17px; }
+.statslb li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.12); }
+.statslb li.me { background: rgba(255,194,61,.14); border-radius: 10px; }
+.statslb .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 800; }
+.statslb .sc { font-weight: 900; color: var(--amber); }
+.statslb .rk { width: 22px; font-weight: 900; color: #9ff9ff; }
+.housebadge { font-size: 10px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid #b388ff; color: #d9c8ff; vertical-align: 1px; }
+.locktick { color: #7dff6b; font-weight: 900; text-shadow: 0 0 8px #7dff6b; }
+.statsnote { font-size: 13px; }
+
+/* Reveal readout was clipped: #rExtra.photo had overflow:hidden + 16:9 aspect-ratio (JS47) */
+#pr .rextra.photo { overflow: visible; aspect-ratio: auto; border-radius: 0; }
+#pr .rextra .scenebox.photo { overflow: hidden; }
+.photopin.mine::after { top: auto; bottom: 100%; margin-top: 0; margin-bottom: 2px; }
+.ballreadout { font-size: 18px; padding: 6px 8px; border-radius: 12px; border: 2px solid rgba(125,255,107,.7); background: rgba(10,14,28,.7); }
+/* Ball near the photo edge: let the glowing ring + BALL tag spill past the photo edge instead of being clipped (JS47) */
+#pr .rextra .scenebox.photo.revealed { overflow: visible; margin: 10px 0 34px; }
+#pr .rextra .scenebox.photo.revealed .shot { border-radius: 11px; }
+
+/* First-time micro-nudge pill: floats over the screen, never blocks taps (JS47) */
+.hintpill {
+  position: fixed; left: 50%; top: 64px; transform: translate(-50%, -10px);
+  z-index: 60; max-width: calc(100vw - 28px); padding: 10px 16px; border-radius: 999px;
+  font-size: 15px; font-weight: 900; text-align: center; color: #fff; pointer-events: none;
+  background: rgba(10, 14, 28, 0.55); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); border: 2px solid rgba(255,194,61,.6);
+  box-shadow: 0 0 14px rgba(255,194,61,.4); opacity: 0; transition: opacity .2s ease, transform .2s ease;
+}
+.hintpill.on { opacity: .92; transform: translate(-50%, 0); }
+body.reduce .hintpill { transition: none; }
+
+/* Pulsing neon highlight on the control a first-time hint introduces (~2.5s) (JS47) */
+.nudge-glow { animation: nudgeglow .6s ease-in-out 4 alternate; position: relative; z-index: 2; }
+@keyframes nudgeglow {
+  from { box-shadow: 0 0 0 2px rgba(255,194,61,.28), 0 0 6px rgba(255,194,61,.25); }
+  to { box-shadow: 0 0 0 4px rgba(255,194,61,.6), 0 0 18px rgba(255,194,61,.55), 0 0 30px rgba(255,63,209,.3); }
+}
+#ballStage.nudge-glow, #guessSlider.nudge-glow { border-radius: 14px; }
+body.reduce .nudge-glow { animation: none; box-shadow: 0 0 0 4px #ffc23d, 0 0 18px #ffc23d; }
+
+/* Fit PLAY/STATS tabs + speaker + settings on narrow phones (375px) (JS47) */
+.phone .topbar { gap: 6px; padding-left: 10px; padding-right: 10px; }
+.phone .topbar .iconbtn { min-width: 44px; padding: 0 8px; }
+.viewtabs button { padding: 7px 10px; }
+@media (max-width: 380px) {
+  .phone .topbar { gap: 5px; padding-left: 8px; padding-right: 8px; }
+  .phone .topbar .iconbtn { min-width: 42px; padding: 0 6px; }
+  .viewtabs button { padding: 7px 8px; font-size: 12px; }
+  .phone .brand { font-size: 16px; }
+}
