@@ -61,3 +61,18 @@ body.reduce .banditpop .reel.spin .sym { animation: none; }
 .tvbonus .tvc.win { color: #ffe27a; border-color: #ffc23d; box-shadow: 0 0 16px rgba(255,194,61,.6); }
 .tvbonus .tvc.lucky { color: #ff9ff0; border-color: #ff3fd1; box-shadow: 0 0 16px rgba(255,63,209,.6); }
 .acidpill.lobbypill { margin-top: 10px; font-size: 14px; }
+
+/* v2: tiered podium, banked spins, exit prompt. Credit: JS47. */
+button.acidpill { font: inherit; font-size: 13px; cursor: default; }
+.acidpill.clickable { cursor: pointer; border-color: #ffc23d; box-shadow: 0 0 12px rgba(255,194,61,.7); }
+.bankedopen { margin: 6px 0; font-size: 15px; }
+.bankedopen.hidden { display: none; }
+.tierline { font-weight: 900; color: #ffe27a; }
+.exitprompt { width: 100%; max-width: 360px; margin-top: 4px; padding: 8px 10px; border-radius: 14px; border: 2px solid rgba(45,243,255,.6); background: rgba(8,16,30,.78); display: flex; flex-direction: column; gap: 6px; }
+.exitprompt .exittext { font-size: 14px; font-weight: 800; color: #d8feff; text-align: center; }
+.exitprompt .exittext b { color: #ffe27a; }
+.exitbtns { display: flex; gap: 8px; justify-content: center; }
+.banditowner .row.stack { flex-direction: column; align-items: flex-start; gap: 6px; }
+.banditowner .row.stack .seg { flex-wrap: wrap; }
+.bandithead b.neon-amber { white-space: nowrap; font-size: 15px; }
+.tvbonus .tvc { font-size: 24px; }

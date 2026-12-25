@@ -171,8 +171,17 @@ function onMsg(m) {
 
 function show(id) { ["join", "wait", "pq", "pr", "pt", "pw"].forEach(s => $(s).classList.toggle("hidden", s !== id)); }
 
+function paintVenuePill() {
+  const pill = $("waitVenue"); if (!pill) return;
+  const v = joined && st && typeof st.venueName === "string" ? st.venueName.trim() : "";
+  pill.textContent = v ? "📍 " + v : "";
+  pill.title = v;
+  pill.classList.toggle("hidden", !v);
+}
+
 function render() {
   if (!joined || !st) return;
+  paintVenuePill();
   const ph = st.phase;
   if (ph === "lobby") {
     show("wait");

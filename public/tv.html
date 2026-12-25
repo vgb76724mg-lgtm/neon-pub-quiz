@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Neon Pub Quiz — TV</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/tv.css"><link rel="stylesheet" href="/css/bandit.css"></head>
 <body class="tv">
 <header class="topbar">
-  <div class="brand neon-mag">NEON PUB QUIZ<small class="neon-cyan" style="text-shadow:none;color:#9ff9ff">ARCADES ON ACID · FREE PLAY</small></div>
+  <div class="brand neon-mag">NEON PUB QUIZ<small class="neon-cyan" id="brandSub" style="text-shadow:none;color:#9ff9ff">ARCADES ON ACID · FREE PLAY</small></div>
   <div class="spacer"></div>
   <div id="roomPill" class="pill">ROOM ----</div>
   <div id="countPill" class="pill">0 / 30 PLAYERS</div>
@@ -23,7 +23,8 @@
       <div class="free">No login · no app · up to 30 phones</div>
     </div>
     <div class="lobby-right">
-      <h1 class="neon-mag title">TONIGHT'S QUIZ</h1>
+      <div class="venue-badge neon-amber hidden" id="lobbyVenue"></div>
+      <h1 class="neon-mag title" id="lobbyTitle">TONIGHT'S QUIZ</h1>
       <div class="lobby-meta"><span class="badge" id="lobbyQs">20 QUESTIONS</span> <span class="badge" id="lobbySecs">20 SECONDS EACH</span></div>
       <div class="rounds" id="lobbyRounds"></div>
       <div class="plist" id="lobbyPlayers"></div>
@@ -77,6 +78,11 @@
 <aside id="hostPanel" class="hostpanel hidden" aria-label="Host controls">
   <div class="hp-head"><b class="neon-cyan">HOST CONTROLS</b><button class="iconbtn" id="hpClose" type="button">✕</button></div>
   <div class="row"><button class="btn primary" id="hpStart">▶ Start</button><button class="btn" id="hpPause">⏸ Pause</button><button class="btn" id="hpSkip">⏭ Skip / Next</button><button class="btn" id="hpLobby">↩ Lobby</button></div>
+  <div id="venueBox" class="venuebox">
+    <div class="row venue-label"><label for="venueIn">🍻 Pub / Venue Name</label><span class="note" id="venueNow"></span></div>
+    <div class="row venue-row"><input id="venueIn" type="text" maxlength="60" placeholder="e.g. The Red Lion" autocomplete="organization" enterkeyhint="done"><button class="btn small primary" id="venueSet" type="button">Set</button><button class="btn small" id="venueClear" type="button">Clear</button></div>
+    <p class="note venue-hint">Shows on the TV and every player's phone. No PIN needed · remembered on this TV.</p>
+  </div>
   <div id="pinBox" class="pinbox">
     <div class="row"><label for="pinIn">Owner PIN</label><input id="pinIn" class="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="width:110px"><button class="btn small" id="pinGo">Unlock</button></div>
   </div>

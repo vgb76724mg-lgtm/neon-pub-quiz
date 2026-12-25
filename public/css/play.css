@@ -228,3 +228,10 @@ body.reduce .nudge-glow { animation: none; box-shadow: 0 0 0 4px #ffc23d, 0 0 18
   .viewtabs button { padding: 7px 8px; font-size: 12px; }
   .phone .brand { font-size: 16px; }
 }
+
+/* ===== Pub / Venue Name pill (JS47) ===== */
+.phone .brand { flex: none; }
+.waitvenue { align-self: center; flex: none; max-width: 100%; min-width: 0; box-sizing: border-box; padding: 5px 14px; border-radius: 999px; border: 2px solid rgba(255,194,61,.7); background: rgba(255,194,61,.1); color: #ffd98a; font-weight: 900; font-size: 13px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 0 10px rgba(255,194,61,.25); }
+.waitvenue { font-size: 16px; }
+.waitvenue.hidden { display: none; }
+@media (max-width: 380px), (max-height: 700px) { .waitvenue { font-size: 14px; padding: 4px 12px; } }

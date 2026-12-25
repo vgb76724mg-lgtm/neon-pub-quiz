@@ -156,3 +156,333 @@ body.tv { height: 100vh; height: 100dvh; display: flex; flex-direction: column; 
 #question:has(.tvstage:not(.hidden)) .qtext { padding: 4px 18px; font-size: 34px; }
 .tvstage .artwrap svg, .tvstage .artwrap svg.rebus { max-width: 100%; }
 .tvstage .scenebox.photo { height: 100%; max-height: 100%; width: auto; aspect-ratio: 16 / 9; }
+
+/* ===== Responsive TV: sideways phones, small screens, portrait phones/tablets. Credit: JS47 =====
+   Base 1280x720 rules above are untouched; everything below only applies on smaller viewports. */
+body.tv {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body.tv .credit { right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+body.tv .hostpanel { right: calc(12px + env(safe-area-inset-right, 0px)); }
+body.tv .hostpanel { max-height: calc(100dvh - 76px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+body.tv .sheet .card { max-height: calc(100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.lobby-actions .btn { white-space: nowrap; }
+
+/* ---- Smaller / narrower screens (tablets, small laptops, portrait tablets) ---- */
+@media (max-width: 1100px) and (min-height: 541px) {
+  .lobby { grid-template-columns: minmax(0, 38%) 1fr; gap: 18px; }
+  .qrbox img { width: clamp(180px, 30vw, 330px); height: clamp(180px, 30vw, 330px); }
+  .scan { font-size: clamp(22px, 3vw, 34px); }
+  .roomcode { font-size: clamp(44px, 6vw, 70px); letter-spacing: 0.16em; padding-left: 0.16em; }
+  .orline { font-size: 15px; text-align: center; overflow-wrap: anywhere; }
+  .lobby .title { font-size: clamp(30px, 4vw, 44px); }
+  .plist { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(84px, auto); overflow-y: auto; }
+  .qtext { font-size: clamp(26px, 3.4vw, 44px); }
+  .tvans .ans { font-size: clamp(20px, 2.8vw, 36px); }
+}
+
+/* ---- Sideways phones: short screens ---- */
+@media (max-height: 540px) {
+  .tv .topbar { min-height: 0; padding: 4px 10px; gap: 6px; }
+  .tv .brand { font-size: 18px; }
+  .tv .brand small { font-size: 9px; letter-spacing: 1.5px; }
+  .tv .pill { padding: 3px 10px; font-size: 13px; }
+  .tv .iconbtn { min-width: 38px; height: 36px; font-size: 18px; border-radius: 11px; padding: 0 7px; }
+  .screen { padding: 6px 12px 8px; }
+
+  /* lobby: two columns, everything scaled to the short height, START always visible */
+  .lobby { grid-template-columns: auto 1fr; gap: 12px; min-height: 0; overflow: hidden; }
+  .lobby-left { min-height: 0; padding: 6px 10px; gap: 3px; border-radius: 14px; justify-content: center; }
+  .scan { font-size: clamp(14px, 4.6dvh, 22px); letter-spacing: 2px; }
+  .qrbox { padding: 6px; border-radius: 10px; box-shadow: 0 0 0 3px #fff, 0 0 16px rgba(255,255,255,.35); }
+  .qrbox img { width: clamp(120px, 38dvh, 220px); height: clamp(120px, 38dvh, 220px); }
+  .orline { font-size: clamp(10px, 2.8dvh, 13px); margin-top: 2px; text-align: center; max-width: 34dvh; overflow-wrap: anywhere; }
+  .roomcode { font-size: clamp(26px, 9dvh, 44px); letter-spacing: 0.18em; padding-left: 0.18em; }
+  .free { font-size: clamp(9px, 2.6dvh, 12px); }
+  .lobby-right { gap: 5px; min-height: 0; overflow: hidden; }
+  .lobby .title { font-size: clamp(20px, 6.4dvh, 32px); }
+  .lobby-meta { gap: 6px; }
+  .lobby-meta .badge { font-size: 12px; padding: 2px 9px; }
+  .rounds { gap: 4px; }
+  .rounds span { font-size: 11px; padding: 1px 7px; border-radius: 8px; }
+  .plist { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(58px, auto); gap: 5px; overflow-y: auto; -webkit-overflow-scrolling: touch; align-content: start; }
+  .pcard .av { width: 32px !important; height: 32px !important; }
+  .pcard .pn { font-size: 11px; }
+  .plist .note { font-size: 14px !important; padding: 6px !important; }
+  .lobby-actions { flex: none; gap: 10px; }
+  .lobby-actions .note { font-size: 12px; }
+  .btn.big { font-size: clamp(16px, 4.6dvh, 22px); padding: 7px 18px; border-radius: 13px; }
+
+  /* host panel + settings: compact and scrollable */
+  body.tv .hostpanel { top: calc(46px + env(safe-area-inset-top, 0px)); width: min(560px, calc(100vw - 24px)); padding: 8px 12px; border-radius: 14px; max-height: calc(100dvh - 54px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+  .hp-head { font-size: 16px; }
+  .hostpanel .row { margin: 5px 0; gap: 8px; }
+  .hostpanel .btn { font-size: 14px; padding: 6px 10px; border-radius: 12px; }
+  .hostpanel .note { font-size: 12px; margin: 4px 0 0; }
+  .hostpanel input.pin { padding: 6px 10px; font-size: 17px; }
+  .hostpanel .seg button { padding: 5px 11px; font-size: 14px; }
+  body.tv .sheet { padding: 6px; }
+  body.tv .sheet .card { padding: 8px 14px; border-radius: 14px; }
+  body.tv .sheet h2 { margin: 0 0 2px; font-size: 19px; }
+  body.tv .sheet .row { margin: 4px 0; }
+  body.tv .sheet .row input[type=range] { height: 26px; }
+  body.tv .sheet .btn { padding: 6px 14px; font-size: 15px; }
+
+  /* question / reveal */
+  .qscreen { gap: 5px; }
+  .qhead { font-size: 13px; gap: 8px; }
+  .qhead .badge { font-size: 12px; padding: 2px 9px; }
+  .rounddots { gap: 3px; }
+  .rounddots i { width: 8px; height: 8px; border-width: 1.5px; }
+  .qtext { font-size: clamp(17px, 5.6dvh, 28px); padding: 5px 12px; min-height: 0; border-radius: 12px; }
+  .qscreen .timenum, .tiescreen .timenum { font-size: clamp(20px, 7dvh, 32px); min-width: 44px; }
+  .qscreen .bar, .tiescreen .bar { height: 12px; }
+  .timerwrap { gap: 8px; }
+  .tvans { gap: 6px; }
+  .tvans .ans { font-size: clamp(14px, 4.4dvh, 22px); padding: 4px 10px; min-height: 0; border-radius: 12px; gap: 8px; border-width: 2px; }
+  .tvans .ans .ltr { font-size: clamp(13px, 4dvh, 20px); border-width: 2px; }
+  .fact { font-size: clamp(12px, 3.6dvh, 17px); }
+  #question:has(.tvstage:not(.hidden)) .qtext { padding: 3px 10px; font-size: clamp(15px, 4.8dvh, 24px); }
+  .tvstage { gap: 12px; }
+  .tvstage.col { gap: 5px; }
+  .tvstage .side { width: min(250px, 32vw); gap: 4px; }
+  .tvstage .side h3 { font-size: 16px; margin-top: 0; }
+  .tvstage .lbl { font-size: clamp(13px, 4dvh, 20px); }
+  .eyesnote { font-size: 14px; }
+  .pinrow { font-size: 13px; padding: 2px 6px; }
+  .pinrow .av { width: 22px !important; height: 22px !important; }
+  .ballring { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-width: 3px; }
+  .photopin { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-width: 2px; }
+  .photopin.closest { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .tv .oocards { gap: 8px; }
+  .tv .oocards .ans, .tv .oocards .ans .txt { font-size: clamp(14px, 4.4dvh, 22px); }
+  .tv .oocards .ooicon { width: clamp(36px, 14dvh, 70px); height: clamp(36px, 14dvh, 70px); }
+  .guessbig { font-size: clamp(48px, 22dvh, 100px); }
+  .guessbig small { font-size: 0.4em !important; }
+  .guesschip { font-size: 13px; padding: 2px 8px; }
+  .orderlist { gap: 5px; }
+  .orderlist .oi { font-size: clamp(14px, 4.4dvh, 22px); padding: 3px 12px; gap: 10px; border-width: 2px; border-radius: 10px; }
+  .orderlist .oi .n { width: clamp(24px, 7dvh, 36px); height: clamp(24px, 7dvh, 36px); border-width: 2px; }
+
+  /* leaderboard section */
+  #boardSec { gap: 5px; }
+  #boardSec .title { font-size: 24px; }
+  .tvlb { font-size: 15px; gap: 4px 12px; }
+  .tvlb li { padding: 3px 8px; }
+  .tvlb .av { width: 26px !important; height: 26px !important; }
+
+  /* tie-breaker */
+  .tiescreen { gap: 4px; }
+  .tie-title { font-size: clamp(18px, 6dvh, 28px); }
+  .tie-sub { font-size: clamp(12px, 3.8dvh, 17px); }
+  .contenders { gap: 8px; }
+  .cont { min-width: 80px; padding: 3px 8px; font-size: 14px; border-width: 2px; border-radius: 12px; gap: 2px; }
+  .cont .av { width: 36px !important; height: 36px !important; }
+  .cont div[style] { font-size: 11px !important; }
+  .tiescreen .qtext { font-size: clamp(15px, 4.8dvh, 24px); min-height: 0; padding: 4px 10px; }
+  .tiescreen .tvans .ans { font-size: clamp(13px, 4dvh, 20px); }
+  .tie-result { font-size: clamp(15px, 5dvh, 22px); }
+
+  /* winner podium */
+  .winscreen { gap: 3px; overflow: hidden; }
+  .win-title { font-size: clamp(20px, 6.6dvh, 32px); letter-spacing: 2px; }
+  .champ { gap: 12px; }
+  .champ .av { width: clamp(40px, 13dvh, 70px) !important; height: clamp(40px, 13dvh, 70px) !important; }
+  .champ .cn { font-size: clamp(22px, 7.4dvh, 38px); }
+  .champ .cs { font-size: clamp(12px, 3.8dvh, 18px); }
+  .podium { gap: 12px; margin-top: 2px; }
+  .pod { width: clamp(110px, 18vw, 170px); gap: 1px; }
+  .pod .av { width: clamp(28px, 9dvh, 48px) !important; height: clamp(28px, 9dvh, 48px) !important; }
+  .pod .blk { font-size: clamp(20px, 6.6dvh, 34px); border-width: 2px; padding-top: 2px; border-radius: 10px 10px 0 0; }
+  .pod.p1 .blk { height: clamp(44px, 15dvh, 80px); }
+  .pod.p2 .blk { height: clamp(32px, 11dvh, 60px); }
+  .pod.p3 .blk { height: clamp(24px, 8dvh, 44px); }
+  .pod .pnm { font-size: clamp(12px, 3.8dvh, 17px); }
+  .pod .psc { font-size: clamp(11px, 3.2dvh, 14px); }
+  .tvbonus { gap: 8px; margin-top: 3px; }
+  .tvbonus .tvc { font-size: clamp(12px, 3.8dvh, 17px); padding: 2px 10px; border-width: 2px; }
+  .win-note { font-size: 11px; }
+}
+
+/* Very short sideways phones (e.g. 667x375): trim the lobby left column a touch more */
+@media (max-height: 380px) {
+  .qrbox img { width: clamp(110px, 36dvh, 200px); height: clamp(110px, 36dvh, 200px); }
+  .rounds { display: none; }
+}
+
+/* ---- Portrait phones: stack the lobby, scroll if needed, START reachable ---- */
+@media (max-width: 640px) and (orientation: portrait) {
+  .tv .topbar { flex-wrap: wrap; padding: 6px 8px; gap: 6px; min-height: 0; }
+  .tv .brand { font-size: 19px; }
+  .tv .brand small { font-size: 9px; }
+  .tv .pill { padding: 3px 9px; font-size: 13px; }
+  .tv .iconbtn { min-width: 40px; height: 40px; font-size: 19px; }
+  .screen { padding: 8px 10px 12px; }
+  .lobby { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .lobby-left { flex: none; padding: 10px 12px; gap: 4px; }
+  .scan { font-size: 24px; }
+  .qrbox { padding: 8px; }
+  .qrbox img { width: min(62vw, 34dvh, 280px); height: min(62vw, 34dvh, 280px); }
+  .orline { font-size: 14px; text-align: center; overflow-wrap: anywhere; }
+  .roomcode { font-size: 52px; letter-spacing: 0.18em; padding-left: 0.18em; }
+  .free { font-size: 13px; }
+  .lobby-right { flex: none; gap: 8px; overflow: visible; }
+  .lobby .title { font-size: 30px; text-align: center; }
+  .lobby-meta, .rounds { justify-content: center; }
+  .lobby-meta .badge { font-size: 14px; }
+  .rounds span { font-size: 12px; }
+  .plist { flex: none; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); grid-template-rows: none; grid-auto-rows: 78px; overflow: visible; min-height: 80px; }
+  .pcard .av { width: 40px !important; height: 40px !important; }
+  .pcard .pn { font-size: 12px; }
+  .lobby-actions { flex-direction: column; align-items: stretch; gap: 6px; position: sticky; bottom: 0; padding: 6px 0 2px; background: linear-gradient(180deg, rgba(7,4,15,0), rgba(7,4,15,.92) 30%); }
+  .lobby-actions .btn.big { font-size: 22px; padding: 12px 18px; width: 100%; }
+  .lobby-actions .note { text-align: center; font-size: 13px; }
+
+  body.tv .hostpanel { top: calc(96px + env(safe-area-inset-top, 0px)); left: 8px; right: 8px; width: auto; max-width: none; max-height: calc(100dvh - 106px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+
+  .qscreen { gap: 8px; }
+  .qhead { font-size: 14px; gap: 6px; flex-wrap: wrap; }
+  .qhead .badge { font-size: 13px; padding: 3px 9px; }
+  .rounddots { gap: 3px; }
+  .rounddots i { width: 8px; height: 8px; }
+  .qtext { font-size: 24px; padding: 10px 12px; min-height: 0; }
+  .qscreen .timenum { font-size: 34px; min-width: 56px; }
+  .qscreen .bar { height: 14px; }
+  .tvans { grid-template-columns: 1fr; gap: 8px; }
+  .tvans .ans { font-size: 20px; padding: 8px 12px; min-height: 0; }
+  .tvans .ans .ltr { font-size: 20px; }
+  .fact { font-size: 16px; }
+  .tvstage { flex-direction: column; gap: 8px; }
+  .tvstage .side { width: 100%; }
+  .tvstage .scenebox.photo { width: 100%; height: auto; }
+  .tv .oocards { grid-template-columns: 1fr 1fr; }
+  .guessbig { font-size: 90px; }
+  .orderlist .oi { font-size: 20px; }
+  .tvlb { grid-template-columns: 1fr; font-size: 18px; }
+  .tie-title { font-size: 26px; text-align: center; }
+  .tie-sub { font-size: 17px; text-align: center; }
+  .champ .cn { font-size: 36px; }
+  .champ .av { width: 70px !important; height: 70px !important; }
+  .win-title { font-size: 34px; }
+  .pod { width: 30vw; }
+  .pod .blk { font-size: 36px; }
+  .pod.p1 .blk { height: 100px; } .pod.p2 .blk { height: 74px; } .pod.p3 .blk { height: 54px; }
+  .pod .pnm { font-size: 16px; } .pod .psc { font-size: 14px; }
+  .tvbonus .tvc { font-size: 15px; padding: 3px 10px; }
+  .winscreen { overflow-y: auto; }
+}
+
+
+/* ---- Fixes found in the audit. Credit: JS47 ---- */
+/* Sideways phones: tie-breaker once someone has buzzed — shrink contenders to one slim row so the question + 4 answers stay readable */
+@media (max-height: 540px) {
+  .tiescreen:has(#tieAnswers:not(.hidden)) .contenders { gap: 5px; flex-wrap: nowrap; max-width: 100%; overflow: hidden; }
+  .tiescreen:has(#tieAnswers:not(.hidden)) .cont,
+  .tiescreen:has(#tieAnswers:not(.hidden)) .contenders.many .cont { flex-direction: row; gap: 5px; min-width: 0; padding: 2px 7px; font-size: 12px; border-radius: 999px; }
+  .tiescreen:has(#tieAnswers:not(.hidden)) .cont .av { width: 20px !important; height: 20px !important; }
+  .tiescreen:has(#tieAnswers:not(.hidden)) .cont div[style] { display: none; }
+  .tiescreen:has(#tieAnswers:not(.hidden)) .tie-title { font-size: clamp(15px, 4.6dvh, 20px); }
+  .tiescreen .tvans { flex: 1 1 auto; min-height: 0; }
+  .tiescreen .tvans .ans { min-height: 0; }
+  .tiescreen .qtext { flex: none; }
+  .winscreen { padding-bottom: 4px; }
+  .win-note { font-size: 10px; }
+}
+@media (max-height: 380px) {
+  .winscreen .win-note { display: none; }
+  .pod.p1 .blk { height: clamp(36px, 12dvh, 48px); }
+  .pod.p2 .blk { height: clamp(28px, 9dvh, 36px); }
+  .pod.p3 .blk { height: clamp(20px, 7dvh, 28px); }
+}
+
+/* Portrait phones: tie-breaker with many contenders + podium edges */
+@media (max-width: 640px) and (orientation: portrait) {
+  .tiescreen { overflow-y: auto; justify-content: flex-start; }
+  .tiescreen .cont { min-width: 72px; padding: 3px 6px; font-size: 13px; border-width: 2px; }
+  .tiescreen .cont .av { width: 34px !important; height: 34px !important; }
+  .tiescreen:has(#tieAnswers:not(.hidden)) .cont { flex-direction: row; gap: 4px; min-width: 0; border-radius: 999px; padding: 2px 7px; font-size: 12px; }
+  .tiescreen:has(#tieAnswers:not(.hidden)) .cont .av { width: 20px !important; height: 20px !important; }
+  .tiescreen:has(#tieAnswers:not(.hidden)) .cont div[style] { display: none; }
+  .tiescreen .tvans { flex: none; grid-template-columns: 1fr; }
+  .tiescreen .tvans .ans { font-size: 18px; padding: 6px 10px; min-height: 44px; }
+  .tiescreen .qtext { font-size: 22px; flex: none; }
+  .tiescreen .timerwrap { flex: none; }
+  .podium { gap: 8px; max-width: 100%; }
+  .pod { width: calc((100vw - 44px) / 3); }
+}
+
+/* Portrait tablets (e.g. 768x1024): header wraps into rows instead of squeezing the round badge and pushing TOP off-screen */
+@media (max-width: 960px) and (orientation: portrait) {
+  .qhead { flex-wrap: wrap; gap: 6px 12px; font-size: 18px; }
+  .qhead .badge { flex: 0 1 auto; max-width: 100%; font-size: 16px; }
+  .qhead .spacer { flex: 1 0 0; }
+  .answered { flex: 1 1 100%; text-align: left; font-size: 17px; line-height: 1.3; }
+  .tvstage { flex-direction: column; gap: 10px; }
+  .tvstage .side { width: 100%; }
+  .tvstage .scenebox.photo { width: auto; max-width: 100%; }
+}
+
+
+/* ---- Toast must never block START QUIZ. Credit: JS47 ---- */
+body.tv .toast { pointer-events: none; }
+@media (max-height: 540px), (max-width: 640px) and (orientation: portrait) {
+  body.tv .toast { bottom: auto; top: calc(52px + env(safe-area-inset-top, 0px)); }
+}
+
+/* Very short sideways phones: keep the Lucky Seat callout and podium inside the screen */
+@media (max-height: 380px) {
+  .winscreen { gap: 1px; justify-content: flex-start; }
+  .win-title { font-size: clamp(16px, 5.2dvh, 22px); }
+  .champ .av { width: clamp(28px, 9dvh, 40px) !important; height: clamp(28px, 9dvh, 40px) !important; }
+  .champ .cn { font-size: clamp(18px, 5.6dvh, 26px); }
+  .champ .cs { font-size: clamp(11px, 3.2dvh, 14px); }
+  .pod .av { width: clamp(22px, 7dvh, 32px) !important; height: clamp(22px, 7dvh, 32px) !important; }
+  .tvbonus { margin-top: 2px; gap: 6px; }
+  .tvbonus .tvc { font-size: 12px; padding: 1px 8px; }
+}
+
+/* Portrait phones: keep podium edges inside the screen, and let the tie-breaker scroll if answers sit low */
+@media (max-width: 640px) and (orientation: portrait) {
+  .podium { width: 100%; max-width: 100%; box-sizing: border-box; padding: 0 4px; }
+  .pod { width: calc((100% - 20px) / 3); }
+  .tiescreen { overflow-y: auto; }
+}
+
+/* Portrait tablets: TOP line on reveal must wrap instead of pushing past the right edge */
+@media (max-width: 960px) and (orientation: portrait) {
+  .qhead .answered, .answered { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .qhead { max-width: 100%; }
+}
+
+/* Sideways phones: the small finishing-place note sits under the Lucky Seat callout and drops off the bottom — hide it so the podium and bonus callouts stay fully on screen. Credit: JS47 */
+@media (max-height: 540px) {
+  .winscreen .win-note { display: none; }
+}
+
+/* ===== Pub / Venue Name (JS47) ===== */
+.venue-badge { font-weight: 900; font-size: 24px; letter-spacing: 2px; line-height: 1.15; max-width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 10px rgba(255,194,61,.7); }
+.venue-badge.hidden { display: none; }
+.lobby .title { max-width: 100%; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv .brand { min-width: 0; }
+.tv .brand small { display: block; max-width: 34vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv .brand small.venue-on { color: #ffd98a !important; letter-spacing: 1.5px; }
+.venuebox { border: 2px solid rgba(255,194,61,.55); border-radius: 14px; padding: 8px 10px; margin: 8px 0; background: rgba(255,194,61,.06); }
+.venuebox .venue-label { justify-content: space-between; margin: 0 0 6px; }
+.venuebox .venue-label label { font-weight: 900; color: #ffd98a; }
+.venuebox #venueNow { max-width: 55%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.venuebox .venue-row { margin: 0; flex-wrap: nowrap; }
+.venuebox #venueIn { flex: 1 1 auto; min-width: 0; width: auto; font-size: 17px; padding: 8px 10px; }
+.venuebox .btn { flex: none; }
+.venuebox .venue-hint { margin: 6px 0 0; font-size: 12px; }
+@media (max-height: 540px) {
+  .venue-badge { font-size: clamp(13px, 4dvh, 20px); letter-spacing: 1.5px; }
+  .venuebox { padding: 5px 8px; margin: 5px 0; border-radius: 11px; }
+  .venuebox #venueIn { font-size: 15px; padding: 5px 8px; }
+  .venuebox .venue-hint { font-size: 11px; margin-top: 3px; }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .venue-badge { font-size: 18px; text-align: center; }
+}

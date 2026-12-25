@@ -37,6 +37,19 @@ const ROSTER = loadRoster();
 const AVATAR_IDS = new Set(fs.readdirSync(path.join(ROOT, "public", "avatars")).filter(f => f.endsWith(".svg")).map(f => f.replace(/\.svg$/, "")));
 const FUN_AVATARS = ["🍺", "🎯", "🐸", "🦊", "🐙", "🦉", "🎸", "🚀", "⭐", "🍋", "🦔", "🐧"];
 
+export const VENUE_NAME_MAX = 36;
+/** Pub / Venue Name: strip control + invisible chars, collapse whitespace, trim, cap at 36 chars. Plain text only (clients render with textContent). */
+export function cleanVenueName(v) {
+  if (typeof v !== "string" && typeof v !== "number") return "";
+  let t = String(v)
+    .replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029\u2060\uFEFF]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const chars = Array.from(t);
+  if (chars.length > VENUE_NAME_MAX) t = chars.slice(0, VENUE_NAME_MAX).join("").trim();
+  return t;
+}
+
 export function lanAddresses() {
   const out = [];
   for (const list of Object.values(os.networkInterfaces())) for (const a of list || []) if (a.family === "IPv4" && !a.internal) out.push(a.address);
@@ -95,6 +108,7 @@ export function createQuizServer(opts = {}) {
       phaseEndsAt: 0, phaseStartedAt: 0, paused: false, pausedLeft: 0, tick: 0,
       tie: null, winner: null, lastResult: null, solo: false, gameNo: 0,
       usedQuestionIds: new Set(), recycledLast: false,
+      venueName: "",
     };
     rooms.set(room.code, room);
     return room;
@@ -157,6 +171,7 @@ export function createQuizServer(opts = {}) {
     const reveal = room.phase === "reveal" || room.phase === "tiebreakReveal";
     const st = {
       t: "state", code: room.code, phase: room.phase, solo: room.solo, paused: room.paused,
+      venueName: room.venueName || "",
       settings: room.settings, serverNow: Date.now(), timeScale,
       endsAt: room.paused ? 0 : room.phaseEndsAt, pausedLeft: room.paused ? room.pausedLeft : 0,
       startedAt: room.phaseStartedAt,
@@ -594,6 +609,16 @@ export function createQuizServer(opts = {}) {
       mergeUsed(room, m.usedQuestionIds);
       room.hosts.add(ws); ws.room = room; ws.role = "host";
       send(ws, { t: "hosted", code: room.code, lan: lanAddresses() }); send(ws, publicState(room));
+      return;
+    }
+    // Pub / Venue Name: the TV host (landlord / first host) sets it with no Owner PIN needed.
+    if (m.t === "setVenueName" || m.t === "tv:setVenueName" || m.t === "host:setVenueName") {
+      if (ws.role !== "host" || !ws.room) return send(ws, { t: "error", code: "not_host", msg: "Only the TV host can set the pub name" });
+      const vr = ws.room;
+      if (m.code !== undefined && m.code !== null && String(m.code).toUpperCase().trim() !== vr.code) return send(ws, { t: "error", code: "wrong_room", msg: "Room code does not match" });
+      vr.venueName = cleanVenueName(m.venueName);
+      broadcast(vr);
+      send(ws, { t: "venueSaved", venueName: vr.venueName });
       return;
     }
     if (m.t === "solo") {

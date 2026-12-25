@@ -24,10 +24,51 @@ wireChrome();
 const USED_KEY = "npq.usedQuestionIds";
 let st = null, offset = 0, code = null, joinUrl = "", lastPhase = "", lastTickSec = null, lastQKey = "", ownerOk = false, pin = "";
 
+// ---------- Pub / Venue Name (no PIN needed) ----------
+const VENUE_KEY = "aoa_quiz_venue_name_v1";
+const VENUE_MAX = 36;
+function cleanVenue(v) {
+  let t = String(v ?? "").replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029\u2060\uFEFF]/g, " ").replace(/\s+/g, " ").trim();
+  const ch = Array.from(t); if (ch.length > VENUE_MAX) t = ch.slice(0, VENUE_MAX).join("").trim();
+  return t;
+}
+const tvParams = new URLSearchParams(location.search);
+// ?pub=The+Red+Lion bookmark wins over the remembered name and is remembered from then on.
+let savedVenue = tvParams.has("pub") ? cleanVenue(tvParams.get("pub")) : cleanVenue(lsGet(VENUE_KEY, ""));
+if (tvParams.has("pub")) lsSet(VENUE_KEY, savedVenue);
+let venueTouched = false; // host pressed Set/Clear on this page: don't re-apply the saved name
+
 const sock = connect(onMsg, () => {
   const want = new URLSearchParams(location.search).get("room") || lsGet("npq.tv.room", null);
   sock.send({ t: "host", room: want || undefined, usedQuestionIds: lsGet(USED_KEY, []) });
+  // Apply the remembered / bookmarked pub name to this room (also after a reconnect).
+  if (!venueTouched && (savedVenue || tvParams.has("pub"))) sock.send({ t: "setVenueName", venueName: savedVenue });
 });
+
+function paintVenue(name) {
+  const v = cleanVenue(name);
+  const badge = $("lobbyVenue"), sub = $("brandSub");
+  badge.textContent = v ? "📍 " + v.toLocaleUpperCase("en-GB") : "";
+  badge.classList.toggle("hidden", !v);
+  badge.title = v;
+  $("lobbyTitle").textContent = "TONIGHT'S QUIZ";
+  sub.textContent = v ? "📍 " + v.toLocaleUpperCase("en-GB") : "ARCADES ON ACID · FREE PLAY";
+  sub.classList.toggle("venue-on", !!v);
+  sub.title = v;
+  $("venueNow").textContent = v ? "Now: " + v : "Not set";
+  if (document.activeElement !== $("venueIn")) $("venueIn").value = v;
+}
+function setVenue(name) {
+  const v = cleanVenue(name);
+  venueTouched = true; savedVenue = v; lsSet(VENUE_KEY, v);
+  sock.send({ t: "setVenueName", code: code || undefined, venueName: v });
+  $("venueIn").value = v;
+  toast(v ? "Pub name set: " + v : "Pub name cleared");
+}
+$("venueSet").onclick = () => setVenue($("venueIn").value);
+$("venueClear").onclick = () => setVenue("");
+$("venueIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); setVenue($("venueIn").value); $("venueIn").blur(); } });
+paintVenue(savedVenue);
 
 function onMsg(m) {
   if (m.t === "hosted") {
@@ -45,6 +86,7 @@ function onMsg(m) {
   if (m.t === "pinBad") { toast("Wrong PIN"); return; }
   if (m.t === "unlocked") { ownerOk = true; $("ownerBox").classList.remove("hidden"); $("pinBox").classList.add("hidden"); return; }
   if (m.t === "settingsSaved") { ownerOk = true; $("ownerBox").classList.remove("hidden"); $("pinBox").classList.add("hidden"); return; }
+  if (m.t === "venueSaved") { paintVenue(m.venueName); return; }
   if (m.t === "askedReset") { lsSet(USED_KEY, []); toast("Asked questions reset — the full bank is back"); return; }
   if (m.t !== "state") return;
   offset = m.serverNow - Date.now();
@@ -58,6 +100,7 @@ function show(id) { ["lobby", "question", "boardSec", "tie", "winner"].forEach(s
 function roundsHTML(rounds) { return rounds.map(r => "<span>" + esc(r.name) + " · " + esc(r.topic) + "</span>").join(""); }
 
 function render() {
+  paintVenue(st.venueName);
   $("countPill").textContent = st.playerCount + " / " + st.maxPlayers + " PLAYERS";
   const phase = st.phase;
   if (phase === "lobby") {
@@ -213,8 +256,11 @@ function renderWinner() {
     const sp = n => n + (n === 1 ? " spin" : " spins");
     let h = "";
     if (a && a.enabled) {
-      h += '<span class="tvc win">🎰 WINNER BONUS: ' + esc((a.winnerNames || [w.name]).join(" & ")) + " · " + sp(a.winnerSpins) + "</span>";
-      if (a.luckySeatName) h += '<span class="tvc lucky">🎰 LUCKY SEAT BONUS: ' + esc(a.luckySeatName) + " · " + sp(a.luckySeatSpins) + "</span>";
+      const parts = ["1st +" + a.winnerSpins];
+      if ((a.secondIds || []).length) parts.push("2nd +" + a.secondSpins);
+      if ((a.thirdIds || []).length) parts.push("3rd +" + a.thirdSpins);
+      h += '<span class="tvc win">🎰 BONUS SPINS: ' + parts.join(" · ") + "</span>";
+      if (a.luckySeatName) h += '<span class="tvc lucky">🍀 LUCKY SEAT: ' + esc(a.luckySeatName) + " +" + a.luckySeatSpins + "</span>";
     }
     tb.innerHTML = h;
   }

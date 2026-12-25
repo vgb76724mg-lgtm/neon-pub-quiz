@@ -2,12 +2,12 @@
    Shared by the Acid Wallet mock and the game fragment hook.
    Free play-money only · no cash value · no cash-out · tokens and pulls are earned, never bought.
 
-   Rules (Bonus Bandit study 24 Dec 2026, sections 1-13, plus Gavin's decisions):
+   Rules (Bonus Bandit study 24 Dec 2026, sections 1-13, plus the owner's decisions):
    - Preset C "Pub Sweet Spot" defaults (25 Dec 2026): 3 fragments per game win, every game including Perp Boy.
      8 fragments = 1 Full Brass Token = 4 pulls (pullsPerToken is an Owner PIN dial). 1 dud (blank) stop per main reel.
    - Fragment-paying wins capped per day (6). Big Win: +2 fragments and a stamp; 3 stamps = +1 pull.
    - Honest reels: each reel stops at random on one of its own stops; the prize is what the reels show.
-   - A Free Pass can ONLY be won on the bandit (Gavin, 7:32 PM).
+   - A Free Pass can ONLY be won on the bandit (owner, 7:32 PM).
    - Prize Meter: every pull without a pass adds a pip; 30 pips = +1 Free Pass Day.
    - Fourth bonus reel: gold star + three gifts = super rare Free 2/3/4-Week Pass.
    - Dice gamble on chip wins only. Keep it / text it on giftable passes.
@@ -173,7 +173,7 @@
 
   var GAME_NAMES = { poker: "Perpoker Face", bingo: "Seaside 90-Ball Bingo", pontoon: "Acid Pontoon", roulette: "Acid Roulette", perpboy: "Perp Boy" };
 
-  // Record a win in a game. Never gives a Free Pass (Gavin: passes only from the bandit).
+  // Record a win in a game. Never gives a Free Pass (owner: passes only from the bandit).
   function recordGameWin(game, big, detail) {
     var S = load(), O = loadOwner(), b = S.bandit;
     var cap = game === "roulette" ? O.rouletteDailyFragWins : O.dailyFragWins;
