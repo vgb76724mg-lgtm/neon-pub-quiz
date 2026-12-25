@@ -1,0 +1,63 @@
+/* Neon Pub Quiz — Acid Wallet pill, podium Bonus Bandit panel, pop-up, owner dials. Credit: JS47. */
+.acidpill { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; border: 2px solid rgba(255,194,61,.7); background: rgba(20,12,4,.55); color: #ffe6a8; font-weight: 900; font-size: 13px; white-space: nowrap; box-shadow: 0 0 8px rgba(255,194,61,.35); }
+.acidpill.hidden { display: none; }
+.acidpill b { color: #ffd76a; }
+.acidpill.statspill { align-self: flex-start; margin: 0 0 8px; font-size: 14px; }
+.acidpill.statspill small { font-weight: 700; opacity: .75; }
+@media (max-width: 380px) { #walletPill { padding: 3px 6px; font-size: 12px; } }
+
+.bonusbox { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 8px 0 4px; width: 100%; }
+.bonusbox.hidden { display: none; }
+.bonuspill { display: inline-flex; gap: 6px; align-items: center; padding: 3px 10px; border-radius: 999px; border: 2px solid rgba(255,194,61,.7); color: #ffe6a8; font-weight: 800; font-size: 14px; background: rgba(20,12,4,.5); }
+.bonuspill b { color: #ffd76a; }
+.bonusclaim { width: 100%; max-width: 360px; font-size: 18px; font-weight: 900; padding: 14px 12px; border-radius: 16px; color: #1a0f00; background: linear-gradient(180deg, #ffe27a, #ffb52e); border: 3px solid #fff1b8; box-shadow: 0 0 18px #ffb52e, 0 0 36px rgba(255,63,209,.45); animation: bonuspulse 1.4s ease-in-out infinite; }
+@keyframes bonuspulse { 0%,100% { box-shadow: 0 0 14px #ffb52e, 0 0 28px rgba(255,63,209,.35); } 50% { box-shadow: 0 0 26px #ffe27a, 0 0 48px rgba(255,63,209,.7); } }
+body.reduce .bonusclaim { animation: none; }
+.bonuswon { font-weight: 900; font-size: 17px; color: #d8feff; text-align: center; }
+.bonuswon b { color: #ffd76a; }
+.bonuswon.done { padding: 8px 12px; border-radius: 12px; border: 2px solid #7dff6b; box-shadow: 0 0 12px rgba(125,255,107,.5); }
+.bonusnote { font-size: 14px; color: #d8feff; text-align: center; }
+.luckyseat { font-size: 16px; font-weight: 900; color: #ff9ff0; text-align: center; text-shadow: 0 0 8px rgba(255,63,209,.7); }
+.bonusfine { font-size: 11px; opacity: .7; text-align: center; }
+.hintpill.bandithint { z-index: 70; }
+
+/* pop-up */
+.banditpop { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 10px; background: rgba(3,2,8,.62); backdrop-filter: blur(3px); }
+.banditpop.hidden { display: none; }
+.banditcard { width: min(420px, 100%); max-height: 96vh; overflow: auto; background: #140a22; border: 3px solid #ffc23d; border-radius: 20px; padding: 12px; box-shadow: 0 0 30px rgba(255,194,61,.55), 0 0 60px rgba(255,63,209,.3); display: flex; flex-direction: column; gap: 8px; }
+.bandithead { display: flex; align-items: center; gap: 8px; }
+.bandithead b.neon-amber { flex: 1; font-size: 16px; line-height: 1.15; min-width: 0; }
+.bandithead .bonuspill { font-size: 13px; white-space: nowrap; }
+.bandithead .iconbtn { min-width: 40px; }
+.banditsub { text-align: center; font-weight: 800; color: #d8feff; }
+.banditpop .reels { display: grid; grid-template-columns: repeat(3, 1fr) .72fr; gap: 6px; background: #120410; padding: 8px; border-radius: 12px; border: 3px solid #c8922e; }
+.banditpop .reel { height: 96px; border-radius: 8px; background: linear-gradient(180deg, #cdbf9a, #fffdf2 30%, #fffdf2 70%, #cdbf9a); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid #6b4a12; }
+.banditpop .reel .sym { display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1a1200; line-height: 1; font-size: 40px; }
+.banditpop .reel .sym .bar { font-size: 24px; color: #c0182b; letter-spacing: 1px; }
+.banditpop .reel .sym .oxo { font-size: 26px; display: flex; gap: 1px; }
+.banditpop .reel .sym .oxo i { color: #1d4ed8; font-style: normal; }
+.banditpop .reel .sym .dud { font-size: 30px; color: #8a8a8a; }
+.banditpop .reel.bonus { border-color: #ffc83d; background: linear-gradient(180deg, #3a2a08, #1a1205 30%, #1a1205 70%, #3a2a08); }
+.banditpop .reel.bonus .sym .star { font-size: 42px; color: #ffc83d; filter: drop-shadow(0 0 8px #ffc83d); }
+.banditpop .reel.bonus .sym .blank { font-size: 26px; color: #6b5a30; }
+.banditpop .reel.spin .sym { animation: banditroll .12s linear infinite; filter: blur(1.5px); }
+@keyframes banditroll { 0% { transform: translateY(-40%); } 100% { transform: translateY(40%); } }
+body.reduce .banditpop .reel.spin .sym { animation: none; }
+.banditresult { text-align: center; font-weight: 900; font-size: 17px; min-height: 26px; color: #d8feff; }
+.banditresult.win { color: #ffe27a; text-shadow: 0 0 10px rgba(255,194,61,.7); }
+.banditwon { text-align: center; font-weight: 800; color: #d8feff; }
+.banditwon b { color: #ffd76a; }
+.banditspin { font-size: 20px; }
+.banditspin.hidden { display: none; }
+
+.banditowner .seg.presets { flex-wrap: wrap; justify-content: flex-end; }
+.banditowner .seg button { font-size: 13px; }
+.banditowner .row { flex-wrap: wrap; }
+
+/* TV podium callouts */
+.tvbonus { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 8px; }
+.tvbonus:empty { display: none; }
+.tvbonus .tvc { padding: 6px 18px; border-radius: 999px; font-weight: 900; font-size: 26px; border: 3px solid; }
+.tvbonus .tvc.win { color: #ffe27a; border-color: #ffc23d; box-shadow: 0 0 16px rgba(255,194,61,.6); }
+.tvbonus .tvc.lucky { color: #ff9ff0; border-color: #ff3fd1; box-shadow: 0 0 16px rgba(255,63,209,.6); }
+.acidpill.lobbypill { margin-top: 10px; font-size: 14px; }

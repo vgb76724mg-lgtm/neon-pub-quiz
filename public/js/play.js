@@ -2,6 +2,7 @@
 import * as A from "./audio.js";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet, walletProfile } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
+import { initQuizBandit, onQuizRender, onQuizJoined, onOwnerUnlocked } from "./quiz-bandit.js";
 
 const PIN_COLS = ["#ff3fd1", "#2df3ff", "#ffc23d", "#7dff6b", "#ff8a3d", "#b388ff", "#ff5a6e", "#ffffff"];
 function photoPinsHTML(pins) {
@@ -146,6 +147,7 @@ function onMsg(m) {
   if (m.t === "joined") {
     joined = true; pid = m.pid; room = m.code;
     lsSet("npq.pid." + room, pid);
+    onQuizJoined(myName() || (you && you.name) || "");
     history.replaceState(null, "", "/play?room=" + room + (m.solo ? "&solo=1" : ""));
     $("joinErr").textContent = "";
     return;
@@ -157,7 +159,7 @@ function onMsg(m) {
     return;
   }
   if (m.t === "pinNeeded") { toast("Enter the owner PIN for host dials"); return; }
-  if (m.t === "unlocked" || m.t === "settingsSaved") { $("hOwner").classList.remove("hidden"); return; }
+  if (m.t === "unlocked" || m.t === "settingsSaved") { onOwnerUnlocked(); $("hOwner").classList.remove("hidden"); return; }
   if (m.t === "askedReset") { lsSet(USED_KEY, []); toast("Asked questions reset"); return; }
   if (m.t === "you") { you = m;  if (st) render(); return; }
   if (m.t !== "state") return;
@@ -815,3 +817,12 @@ function nudgeForPhase() {
 }
 
 window.__npq = { get state() { return st; }, get you() { return you; } };
+
+// ---------- Bonus Bandit + instant Acid Wallet (thin wrapper over the shared aoaBanditCore.js). Credit: JS47 ----------
+initQuizBandit({ getState: () => st, getYou: () => you, send: (m) => sock.send(m), isJoined: () => joined });
+{
+  const prevRender = render;
+  render = function () { prevRender(); onQuizRender(); };
+}
+if (isOwnerPhone()) onOwnerUnlocked();
+

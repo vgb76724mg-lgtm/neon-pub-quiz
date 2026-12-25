@@ -208,6 +208,16 @@ function renderWinner() {
   const order = [1, 0, 2];
   $("podium").innerHTML = order.map(i => { const p = w.podium[i]; if (!p) return ""; return '<div class="pod p' + (i + 1) + '">' + avatarHTML(p, i === 0 ? 84 : 66) + '<div class="pnm">' + esc(p.name) + '</div><div class="psc">' + p.score + ' pts</div><div class="blk">' + (i + 1) + "</div></div>"; }).join("");
   $("winNote").textContent = "Every phone shows its own finishing place · " + w.board.length + " players · fun points only";
+  const a = w.bonusAward, tb = $("tvBonus");
+  if (tb) {
+    const sp = n => n + (n === 1 ? " spin" : " spins");
+    let h = "";
+    if (a && a.enabled) {
+      h += '<span class="tvc win">🎰 WINNER BONUS: ' + esc((a.winnerNames || [w.name]).join(" & ")) + " · " + sp(a.winnerSpins) + "</span>";
+      if (a.luckySeatName) h += '<span class="tvc lucky">🎰 LUCKY SEAT BONUS: ' + esc(a.luckySeatName) + " · " + sp(a.luckySeatSpins) + "</span>";
+    }
+    tb.innerHTML = h;
+  }
 }
 
 function onPhaseChange(prev, phase) {

@@ -14,6 +14,7 @@ import {
   MAX_PLAYERS, QUESTION_COUNTS, SCORE,
   isReservedOwnerName, RESERVED_NAME_MSG,
 } from "../shared/quiz.js";
+import { BONUS_DEFAULTS, cleanBonusSettings, computeBonusAward } from "../shared/bonusAward.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
@@ -89,7 +90,7 @@ export function createQuizServer(opts = {}) {
   function makeRoom() {
     const room = {
       code: newCode(), hosts: new Set(), players: new Map(), createdAt: Date.now(),
-      settings: { questionCount: 20, seconds: 20, speedBonus: true, botsAnswer: true, revealSeconds: 7 },
+      settings: { questionCount: 20, seconds: 20, speedBonus: true, botsAnswer: true, revealSeconds: 7, ...BONUS_DEFAULTS },
       phase: "lobby", questions: [], qIndex: -1, timer: null, botTimers: [],
       phaseEndsAt: 0, phaseStartedAt: 0, paused: false, pausedLeft: 0, tick: 0,
       tie: null, winner: null, lastResult: null, solo: false, gameNo: 0,
@@ -218,7 +219,8 @@ export function createQuizServer(opts = {}) {
         stage: room.tie.stage, history: room.tie.history, forced: room.tie.forced, out: room.tie.out.map(pid => room.players.get(pid)?.name).filter(Boolean),
       };
     }
-    if (room.phase === "finished" && room.winner) st.winner = room.winner;
+    if (room.phase === "finished" && room.winner) st.winner = Object.assign({}, room.winner, { bonusAward: bonusAwardFor(room) });
+    st.gameNo = room.gameNo;
     return st;
   }
   function youState(room, p) {
@@ -500,6 +502,14 @@ export function createQuizServer(opts = {}) {
     broadcast(room);
   }
 
+  // End-of-quiz Bonus Bandit award: deterministic from the room code, game number and final board,
+  // so every phone and the TV see the same Winner Bonus + Lucky Seat. Fun play-money spins only.
+  function bonusAwardFor(room) {
+    const b = room.finalBoard || (room.winner && room.winner.board) || [];
+    const seed = room.code + "#" + room.gameNo + "#" + b.map(x => x.pid + ":" + x.score).join(",");
+    return computeBonusAward(b, room.settings, seed);
+  }
+
   function backToLobby(room) {
     clearTimers(room);
     room.phase = "lobby"; room.qIndex = -1; room.questions = []; room.tie = null; room.winner = null; room.paused = false;
@@ -553,6 +563,7 @@ export function createQuizServer(opts = {}) {
     if (typeof m.speedBonus === "boolean") room.settings.speedBonus = m.speedBonus;
     if (typeof m.botsAnswer === "boolean") room.settings.botsAnswer = m.botsAnswer;
     if (m.revealSeconds !== undefined && Number.isFinite(Number(m.revealSeconds))) room.settings.revealSeconds = clamp(Math.round(Number(m.revealSeconds)), 3, 20);
+    Object.assign(room.settings, cleanBonusSettings(m)); // Bonus Bandit owner dials
   }
 
   function isController(ws) {
@@ -632,6 +643,18 @@ export function createQuizServer(opts = {}) {
     }
     const room = ws.room; if (!room) return;
     const p = ws.player;
+
+    // Bonus Bandit owner dials: any phone/TV that enters the owner PIN may change them (not only the host).
+    if (m.t === "bonusSettings") {
+      if (!ws.ownerOk) {
+        if (String(m.pin || "") !== OWNER_PIN) return send(ws, { t: "pinNeeded", for: m.t });
+        ws.ownerOk = true;
+      }
+      Object.assign(room.settings, cleanBonusSettings(m));
+      broadcast(room); send(ws, { t: "settingsSaved", settings: room.settings });
+      return;
+    }
+    if (m.t === "unlock" && !isController(ws)) { if (String(m.pin || "") === OWNER_PIN) ws.ownerOk = true; send(ws, { t: ws.ownerOk ? "unlocked" : "pinBad" }); return; }
 
     if (p && (m.t === "answer")) { recordResponse(room, p, m); return; }
     if (p && m.t === "buzz") { onBuzz(room, p); return; }
