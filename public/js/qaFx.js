@@ -101,10 +101,15 @@ function decorateAnswers(answers, fx) {
       const u = document.createElement("span"); u.className = "fxunder"; u.setAttribute("aria-hidden", "true"); b.appendChild(u);
     } else if (fx === "fx-split") {
       const col = { a: "#ff5ad8", b: "#5cf6ff", c: "#ffd166", d: "#c084fc" }[CLS[i]] || "#fff";
-      const r = b.getBoundingClientRect();
-      const w = Math.max(10, r.width + 6), h = Math.max(10, r.height + 6), rad = h / 2;
+      // Layout size (offsetWidth/Height), NOT getBoundingClientRect: the qaSnap entrance starts at scaleX(.2),
+      // which squashed the measured box and drew the trace as a thick circle over the A/B/C/D letter badge.
+      const lw = b.offsetWidth || b.getBoundingClientRect().width, lh = b.offsetHeight || b.getBoundingClientRect().height;
+      const w = Math.max(10, lw + 6), h = Math.max(10, lh + 6);
+      let rad = h / 2;
+      try { const br = parseFloat(getComputedStyle(b).borderTopLeftRadius); if (Number.isFinite(br) && br > 0) rad = Math.min(h / 2, br + 3); } catch {}
+      rad = Math.max(4, Math.min(rad, w / 2));
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("class", "fxtrace"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("class", "fxtrace"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("viewBox", "0 0 " + w + " " + h); svg.setAttribute("preserveAspectRatio", "none");
       svg.innerHTML = '<rect class="glow" pathLength="1" x="3" y="3" width="' + (w - 6) + '" height="' + (h - 6) + '" rx="' + (rad - 3) + '" ry="' + (rad - 3) + '" stroke="' + col + '"></rect>' +
         '<rect pathLength="1" x="3" y="3" width="' + (w - 6) + '" height="' + (h - 6) + '" rx="' + (rad - 3) + '" ry="' + (rad - 3) + '" stroke="' + col + '"></rect>';
       b.appendChild(svg);

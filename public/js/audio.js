@@ -2,7 +2,7 @@
 // Layers: master volume, tick volume, mute. Unlocked on first tap for iPhone / mobile.
 const KEY = "npq.sound.v1";
 const safe = (s) => { try { return JSON.parse(s || "{}") || {}; } catch { return {}; } };
-export const sound = Object.assign({ master: 0.8, tick: 0.9, muted: false }, safe(localStorage.getItem(KEY)));
+export const sound = Object.assign({ master: 0.8, tick: 0.9, muted: false }, safe(typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null));
 let ctx = null, masterGain = null, tickGain = null;
 
 function save() { try { localStorage.setItem(KEY, JSON.stringify(sound)); } catch {} }
@@ -28,12 +28,14 @@ function apply() {
 }
 export function setSound(patch) { Object.assign(sound, patch); apply(); save(); }
 export function isUnlocked() { return !!ctx && ctx.state === "running"; }
+/** Shared unlocked context + master bus for plug-in layers (Pub Atmosphere Pack). Null ctx until the first tap. */
+export function audioGraph() { return { ctx, master: masterGain }; }
 
 const EVS = ["touchend", "pointerdown", "mousedown", "keydown"];
 function firstTap() { unlock(); if (ctx && ctx.state === "running") EVS.forEach(ev => window.removeEventListener(ev, firstTap, true)); }
-EVS.forEach(ev => window.addEventListener(ev, firstTap, true));
-window.addEventListener("pointerdown", () => { if (ctx && ctx.state !== "running") unlock(); }, true);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && ctx && ctx.state !== "running") unlock(); });
+if (typeof window !== "undefined") { EVS.forEach(ev => window.addEventListener(ev, firstTap, true));
+window.addEventListener("pointerdown", () => { if (ctx && ctx.state !== "running") unlock(); }, true); }
+if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (!document.hidden && ctx && ctx.state !== "running") unlock(); });
 
 function tone({ freq = 440, end = null, dur = 0.12, type = "sine", gain = 0.5, at = 0, out = null, attack = 0.004 }) {
   if (!ctx) return;
@@ -130,8 +132,8 @@ function decodeLap(name) {
 }
 export function preloadFairgroundLaps() { if (!ctx) return; for (const k of Object.keys(LAP_URLS)) decodeLap(k); }
 // Warm the laps as soon as the audio context is unlocked by the first tap.
-EVS.forEach(ev => window.addEventListener(ev, () => preloadFairgroundLaps(), true));
-window.addEventListener("pointerdown", () => preloadFairgroundLaps(), true);
+if (typeof window !== "undefined") { EVS.forEach(ev => window.addEventListener(ev, () => preloadFairgroundLaps(), true));
+window.addEventListener("pointerdown", () => preloadFairgroundLaps(), true); }
 
 const lapLive = {};
 function startLap(name, buf, { when = 0, gain = 1 } = {}) {

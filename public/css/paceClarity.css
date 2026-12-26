@@ -1,0 +1,186 @@
+/* Neon Pub Quiz — pace & clarity pass (26 Dec 2026, JS47).
+   Phone: bigger question + chunkier answer pills / Safe Tumbler that fill the screen,
+   unmistakable RIGHT / WRONG reveal banner, correct-answer callout and 4-answer result list.
+   TV: stronger emerald correct-answer glow on the reveal. Loaded last. */
+
+/* ---------- Phone question: fill the screen with big, arm's-length text ---------- */
+.phone #pq .phead { font-size: 17px; }
+.phone #pq .phead .badge { font-size: 14px; }
+.phone #pq .pqtext {
+  font-size: clamp(27px, 7.4vw, 34px);
+  line-height: 1.16;
+  padding: 14px 14px;
+  flex: 0 0 auto;
+}
+.phone #pq .pans.answers:not(.tumbler-hidden) {
+  flex: 1 1 auto;
+  gap: 14px;
+  grid-template-rows: repeat(4, minmax(70px, 1fr));
+}
+.phone #pq .pans .ans {
+  font-size: clamp(25px, 6.8vw, 31px);
+  font-weight: 900;
+  padding: 8px 20px;
+  gap: 16px;
+  border-radius: 999px;
+}
+.phone #pq .pans .ans .ltr { font-size: clamp(22px, 6vw, 28px); width: 1.7em; height: 1.7em; }
+.phone #pq .pans.oocards .ans { border-radius: 24px; }
+.phone #pq .plock { font-size: 15px; }
+
+/* Safe Tumbler: let the 4 answer pills grow into their slots instead of capping at 68px */
+.phone .stdrum .st-item .ans {
+  height: calc(100% - 4px);
+  max-height: none;
+  font-size: clamp(23px, 6.2vw, 29px);
+  font-weight: 900;
+  padding-left: 18px;
+}
+.phone .stdrum .st-item .ans .ltr { font-size: clamp(20px, 5.4vw, 26px); width: 1.7em; height: 1.7em; }
+.phone .stdrum .st-plate { font-size: 12px; }
+.phone #pq.haspic .stdrum .st-item .ans { font-size: clamp(18px, 4.8vw, 22px); }
+
+/* ---------- Phone reveal ---------- */
+.phone #pr { gap: 10px; justify-content: flex-start; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+.phone #pr .verdict {
+  flex: 0 0 auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border-radius: 22px;
+  padding: 12px 10px 12px;
+  margin: 0;
+  border: 4px solid;
+  line-height: 1;
+}
+.phone #pr .verdict .vmain {
+  font-size: clamp(40px, 11.5vw, 56px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.phone #pr .verdict .vicon { font-weight: 900; }
+.phone #pr .verdict.ok {
+  color: #f2fff0;
+  border-color: #7dff6b;
+  background: linear-gradient(180deg, #1f8a2e 0%, #0f5a1c 55%, #083a12 100%);
+  box-shadow: 0 0 26px rgba(125,255,107,.75), 0 0 60px rgba(125,255,107,.35), inset 0 2px 0 rgba(255,255,255,.35);
+  text-shadow: 0 2px 0 rgba(0,0,0,.45), 0 0 14px rgba(190,255,170,.8);
+}
+.phone #pr .verdict.ok .vpts { color: #fff7c2; }
+.phone #pr .verdict.no {
+  color: #fff3f4;
+  border-color: #ff5a6e;
+  background: linear-gradient(180deg, #b3122e 0%, #7a0a1e 55%, #4a0512 100%);
+  box-shadow: 0 0 26px rgba(255,60,90,.75), 0 0 60px rgba(255,60,90,.35), inset 0 2px 0 rgba(255,255,255,.3);
+  text-shadow: 0 2px 0 rgba(0,0,0,.5), 0 0 14px rgba(255,150,160,.8);
+}
+.phone #pr .verdict.timeout { border-color: #ffb13d; }
+.phone #pr .verdict .vstreak {
+  font-size: clamp(15px, 4.2vw, 19px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #2a1a00;
+  background: linear-gradient(180deg, #ffe08a, #ffb52e);
+  border-radius: 999px;
+  padding: 3px 12px;
+  text-shadow: none;
+  box-shadow: 0 0 12px rgba(255,194,61,.8);
+}
+
+/* Correct-answer callout card */
+.phone #pr #rAnswer.rcallout {
+  flex: 0 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  border: 2px solid rgba(125,255,107,.75);
+  background: linear-gradient(180deg, rgba(16, 70, 28, .72), rgba(6, 30, 12, .82));
+  color: #fff;
+  font-size: clamp(20px, 5.6vw, 26px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.phone #pr #rAnswer .rcall-lbl { font-size: .72em; letter-spacing: 1.5px; text-transform: uppercase; color: #b6ff9e; font-weight: 900; }
+.phone #pr #rAnswer .rcall-lbl:empty { display: none; }
+.phone #pr #rAnswer .rcall-ans { font-weight: 900; }
+.phone #pr #rAnswer .rcall-ans b { color: #b6ff9e; }
+.phone #pr #rAnswer .rcall-pick { font-size: .82em; color: #ffb3bc; font-weight: 800; }
+.phone #pr #rAnswer .rcall-pick b { color: #ff7a8a; }
+.phone #pr #rAnswer .rcall-why, .phone #pr #rAnswer .rbonus { font-size: .72em; color: #ffe9a8; font-weight: 700; }
+
+/* 4-answer result list */
+.phone #pr .rchoices {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(46px, 1fr));
+  gap: 8px;
+}
+.phone #pr .rchoices.hidden { display: none; }
+.phone #pr .rchoices .ans {
+  min-height: 0;
+  font-size: clamp(20px, 5.6vw, 26px);
+  font-weight: 900;
+  padding: 4px 14px;
+  gap: 12px;
+  border-radius: 999px;
+}
+.phone #pr .rchoices .ans .ltr { font-size: .9em; }
+.phone #pr .rchoices .ans .txt { padding-right: 4px; }
+.phone #pr .rchoices .ans.right {
+  background: linear-gradient(180deg, rgba(46, 150, 52, .85), rgba(14, 80, 24, .92));
+  border-color: #9dff88;
+  color: #fff;
+  opacity: 1;
+  box-shadow: 0 0 18px #7dff6b, 0 0 40px rgba(125,255,107,.55), inset 0 0 18px rgba(190,255,170,.35);
+}
+.phone #pr .rchoices .ans.wrongpick {
+  background: linear-gradient(180deg, rgba(150, 24, 44, .85), rgba(80, 8, 20, .92));
+  border-color: #ff6b7d;
+  color: #fff;
+  opacity: 1;
+  box-shadow: 0 0 16px rgba(255,70,95,.85), inset 0 0 14px rgba(255,90,110,.3);
+}
+.phone #pr .rchoices .ans.dim { opacity: .32; filter: saturate(.3); }
+.phone #pr .rbadge {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: clamp(12px, 3.4vw, 15px);
+  font-weight: 900;
+  letter-spacing: .5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.phone #pr .rbadge.ok { color: #04160a; background: #8dff7a; box-shadow: 0 0 12px #7dff6b; }
+.phone #pr .rbadge.no { color: #fff; background: #d81f3c; box-shadow: 0 0 12px rgba(255,70,95,.9); }
+.phone #pr .ooreveal .ans.wrongpick { position: relative; border-color: #ff6b7d; box-shadow: 0 0 16px rgba(255,70,95,.85); }
+.phone #pr .ooreveal .ans .rbadge.no { position: absolute; right: 6px; top: 6px; }
+
+.phone #pr #rNugget { flex: 0 0 auto; margin: 0 2px; }
+.phone #pr .rextra { flex: 0 1 auto; min-height: 0; }
+.phone #pr .myrank { flex: 0 0 auto; padding: 8px 10px; font-size: clamp(20px, 5.4vw, 25px); }
+.phone #pr .lb { flex: 0 1 auto; min-height: 0; gap: 6px; font-size: clamp(17px, 4.6vw, 21px); overflow: hidden; }
+.phone #pr .lb li { padding-top: 6px; padding-bottom: 6px; min-height: 44px; }
+.phone #pr .lb .av { width: 34px !important; height: 34px !important; }
+.phone #pr .lb .nm { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.1; }
+
+/* When the 4-answer list is showing, keep the nugget readable but compact */
+.phone #pr:has(.rchoices:not(.hidden)) #rNugget { font-size: clamp(17px, 4.6vw, 21px); padding: 8px 12px; line-height: 1.28; }
+
+/* Short phones: tighten */
+@media (max-height: 700px) {
+  .phone #pr .verdict .vmain { font-size: 36px; }
+  .phone #pr .lb li:nth-child(n+3) { display: none; }
+}
+
+/* ---------- TV reveal: unmistakable emerald correct answer ---------- */
+.tv #question .tvans .ans.right,
+.tv #tie .ans.right {
+  background: linear-gradient(180deg, rgba(46, 160, 54, .9), rgba(14, 86, 26, .95)) !important;
+  border-color: #a6ff92 !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  box-shadow: 0 0 26px #7dff6b, 0 0 60px rgba(125,255,107,.6), inset 0 0 22px rgba(200,255,180,.4) !important;
+}
+.tv #question .tvans .ans.right .txt, .tv #tie .ans.right .txt { color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.45); }
+.tv #question .tvans .ans.dim { opacity: .34; }

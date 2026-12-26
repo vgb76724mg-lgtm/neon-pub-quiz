@@ -199,3 +199,175 @@ body[data-category="history"], [data-category="history"] { --cat-accent: #e4b84a
   border-color: #e4b84a;
   box-shadow: 0 0 16px rgba(228, 184, 74, .55), 0 0 28px rgba(142, 27, 50, .35);
 }
+
+/* Rotherham, Dalton & St Leonard's Local Legends — Yorkshire gold + heritage emerald. */
+body[data-category="local"], [data-category="local"] { --cat-accent: #e6c15a; }
+#question[data-category="local"], #pq[data-category="local"], #pr[data-category="local"] {
+  box-shadow: inset 0 0 0 4px #d4af37, inset 0 0 0 7px #1f7a4d, inset 0 0 46px rgba(31, 122, 77, .42);
+}
+#question[data-category="local"] #qRound,
+#pq[data-category="local"] #pRound {
+  color: #ffe9a8;
+  border-color: #d4af37;
+  background: linear-gradient(180deg, #1f6a42 0%, #0e3a24 58%, #082016 100%);
+  box-shadow: 0 1px 0 rgba(255, 236, 180, .35) inset, 0 0 12px rgba(212, 175, 55, .55), 0 0 18px rgba(31, 122, 77, .45);
+  text-shadow: 0 0 10px #145c38, 0 0 18px rgba(230, 193, 90, .85);
+}
+#question[data-category="local"] .qtext,
+#pq[data-category="local"] .pqtext {
+  border-color: #d4af37;
+  box-shadow: 0 0 16px rgba(212, 175, 55, .5), 0 0 28px rgba(31, 122, 77, .38);
+}
+#qFact { white-space: pre-line; }
+#qFact.nugget, #rNugget {
+  white-space: pre-line;
+}
+#rNugget {
+  margin: 8px 10px 4px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid #d4af37;
+  background: linear-gradient(180deg, rgba(31, 90, 56, .55), rgba(12, 28, 20, .72));
+  color: #fff4d2;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: 0 0 14px rgba(212, 175, 55, .28);
+}
+#question[data-category="local"] #qFact {
+  color: #fff6d8;
+  font-size: 28px;
+  line-height: 1.28;
+  padding: 8px 22px 10px;
+  margin: 2px 40px 4px;
+  border-radius: 16px;
+  border: 1px solid #d4af37;
+  background: linear-gradient(180deg, rgba(22, 74, 46, .72), rgba(8, 24, 16, .82));
+  box-shadow: 0 0 16px rgba(212, 175, 55, .28);
+  text-shadow: 0 1px 0 rgba(0,0,0,.65), 0 0 12px rgba(212, 175, 55, .35);
+}
+
+/* ---------- Bigger text & better proportions (Gavin, 26 Dec 2026: "big txt pls ? Proportions", JS47) ---------- */
+/* TV question banner: larger, bolder, commands the top card */
+.tv #question .qtext {
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 1.1;
+  padding: 10px 28px;
+}
+/* TV A/B/C/D pills: bigger bold answer text + slightly bigger letter badges */
+.tv #question .tvans .ans {
+  font-size: clamp(34px, 3.7vw, 52px);
+  font-weight: 900;
+  line-height: 1.06;
+  gap: 22px;
+}
+.tv #question .tvans .ans .txt { font-size: inherit; font-weight: 900; }
+.tv #question .tvans .ans .ltr {
+  font-size: clamp(30px, 3.2vw, 46px);
+  width: 1.5em;
+  height: 1.5em;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.tv #question .tvans.answers-stacked .ans { font-size: clamp(30px, 3.3vw, 48px); }
+.tv #question .tvans.answers-stacked .ans .ltr { font-size: clamp(26px, 2.7vw, 40px); }
+
+/* TV reveal: answer + "Did you know?" nugget, bigger and readable across the pub */
+.tv #question #qFact,
+.tv #question[data-category="local"] #qFact,
+.tv #question #qFact.nugget {
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 800;
+  line-height: 1.28;
+  padding: 10px 28px 12px;
+}
+
+/* Phone reveal: bigger headline, answer, nugget, rank and leaderboard */
+.phone #pr { gap: 16px; justify-content: space-evenly; padding-bottom: 16px; }
+.phone #pr .verdict { font-size: clamp(44px, 12vw, 58px); padding: 10px 0 2px; line-height: 1.05; }
+.phone #pr #rAnswer { font-size: clamp(22px, 6vw, 28px); font-weight: 800; color: #fff; }
+.phone #pr #rNugget {
+  font-size: clamp(20px, 5.4vw, 25px);
+  line-height: 1.38;
+  padding: 14px 16px;
+  margin: 6px 4px 4px;
+  border-width: 2px;
+  border-radius: 18px;
+}
+.phone #pr .myrank { font-size: clamp(26px, 7vw, 32px); padding: 14px 10px; }
+.phone #pr .lb { font-size: clamp(21px, 5.6vw, 26px); display: flex; flex-direction: column; gap: 12px; }
+.phone #pr .lb li { padding-top: 14px; padding-bottom: 14px; min-height: 68px; }
+.phone #pr .lb .av { width: 44px !important; height: 44px !important; }
+
+/* TV reveal: reserve room for the answer pills so the bigger nugget banner sits below them, never over them */
+.tv #question:has(#qFact:not(.hidden)) .tvans { flex: 1 0 auto; min-height: min-content; }
+.tv #question:has(#qFact:not(.hidden)) .tvans .ans { min-height: 56px; }
+.tv #question:has(#qFact:not(.hidden)) #qFact,
+.tv #question[data-category="local"]:has(#qFact:not(.hidden)) #qFact {
+  font-size: clamp(26px, 2.5vw, 36px);
+  padding: 8px 26px 10px;
+  flex: 0 1 auto;
+}
+
+/* TV reveal: smaller question banner + slimmer pills leave the full nugget banner on screen */
+.tv #question:has(#qFact:not(.hidden)) .qtext { font-size: clamp(28px, 3vw, 42px); padding: 6px 24px; }
+.tv #question:has(#qFact:not(.hidden)) .tvans { flex: 1 1 auto; min-height: 0; }
+.tv #question:has(#qFact:not(.hidden)) .tvans .ans { font-size: clamp(26px, 2.8vw, 40px); padding-top: 6px; padding-bottom: 6px; }
+.tv #question:has(#qFact:not(.hidden)) .tvans .ans .ltr { font-size: clamp(22px, 2.3vw, 34px); }
+.tv #question:has(#qFact:not(.hidden)) #qFact,
+.tv #question[data-category="local"]:has(#qFact:not(.hidden)) #qFact { flex: 0 0 auto; font-size: clamp(26px, 2.6vw, 36px); }
+
+/* Stacked long answers on reveal: keep 4 full-width rows, compact enough that the big nugget stays fully on screen */
+.tv #question:has(#qFact:not(.hidden)) .tvans.answers-stacked {
+  flex: 0 0 auto;
+  min-height: min-content;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(4, minmax(40px, auto));
+  gap: 5px;
+  padding-left: 6%;
+  padding-right: 6%;
+  align-content: center;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.tv #question:has(#qFact:not(.hidden)) .tvans.answers-stacked .ans {
+  min-height: 40px;
+  height: auto;
+  max-height: none;
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.05;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  overflow: visible;
+}
+.tv #question:has(#qFact:not(.hidden)) .tvans.answers-stacked .ans .ltr { font-size: clamp(20px, 2vw, 28px); width: 1.35em; height: 1.35em; }
+.tv #question:has(#qFact:not(.hidden)):has(.answers-stacked) .qtext { font-size: clamp(24px, 2.5vw, 34px); padding: 4px 22px; }
+.tv #question:has(#qFact:not(.hidden)):has(.answers-stacked) #qFact,
+.tv #question[data-category="local"]:has(#qFact:not(.hidden)):has(.answers-stacked) #qFact {
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.22;
+  padding: 6px 24px 8px;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+/* Stacked question (not reveal): let a wrapped long answer grow its pill instead of spilling out */
+.tv #question:not(:has(#qFact:not(.hidden))) .tvans.answers-stacked {
+  grid-template-rows: repeat(4, minmax(min-content, 1fr));
+}
+.tv #question:not(:has(#qFact:not(.hidden))) .tvans.answers-stacked .ans {
+  min-height: min-content;
+  height: auto;
+  overflow: visible;
+}
+.tv #question:not(:has(#qFact:not(.hidden))) .tvans.answers-stacked .ans .txt {
+  line-height: 1.05;
+}
+
+.tv #question:has(#qFact:not(.hidden)) .tvans .ans.right { padding-right: 148px; }
+.tv #question:has(#qFact:not(.hidden)) .tvans .ans.right::after { font-size: 22px; padding: 4px 12px; }

@@ -3,6 +3,7 @@ import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 import * as A from "./audio.js?v=fg3";
 import { applyQaFx, mountFxSetting, mountAnswerStyleSetting, createTumbler, getAnswerStyle } from "./qaFx.js?v=fg6";
 import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLights.js?v=fg2";
+import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST } from "./pubAtmosphere.js?v=pa1";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet, walletProfile } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 import { initQuizBandit, onQuizRender, onQuizJoined, onOwnerUnlocked } from "./quiz-bandit.js";
@@ -252,6 +253,7 @@ function render() {
   revealResultSound();
   $("hostTools").classList.toggle("hidden", !(you && you.isHost));
   if (st) { $("hAskedN").textContent = st.askedCount ?? 0; $("hBankN").textContent = st.bankSize ?? 30; $("hPause").textContent = st.paused ? "▶ Resume" : "⏸ Pause"; document.querySelectorAll("[data-hqc]").forEach(b => b.classList.toggle("on", Number(b.dataset.hqc) === st.settings.questionCount)); }
+  if (st && st.settings.revealSeconds && $("hRev") && document.activeElement !== $("hRev")) { $("hRev").value = st.settings.revealSeconds; $("hRevV").textContent = st.settings.revealSeconds; }
   syncPubPlay();
 }
 
@@ -321,7 +323,7 @@ function renderQ() {
 }
 
 
-const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk", history: "history" };
+const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk", history: "history", dalton: "local", town: "local", wentworth: "local", legends: "local", rotherham_local_legends_30_sport: "local" };
 function applyCategory(el, q) {
   const cat = q && CAT_BY_ROUND[q.round] ? CAT_BY_ROUND[q.round] : "gk";
   if (el) el.dataset.category = cat;
@@ -610,17 +612,60 @@ function renderReveal() {
   const v = $("rVerdict");
   const pts = last ? last.points || 0 : 0;
   const special = !CHOICE.includes(type);
+  const answeredIt = !!(last && (last.choice != null || last.value != null));
+  const streakN = last && last.correct ? (you && you.streak) || 0 : 0;
+  const streakBadge = streakN >= 2 ? '<span class="vstreak">🔥 ' + streakN + ' IN A ROW</span>' : "";
   if (last && (last.correct || pts > 0)) {
-    const label = last.correct ? (special && last.closest && !last.exact && type !== "put_in_order" ? "CLOSEST! +" : "CORRECT! +") : "+";
-    v.textContent = label + pts; v.className = "verdict ok";
+    const word = last.correct ? (special && last.closest && !last.exact && type !== "put_in_order" ? "CLOSEST!" : "RIGHT!") : "POINTS!";
+    v.innerHTML = '<span class="vmain"><span class="vicon">✓</span> ' + word + ' <span class="vpts">+' + pts + "</span></span>" + streakBadge;
+    v.className = "verdict ok";
+  } else if (answeredIt) {
+    v.innerHTML = '<span class="vmain"><span class="vicon">✗</span> WRONG!</span>';
+    v.className = "verdict no";
+  } else {
+    v.innerHTML = '<span class="vmain"><span class="vicon">⏱</span> TIME\'S UP!</span>';
+    v.className = "verdict no timeout";
   }
-  else if (last && (last.choice != null || last.value != null)) { v.textContent = "Not this time"; v.className = "verdict no"; }
-  else { v.textContent = "Time's up!"; v.className = "verdict no"; }
   let extra = "";
 
   if (last && type === "closest_guess" && last.value != null) extra = "  (your guess: " + last.value + ")";
   if (last && type === "put_in_order" && last.hits != null) extra = "  (" + last.hits + " of 4 in the right place)";
-  $("rAnswer").textContent = answerLine(q) + extra + (last && last.correct && last.speed ? "  (speed bonus +" + last.speed + (last.streakBonus ? ", streak +" + last.streakBonus : "") + ")" : "");
+  const bonus = last && last.correct && last.speed ? "<span class=\"rbonus\">Speed bonus +" + last.speed + (last.streakBonus ? " · streak +" + last.streakBonus : "") + "</span>" : "";
+  const rc = $("rChoices");
+  if (CHOICE.includes(type) && Array.isArray(q.options) && Number.isInteger(q.answer)) {
+    const L = ["A", "B", "C", "D"];
+    const pick = last && Number.isInteger(last.choice) ? last.choice : null;
+    $("rAnswer").innerHTML = '<span class="rcall-lbl">Correct Answer:</span> <span class="rcall-ans"><b>' + L[q.answer] + "</b> — " + esc(q.options[q.answer]) + "</span>"
+      + (pick != null && pick !== q.answer ? '<span class="rcall-pick">Your pick: <b>' + L[pick] + "</b> — " + esc(q.options[pick]) + "</span>" : "")
+      + (q.why ? '<span class="rcall-why">' + esc(q.why) + "</span>" : "") + bonus;
+    $("rAnswer").className = "note center rcallout";
+    if (type === "odd_one_out" && q.icons) {
+      rc.classList.add("hidden");
+    } else {
+      rc.classList.remove("hidden");
+      const k = "rc" + q.index + "|" + pick + "|" + q.answer;
+      if (rc.dataset.key !== k) {
+        rc.innerHTML = q.options.map((o, i) => {
+          const isRight = i === q.answer, isWrongPick = pick === i && !isRight;
+          const cls = isRight ? "right" : isWrongPick ? "wrongpick" : "dim";
+          const badge = isRight ? '<span class="rbadge ok">✓ CORRECT</span>' : isWrongPick ? '<span class="rbadge no">✗ YOUR PICK</span>' : "";
+          return '<div class="ans ' + ["a", "b", "c", "d"][i] + " " + cls + '"><span class="ltr">' + L[i] + '</span><span class="txt">' + esc(o) + "</span>" + badge + "</div>";
+        }).join("");
+        rc.dataset.key = k;
+      }
+    }
+  } else {
+    rc.classList.add("hidden");
+    const line = answerLine(q) + extra;
+    $("rAnswer").innerHTML = '<span class="rcall-lbl">' + (type === "wheres_ball" ? "" : "Correct Answer:") + "</span> <span class=\"rcall-ans\">" + esc(type === "wheres_ball" ? line : line.replace(/^Answer:\s*/, "").replace(/^Correct order/, "Order")) + "</span>" + bonus;
+    $("rAnswer").className = "note center rcallout";
+  }
+  const nug = $("rNugget");
+  const nuggetText = (q && (q.nugget || q.fact)) ? String(q.nugget || q.fact).trim() : "";
+  if (nug) {
+    nug.classList.toggle("hidden", !nuggetText);
+    nug.textContent = nuggetText ? "Did you know? " + nuggetText : "";
+  }
   const rx = $("rExtra");
   if (type === "wheres_ball") {
     rx.classList.remove("hidden");
@@ -633,7 +678,7 @@ function renderReveal() {
         : artSVG(q.art, { ball: q.ball, ballKind: q.ballKind, pins: pinsSVG(pins) })) + ballReadoutHTML(q, pins, last);
       rx.dataset.key = k;
     }
-  } else if (type === "tv_picture" && q.art) {
+  } else if (type === "tv_picture" && q.art && $("rChoices").classList.contains("hidden")) {
     rx.classList.remove("hidden");
     rx.classList.remove("photo");
     const k = "pic" + q.index;
@@ -641,14 +686,15 @@ function renderReveal() {
   } else if (type === "odd_one_out" && q.icons) {
     rx.classList.remove("hidden");
     rx.classList.remove("photo");
-    const k = "oo" + q.index;
+    const ooPick = last && Number.isInteger(last.choice) ? last.choice : null;
+    const k = "oo" + q.index + "|" + ooPick;
     if (rx.dataset.key !== k) {
-      rx.innerHTML = '<div class="oocards ooreveal">' + q.options.map((o, i) => '<div class="ans ' + ["a", "b", "c", "d"][i] + (i === q.answer ? " right odd" : " dim") + '">' + iconSVG(q.icons[i]) + '<span class="txt">' + esc(o) + "</span></div>").join("") + "</div>";
+      rx.innerHTML = '<div class="oocards ooreveal">' + q.options.map((o, i) => '<div class="ans ' + ["a", "b", "c", "d"][i] + (i === q.answer ? " right odd" : ooPick === i ? " wrongpick" : " dim") + '">' + iconSVG(q.icons[i]) + '<span class="txt">' + esc(o) + "</span>" + (ooPick === i && i !== q.answer ? '<span class="rbadge no">✗ YOUR PICK</span>' : "") + "</div>").join("") + "</div>";
       rx.dataset.key = k;
     }
   } else rx.classList.add("hidden");
   $("rRank").innerHTML = you ? "You are <span class=\"neon-amber\">" + ordinal(you.rank) + "</span> of " + you.of + " · " + you.score + " pts" : "";
-  $("rBoard").innerHTML = st.board ? lbHTML(st.board, you && you.pid, 5) : "";
+  $("rBoard").innerHTML = st.board ? lbHTML(st.board, you && you.pid, 3) : "";
 }
 function ordinal(n) { if (!n) return "–"; const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 
@@ -813,6 +859,8 @@ $("hUnlock").onclick = () => { hpin = $("hPin").value.trim(); sock.send({ t: "un
 document.querySelectorAll("[data-hqc]").forEach(b => b.onclick = () => sock.send({ t: "settings", questionCount: Number(b.dataset.hqc), pin: hpin }));
 $("hSecs").onchange = () => sock.send({ t: "settings", seconds: Number($("hSecs").value), pin: hpin });
 $("hSecs").oninput = () => { $("hSecsV").textContent = $("hSecs").value; };
+$("hRev").onchange = () => sock.send({ t: "settings", revealSeconds: Number($("hRev").value), pin: hpin });
+$("hRev").oninput = () => { $("hRevV").textContent = $("hRev").value; };
 $("hAdd").onclick = () => sock.send({ t: "bots", add: 10, pin: hpin });
 $("hFill").onclick = () => sock.send({ t: "bots", fill: true, pin: hpin });
 $("hTie").onclick = () => sock.send({ t: "testTie", pin: hpin });
@@ -987,4 +1035,20 @@ function syncPubPlay() {
     list.innerHTML = pubs.map(p => '<span class="pubchip">' + avatarHTML(p, 30) + esc(p.name) + "</span>").join("");
   }
   playBanter.update(st, st.phase === "reveal" || st.phase === "tiebreakReveal" || st.phase === "finished");
+}
+
+
+// ---------- Pub Atmosphere Pack (26 Dec 2026, JS47): door clunk, pub murmur + glass clinks, thinking laps, Manu cameos ----------
+{
+  const paToast = (id) => { try { toast(MANU_TOAST + (id === "mackerel_oh_merde" ? "" : ""), 3200); } catch {} };
+  const pubAtmos = createPubAtmosphere({ scope: "play", onManu: paToast });
+  mountPlayerSettings(document.getElementById("settings"));
+  mountOwnerDials(document.getElementById("settings"));
+  const prevRenderPA = render;
+  render = function () {
+    prevRenderPA();
+    paSync();
+  };
+  const paSync = () => { try { if (pubAtmos && st) pubAtmos.setPhase(st, (st.phase === "question" || st.phase === "tiebreak") ? remaining(st, offset) / 1000 / (st.timeScale || 1) : null); } catch {} };
+  setInterval(paSync, 500); // keeps the final-5-seconds thinking-lap lift in time
 }

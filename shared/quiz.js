@@ -34,40 +34,62 @@ export function loadPack(file = path.join(ROOT, "packs", "classic_pub_01.json"))
 }
 
 /**
- * Default game bank: classic pub pack pooled with the British Pub-Night pack.
+ * Default game bank: classic pub pack pooled with the British Pub-Night pack
+ * and the Rotherham, Dalton & St Leonard's Local Legends pack.
  * loadPack() with no path stays the classic pack, so existing checks keep their original bank.
  * loadPack(explicitPath) still reads that one file.
  */
 export const POOLED_PACK_FILES = [
   path.join(ROOT, "packs", "classic_pub_01.json"),
   path.join(ROOT, "packs", "british_pub_night_150.json"),
+  path.join(ROOT, "packs", "rotherham_local_legends_30.json"),
 ];
 export function loadGamePack(files = POOLED_PACK_FILES) {
   const packs = files.map(f => loadPack(f));
   const rounds = [];
-  const seenRound = new Set();
-  for (const pack of packs) {
+  const seenRound = new Map(); // id -> round name
+  // A later pack may reuse a round id for a different round (Rotherham "sport" vs Terrace & Track).
+  // Keep both: give the later round a unique id and point that pack's questions at it.
+  const remaps = packs.map(() => ({}));
+  packs.forEach((pack, pi) => {
     for (const r of pack.rounds || []) {
-      if (seenRound.has(r.id)) continue;
-      seenRound.add(r.id);
-      rounds.push(r);
+      if (!seenRound.has(r.id)) {
+        seenRound.set(r.id, r.name);
+        rounds.push(r);
+        continue;
+      }
+      if (seenRound.get(r.id) === r.name) continue;
+      // Earlier pooled packs already share ids on purpose; only split a later local pack
+      // whose round id would otherwise inherit another pack's name and category.
+      if (!String(pack.pack || "").startsWith("rotherham_")) continue;
+      const prefix = String(pack.pack || "pack").replace(/[^a-z0-9]+/gi, "_");
+      let nid = prefix + "_" + r.id;
+      let n = 2;
+      while (seenRound.has(nid)) nid = prefix + "_" + r.id + "_" + (n++);
+      seenRound.set(nid, r.name);
+      rounds.push({ ...r, id: nid });
+      remaps[pi][r.id] = nid;
     }
-  }
+  });
   const questions = [];
   const tiebreakers = [];
   const seenQ = new Set();
-  for (const pack of packs) {
+  const take = (q, pi) => {
+    const nid = remaps[pi][q.round];
+    return nid ? { ...q, round: nid } : q;
+  };
+  packs.forEach((pack, pi) => {
     for (const q of pack.questions || []) {
       if (seenQ.has(q.id)) continue;
       seenQ.add(q.id);
-      questions.push(q);
+      questions.push(take(q, pi));
     }
     for (const q of pack.tiebreakers || []) {
       if (seenQ.has(q.id)) continue;
       seenQ.add(q.id);
-      tiebreakers.push(q);
+      tiebreakers.push(take(q, pi));
     }
-  }
+  });
   const base = packs[0] || {};
   return {
     ...base,

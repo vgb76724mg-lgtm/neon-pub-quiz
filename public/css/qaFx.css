@@ -133,6 +133,9 @@
 .fx-split .fxtrace { position: absolute; inset: -3px; width: calc(100% + 6px); height: calc(100% + 6px); pointer-events: none; overflow: visible; z-index: 4; }
 .fx-split .fxtrace rect { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: qaTrace .75s ease-out both; }
 .fx-split .fxtrace .glow { stroke-width: 11; opacity: .5; }
+/* phone: slim, subtle pill trace on the tall answer pills — never a thick neon ring around the A/B/C/D badges */
+.phone .fx-split .fxtrace rect { stroke-width: 2; }
+.phone .fx-split .fxtrace .glow { stroke-width: 4; opacity: .28; }
 .fx-split .ans:nth-child(1) .fxtrace rect { animation-delay: 1.9s; }
 .fx-split .ans:nth-child(2) .fxtrace rect { animation-delay: 2.07s; }
 .fx-split .ans:nth-child(3) .fxtrace rect { animation-delay: 2.24s; }

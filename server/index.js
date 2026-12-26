@@ -22,6 +22,12 @@ import {
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+// Reveal Hold pacing (Gavin, 26 Dec 2026: "game is fast .. answers correct or not are not clear").
+// Base hold 6 s (owner dial 3–10 s behind PIN 4444) + 2 s extra whenever a "Did you know?" nugget is on screen.
+export const REVEAL_HOLD_DEFAULT = 6;
+export const REVEAL_HOLD_MIN = 3;
+export const REVEAL_HOLD_MAX = 10;
+export const REVEAL_NUGGET_EXTRA = 2;
 export const OWNER_PIN = process.env.QUIZ_OWNER_PIN || "4444";
 const PACK = loadGamePack();
 const ROUND_BY_ID = Object.fromEntries(PACK.rounds.map(r => [r.id, r]));
@@ -107,7 +113,7 @@ export function createQuizServer(opts = {}) {
   function makeRoom() {
     const room = {
       code: newCode(), hosts: new Set(), players: new Map(), createdAt: Date.now(),
-      settings: { questionCount: 20, seconds: 20, speedBonus: true, botsAnswer: true, revealSeconds: 7, ...BONUS_DEFAULTS },
+      settings: { questionCount: 20, seconds: 20, speedBonus: true, botsAnswer: true, revealSeconds: REVEAL_HOLD_DEFAULT, ...BONUS_DEFAULTS },
       phase: "lobby", questions: [], qIndex: -1, timer: null, botTimers: [],
       phaseEndsAt: 0, phaseStartedAt: 0, paused: false, pausedLeft: 0, tick: 0,
       tie: null, winner: null, lastResult: null, solo: false, gameNo: 0,
@@ -451,8 +457,30 @@ export function createQuizServer(opts = {}) {
     room.lastResult = results;
     makeBanter(room, results);
     room.phase = "reveal";
-    schedule(room, room.settings.revealSeconds * 1000, () => afterReveal(room));
+    schedule(room, revealHoldMs(room), () => afterReveal(room));
     broadcast(room);
+  }
+
+  /** Reveal hold in (unscaled) ms: owner Reveal Hold dial + nugget reading time. */
+  function revealHoldMs(room) {
+    const q = room.questions[room.qIndex];
+    const nug = q ? String(q.nugget || q.fact || "").trim() : "";
+    return (room.settings.revealSeconds + (nug ? REVEAL_NUGGET_EXTRA : 0)) * 1000;
+  }
+  /** Owner moved the Reveal Hold dial mid-reveal: re-time the reveal that is on screen now. */
+  function retimeReveal(room) {
+    if (room.phase !== "reveal") return;
+    const total = revealHoldMs(room) * timeScale;
+    if (room.paused) {
+      const elapsed = room.pausedElapsed;
+      room.pausedLeft = Math.max(0, total - elapsed);
+      room.phaseEndsAt = 0;
+      return;
+    }
+    const left = room.phaseStartedAt + total - Date.now();
+    clearTimeout(room.timer);
+    room.phaseEndsAt = room.phaseStartedAt + total;
+    room.timer = setTimeout(() => { room.timer = null; try { afterReveal(room); } catch (e) { console.error("timer error", e); } }, Math.max(0, left));
   }
 
   function afterReveal(room) {
@@ -650,7 +678,8 @@ export function createQuizServer(opts = {}) {
     if (m.seconds !== undefined && Number.isFinite(Number(m.seconds))) room.settings.seconds = clamp(Math.round(Number(m.seconds)), 10, 30);
     if (typeof m.speedBonus === "boolean") room.settings.speedBonus = m.speedBonus;
     if (typeof m.botsAnswer === "boolean") room.settings.botsAnswer = m.botsAnswer;
-    if (m.revealSeconds !== undefined && Number.isFinite(Number(m.revealSeconds))) room.settings.revealSeconds = clamp(Math.round(Number(m.revealSeconds)), 3, 20);
+    if (m.revealSeconds !== undefined && Number.isFinite(Number(m.revealSeconds))) room.settings.revealSeconds = clamp(Math.round(Number(m.revealSeconds)), REVEAL_HOLD_MIN, REVEAL_HOLD_MAX);
+    retimeReveal(room);
     Object.assign(room.settings, cleanBonusSettings(m)); // Bonus Bandit owner dials
   }
 

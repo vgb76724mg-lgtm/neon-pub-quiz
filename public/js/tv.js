@@ -3,6 +3,7 @@ import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 import * as A from "./audio.js?v=fg3";
 import { applyQaFx, mountFxSetting } from "./qaFx.js?v=fg4";
 import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLights.js?v=fg2";
+import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST } from "./pubAtmosphere.js?v=pa1";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 
@@ -147,7 +148,7 @@ function oddCardsHTML(q) {
 }
 
 
-const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk", history: "history" };
+const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk", history: "history", dalton: "local", town: "local", wentworth: "local", legends: "local", rotherham_local_legends_30_sport: "local" };
 function applyCategory(el, q) {
   const cat = q && CAT_BY_ROUND[q.round] ? CAT_BY_ROUND[q.round] : "gk";
   if (el) el.dataset.category = cat;
@@ -215,7 +216,7 @@ function renderQuestion() {
   } else { stage.dataset.key = ""; $("question").classList.remove("punq"); }
   let fact = "";
   if (reveal) {
-    if (type === "mcq" || type === "tv_picture") fact = "Answer: " + ["A", "B", "C", "D"][q.answer] + " · " + q.options[q.answer] + (q.fact ? " — " + q.fact : "");
+    if (type === "mcq" || type === "tv_picture") fact = "Answer: " + ["A", "B", "C", "D"][q.answer] + " · " + q.options[q.answer] + ((q.nugget || q.fact) ? "\nDid you know? " + (q.nugget || q.fact) : "");
     else if (type === "odd_one_out") fact = "";
     else fact = q.fact || "";
   }
@@ -409,6 +410,8 @@ $("pinIn").addEventListener("keydown", e => { if (e.key === "Enter") $("pinGo").
 document.querySelectorAll("[data-qc]").forEach(b => b.onclick = () => owner({ t: "settings", questionCount: Number(b.dataset.qc) }));
 $("secRange").onchange = () => owner({ t: "settings", seconds: Number($("secRange").value) });
 $("secRange").oninput = () => { $("secVal").textContent = $("secRange").value; };
+$("revRange").onchange = () => owner({ t: "settings", revealSeconds: Number($("revRange").value) });
+$("revRange").oninput = () => { $("revVal").textContent = $("revRange").value; };
 $("speedTog").onchange = () => owner({ t: "settings", speedBonus: $("speedTog").checked });
 $("hpAdd10").onclick = () => owner({ t: "bots", add: 10 });
 $("hpFill").onclick = () => owner({ t: "bots", fill: true });
@@ -421,6 +424,7 @@ function syncHost() {
   document.querySelectorAll("[data-qc]").forEach(b => b.classList.toggle("on", Number(b.dataset.qc) === st.settings.questionCount));
   if (document.activeElement !== $("secRange")) { $("secRange").value = st.settings.seconds; $("secVal").textContent = st.settings.seconds; }
   $("speedTog").checked = !!st.settings.speedBonus;
+  if ($("revRange") && document.activeElement !== $("revRange") && st.settings.revealSeconds) { $("revRange").value = st.settings.revealSeconds; $("revVal").textContent = st.settings.revealSeconds; }
   $("hpPause").textContent = st.paused ? "▶ Resume" : "⏸ Pause";
   $("hpStart").textContent = st.phase === "finished" ? "↩ Back to lobby" : "▶ Start";
   $("askedN").textContent = st.askedCount ?? 0; $("bankN").textContent = st.bankSize ?? 30;
@@ -435,4 +439,20 @@ function syncPubTv() {
   if (!st) return;
   tvPub.sync(st, { visible: st.phase === "lobby" });
   tvBanter.update(st, st.phase === "reveal" || st.phase === "tiebreakReveal" || st.phase === "finished");
+}
+
+
+// ---------- Pub Atmosphere Pack (26 Dec 2026, JS47): door clunk, pub murmur + glass clinks, thinking laps, Manu cameos ----------
+{
+  const paToast = (id) => { try { toast(MANU_TOAST + (id === "mackerel_oh_merde" ? "" : ""), 3200); } catch {} };
+  const pubAtmos = createPubAtmosphere({ scope: "tv", onManu: paToast });
+  mountPlayerSettings(document.getElementById("settings"));
+  mountOwnerDials(document.getElementById("hostPanel"));
+  const prevRenderPA = render;
+  render = function () {
+    prevRenderPA();
+    paSync();
+  };
+  const paSync = () => { try { if (pubAtmos && st) pubAtmos.setPhase(st, (st.phase === "question" || st.phase === "tiebreak") ? remaining(st, offset) / 1000 / (st.timeScale || 1) : null); } catch {} };
+  setInterval(paSync, 500); // keeps the final-5-seconds thinking-lap lift in time
 }

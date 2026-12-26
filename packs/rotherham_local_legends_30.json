@@ -1,0 +1,679 @@
+{
+  "pack": "rotherham_local_legends_30",
+  "title": "Neon Pub Quiz — Rotherham, Dalton & St Leonard's Local History & Legends (30 questions + 3 tie-breakers)",
+  "credit": "JS47",
+  "notice": "Original questions written for Arcades on Acid. Free play only: fun points, no cash, no cash-out.",
+  "checkedOn": "2026-12-26",
+  "rounds": [
+    {
+      "id": "dalton",
+      "name": "Dalton & St Leonard's",
+      "topic": "Dalton, Thrybergh, St Leonard's Church & Silverwood"
+    },
+    {
+      "id": "town",
+      "name": "Old Rotherham",
+      "topic": "Rotherham Landmarks & Industrial History"
+    },
+    {
+      "id": "wentworth",
+      "name": "Wentworth & the Follies",
+      "topic": "Wentworth Woodhouse, Follies & Nearby Castles"
+    },
+    {
+      "id": "legends",
+      "name": "Dragons & Local Legends",
+      "topic": "South Yorkshire Folklore & Old Stories"
+    },
+    {
+      "id": "sport",
+      "name": "Millers, Music & Locals",
+      "topic": "Rotherham Sport, Music & Famous Locals"
+    }
+  ],
+  "questions": [
+    {
+      "id": "rll_dal1",
+      "round": "dalton",
+      "difficulty": "easy",
+      "q": "St Leonard's Church, with its Reresby family tombs, stands in which village next to Dalton?",
+      "options": [
+        "Wickersley",
+        "Thrybergh",
+        "Maltby",
+        "Wath upon Dearne"
+      ],
+      "answer": 1,
+      "fact": "St Leonard's has a nave from the 11th–12th centuries, a 14th-century chancel and a 15th-century tower topped by a spire.",
+      "nugget": "St Leonard's has a nave from the 11th–12th centuries, a 14th-century chancel and a 15th-century tower topped by a spire.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thrybergh",
+        "https://britishlistedbuildings.co.uk/101132783-church-of-st-leonard-thrybergh"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_dal2",
+      "round": "dalton",
+      "difficulty": "medium",
+      "q": "What does the place-name \"Dalton\" mean?",
+      "options": [
+        "Hill farmstead",
+        "Ford by the oaks",
+        "Old mill town",
+        "Valley farmstead"
+      ],
+      "answer": 3,
+      "fact": "Dalton takes its name from the valley of the Dalton Brook, and it appears twice in the Domesday Book of 1086.",
+      "nugget": "Dalton takes its name from the valley of the Dalton Brook, and it appears twice in the Domesday Book of 1086.",
+      "sources": [
+        "https://web.archive.org/web/20120412034425/http://www.rotherham.gov.uk/info/200136/local_towns_and_villages/321/dalton/1",
+        "https://en.wikipedia.org/wiki/Dalton,_South_Yorkshire"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_dal3",
+      "round": "dalton",
+      "difficulty": "medium",
+      "q": "Which were the two main old hamlets of Dalton?",
+      "options": [
+        "Dalton Magna and Dalton Parva",
+        "Upper Dalton and Lower Dalton",
+        "Dalton Briggs and Dalton Moor",
+        "East Dalton and West Dalton"
+      ],
+      "answer": 0,
+      "fact": "A third settlement, Dalton Brook, later grew up along the Rotherham to Doncaster road as the population expanded.",
+      "nugget": "A third settlement, Dalton Brook, later grew up along the Rotherham to Doncaster road as the population expanded.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dalton,_South_Yorkshire",
+        "https://web.archive.org/web/20120412034425/http://www.rotherham.gov.uk/info/200136/local_towns_and_villages/321/dalton/1"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_dal4",
+      "round": "dalton",
+      "difficulty": "medium",
+      "q": "Which family held Thrybergh, and with it Dalton Magna, for about 400 years from 1316?",
+      "options": [
+        "The Foljambes",
+        "The Saviles",
+        "The Reresbys",
+        "The Fullertons"
+      ],
+      "answer": 2,
+      "fact": "From 1316 an unbroken line of sixteen generations of Reresbys held Thrybergh, and Dalton Magna passed with it.",
+      "nugget": "From 1316 an unbroken line of sixteen generations of Reresbys held Thrybergh, and Dalton Magna passed with it.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thrybergh",
+        "https://web.archive.org/web/20120412034425/http://www.rotherham.gov.uk/info/200136/local_towns_and_villages/321/dalton/1"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_dal5",
+      "round": "dalton",
+      "difficulty": "hard",
+      "q": "Sir John Reresby, 2nd Baronet, the diarist and governor of York, is buried in which church?",
+      "options": [
+        "Rotherham Minster",
+        "Holy Trinity, Dalton",
+        "York Minster",
+        "St Leonard's, Thrybergh"
+      ],
+      "answer": 3,
+      "fact": "Born at Thrybergh in 1634, Reresby was governor of York from 1682 and died in 1689; a monument to him stands in St Leonard's.",
+      "nugget": "Born at Thrybergh in 1634, Reresby was governor of York from 1682 and died in 1689; a monument to him stands in St Leonard's.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sir_John_Reresby,_2nd_Baronet",
+        "https://www.nationalchurchestrust.org/church/st-leonard-thrybergh"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_dal6",
+      "round": "dalton",
+      "difficulty": "medium",
+      "q": "Silverwood Colliery, between Thrybergh and Ravenfield, was originally known by what name?",
+      "options": [
+        "Roundwood",
+        "Maltby Main",
+        "Aldwarke Main",
+        "Dalton Main"
+      ],
+      "answer": 3,
+      "fact": "The first shaft was sunk in 1900; King George V and Queen Mary visited in 1912, and Queen Elizabeth II in 1975.",
+      "nugget": "The first shaft was sunk in 1900; King George V and Queen Mary visited in 1912, and Queen Elizabeth II in 1975.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Silverwood_Colliery"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_dal7",
+      "round": "dalton",
+      "difficulty": "easy",
+      "q": "Thrybergh Country Park is built around a reservoir first dug to supply drinking water mainly to which town?",
+      "options": [
+        "Sheffield",
+        "Barnsley",
+        "Doncaster",
+        "Rotherham"
+      ],
+      "answer": 2,
+      "fact": "The reservoir was created between 1876 and 1880, and the site opened as a country park and nature reserve in 1983.",
+      "nugget": "The reservoir was created between 1876 and 1880, and the site opened as a country park and nature reserve in 1983.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Thrybergh_Country_Park"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_town1",
+      "round": "town",
+      "difficulty": "medium",
+      "q": "The Chapel of Our Lady, built in 1483, stands on which bridge over the River Don in the town centre?",
+      "options": [
+        "Rotherham Bridge",
+        "Greasbrough Bridge",
+        "Ickles Bridge",
+        "Rawmarsh Bridge"
+      ],
+      "answer": 0,
+      "fact": "Built in 1483, the chapel later served as an almshouse, the town gaol and, from 1888, a tobacconist's shop.",
+      "nugget": "Built in 1483, the chapel later served as an almshouse, the town gaol and, from 1888, a tobacconist's shop.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotherham_Bridge",
+        "https://www.nationalchurchestrust.org/church/chapel-our-lady-rotherham-bridge-rotherham"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_town2",
+      "round": "town",
+      "difficulty": "hard",
+      "q": "Rotherham's bridge chapel is one of only three chapels still standing on bridges in England. Which pair are the other two?",
+      "options": [
+        "York and Durham",
+        "Wakefield and St Ives",
+        "Chester and Bath",
+        "Lincoln and Norwich"
+      ],
+      "answer": 1,
+      "fact": "The National Churches Trust lists the three surviving chapels on bridges as Rotherham, Wakefield and St Ives.",
+      "nugget": "The National Churches Trust lists the three surviving chapels on bridges as Rotherham, Wakefield and St Ives.",
+      "sources": [
+        "https://www.nationalchurchestrust.org/explore/story/bridge-chapels"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_town3",
+      "round": "town",
+      "difficulty": "medium",
+      "q": "Which Rotherham ironworks made most of the guns carried by Nelson's flagship HMS Victory at Trafalgar?",
+      "options": [
+        "The Elsecar works",
+        "The Parkgate works",
+        "The Holmes works of the Walkers",
+        "The Aldwarke works"
+      ],
+      "answer": 2,
+      "fact": "The Walker ironworks at Masbrough supplied over 13,000 guns to the government, and Walker cannons still sit on HMS Victory.",
+      "nugget": "The Walker ironworks at Masbrough supplied over 13,000 guns to the government, and Walker cannons still sit on HMS Victory.",
+      "sources": [
+        "https://www.rotherhamadvertiser.co.uk/news/people/horatio-nelson-rotherham-made-cannon-which-saw-legendary-admiral-to-his-greatest-victory-at-battle-of-trafalgar-5402303",
+        "https://en.wikipedia.org/wiki/Rotherham"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_town4",
+      "round": "town",
+      "difficulty": "medium",
+      "q": "Which Rotherham-born Archbishop of York founded the College of Jesus in the town in the 1480s?",
+      "options": [
+        "Thomas Rotherham",
+        "William of Wykeham",
+        "Thomas Wolsey",
+        "Lawrence Booth"
+      ],
+      "answer": 0,
+      "fact": "The College of Jesus was the first brick building in what is now South Yorkshire, and Thomas Rotherham College keeps his name.",
+      "nugget": "The College of Jesus was the first brick building in what is now South Yorkshire, and Thomas Rotherham College keeps his name.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotherham",
+        "https://en.wikipedia.org/wiki/Rotherham,_Thomas"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_town5",
+      "round": "town",
+      "difficulty": "medium",
+      "q": "Boston Castle, a small hunting lodge on a hill in Rotherham, was built in the 1770s by which earl?",
+      "options": [
+        "The Earl Fitzwilliam",
+        "The Earl of Strafford",
+        "The Earl of Scarbrough",
+        "The Earl of Effingham"
+      ],
+      "answer": 3,
+      "fact": "Thomas Howard, 3rd Earl of Effingham, backed the American colonists and resigned his commission rather than fight them.",
+      "nugget": "Thomas Howard, 3rd Earl of Effingham, backed the American colonists and resigned his commission rather than fight them.",
+      "sources": [
+        "https://www.bbc.co.uk/news/articles/cz6ve2ngylzo",
+        "https://www.atlasobscura.com/places/boston-castle"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_town6",
+      "round": "town",
+      "difficulty": "hard",
+      "q": "Clifton House, now Clifton Park Museum, was designed by John Carr of York for which ironmaster?",
+      "options": [
+        "Samuel Walker",
+        "Benjamin Huntsman",
+        "Thomas Chambers",
+        "Joshua Walker"
+      ],
+      "answer": 3,
+      "fact": "Completed in 1784, Clifton House and its park were bought by the borough in 1891, and the museum opened later that year.",
+      "nugget": "Completed in 1784, Clifton House and its park were bought by the borough in 1891, and the museum opened later that year.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Clifton_Park_and_Museum"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_town7",
+      "round": "town",
+      "difficulty": "medium",
+      "q": "Magna Science Adventure Centre sits inside the old Steel, Peech and Tozer works, nicknamed what?",
+      "options": [
+        "Steelos",
+        "The Big Melt",
+        "Ironopolis",
+        "The Forge"
+      ],
+      "answer": 0,
+      "fact": "The Templeborough site was also home to a Roman fort, and Magna's architects won the 2001 RIBA Stirling Prize.",
+      "nugget": "The Templeborough site was also home to a Roman fort, and Magna's architects won the 2001 RIBA Stirling Prize.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Magna_Science_Adventure_Centre"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_town8",
+      "round": "town",
+      "difficulty": "easy",
+      "q": "Rotherham's parish church of All Saints was granted minster status in which year?",
+      "options": [
+        "1951",
+        "1984",
+        "2004",
+        "2016"
+      ],
+      "answer": 2,
+      "fact": "All Saints is Grade I listed, and its tall spire makes it Rotherham's most prominent landmark.",
+      "nugget": "All Saints is Grade I listed, and its tall spire makes it Rotherham's most prominent landmark.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotherham_Minster"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_went1",
+      "round": "wentworth",
+      "difficulty": "medium",
+      "q": "Wentworth Woodhouse was measured as having the longest principal facade of any country house in…?",
+      "options": [
+        "Europe",
+        "The UK",
+        "The world",
+        "Yorkshire only"
+      ],
+      "answer": 1,
+      "fact": "The surveyor's trundle wheel put Wentworth Woodhouse's principal facade at 618 feet, longer than Hopetoun's or Stowe's.",
+      "nugget": "The surveyor's trundle wheel put Wentworth Woodhouse's principal facade at 618 feet, longer than Hopetoun's or Stowe's.",
+      "sources": [
+        "https://wentworthwoodhouse.org.uk/news/fact-or-facade-wentworth-woodhouse-named-longest-principal-facade-in-the-uk/"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_went2",
+      "round": "wentworth",
+      "difficulty": "hard",
+      "q": "Which family, whose second Marquess was twice Prime Minister, vastly expanded Wentworth Woodhouse in the 18th century?",
+      "options": [
+        "The Cavendishes",
+        "The Howards",
+        "The Watsons-Wentworth, Marquesses of Rockingham",
+        "The Percys"
+      ],
+      "answer": 2,
+      "fact": "Charles Watson-Wentworth, 2nd Marquess of Rockingham, was twice Prime Minister; the house later passed to the Earls Fitzwilliam.",
+      "nugget": "Charles Watson-Wentworth, 2nd Marquess of Rockingham, was twice Prime Minister; the house later passed to the Earls Fitzwilliam.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wentworth_Woodhouse"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_went3",
+      "round": "wentworth",
+      "difficulty": "medium",
+      "q": "Keppel's Column, a 115 ft folly near Wentworth, celebrates the acquittal of which admiral after the Battle of Ushant?",
+      "options": [
+        "Admiral Nelson",
+        "Admiral Rodney",
+        "Admiral Howe",
+        "Admiral Augustus Keppel"
+      ],
+      "answer": 3,
+      "fact": "Designed by John Carr, the column was finished in 1780 and reopened to the public in September 2022 after decades closed.",
+      "nugget": "Designed by John Carr, the column was finished in 1780 and reopened to the public in September 2022 after decades closed.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Keppel%27s_Column"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_went4",
+      "round": "wentworth",
+      "difficulty": "hard",
+      "q": "Hoober Stand, a triangular tower near Wentworth, was built to mark the crushing of which rebellion?",
+      "options": [
+        "The Jacobite rising of 1745",
+        "The Pilgrimage of Grace",
+        "The Monmouth Rebellion",
+        "The Peasants' Revolt"
+      ],
+      "answer": 0,
+      "fact": "Built from 1746 to 1748 for Thomas Watson-Wentworth, its doorway plaque thanks \"King George the Second\" for subduing the rising.",
+      "nugget": "Built from 1746 to 1748 for Thomas Watson-Wentworth, its doorway plaque thanks \"King George the Second\" for subduing the rising.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hoober_Stand"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_went5",
+      "round": "wentworth",
+      "difficulty": "medium",
+      "q": "Which Wentworth folly is linked to a wager about driving a coach and horses through the eye of a needle?",
+      "options": [
+        "Hoober Stand",
+        "Needle's Eye",
+        "Keppel's Column",
+        "Boston Castle"
+      ],
+      "answer": 1,
+      "fact": "Needle's Eye is a 14 m sandstone pyramid with an arch about 3 m wide, first called 'Needle's Eye' on the 1841 Ordnance Survey map.",
+      "nugget": "Needle's Eye is a 14 m sandstone pyramid with an arch about 3 m wide, first called 'Needle's Eye' on the 1841 Ordnance Survey map.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Needle%27s_Eye"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_went6",
+      "round": "wentworth",
+      "difficulty": "medium",
+      "q": "Roche Abbey, the ruined Cistercian abbey in the Maltby valley, was founded in which year?",
+      "options": [
+        "1066",
+        "1147",
+        "1215",
+        "1539"
+      ],
+      "answer": 1,
+      "fact": "Roche was founded by Richard de Busli and Richard FitzTurgis, and the monks came from Newminster Abbey in Northumberland.",
+      "nugget": "Roche was founded by Richard de Busli and Richard FitzTurgis, and the monks came from Newminster Abbey in Northumberland.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Roche_Abbey"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_leg1",
+      "round": "legends",
+      "difficulty": "medium",
+      "q": "Conisbrough Castle, with its tall cylindrical keep, was used by Sir Walter Scott as a setting for which 1819 novel?",
+      "options": [
+        "Rob Roy",
+        "Ivanhoe",
+        "Waverley",
+        "Kenilworth"
+      ],
+      "answer": 1,
+      "fact": "Scott passed the castle in 1811; the keep was rebuilt in stone by Hamelin and his son William de Warenne.",
+      "nugget": "Scott passed the castle in 1811; the keep was rebuilt in stone by Hamelin and his son William de Warenne.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Conisbrough_Castle"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_leg2",
+      "round": "legends",
+      "difficulty": "medium",
+      "q": "The legendary Dragon of Wantley lived on which South Yorkshire crags, once known locally as Wantley?",
+      "options": [
+        "Stanage Edge",
+        "Wharncliffe Crags",
+        "Froggatt Edge",
+        "Burbage Rocks"
+      ],
+      "answer": 1,
+      "fact": "The comic ballad of 1685 tells how the knight Moore of Moore Hall slew the dragon with a kick from his spiked armour.",
+      "nugget": "The comic ballad of 1685 tells how the knight Moore of Moore Hall slew the dragon with a kick from his spiked armour.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dragon_of_Wantley",
+        "https://en.wikipedia.org/wiki/Wharncliffe_Crags"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_leg3",
+      "round": "legends",
+      "difficulty": "easy",
+      "q": "Rotherham takes its name from which river, which joins the River Don there?",
+      "options": [
+        "The River Dearne",
+        "The River Sheaf",
+        "The River Rother",
+        "The River Went"
+      ],
+      "answer": 2,
+      "fact": "The name Rotherham comes from Old English for \"homestead on the Rother\", and the Rother rises at Pilsley in Derbyshire.",
+      "nugget": "The name Rotherham comes from Old English for \"homestead on the Rother\", and the Rother rises at Pilsley in Derbyshire.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotherham",
+        "https://en.wikipedia.org/wiki/River_Rother,_South_Yorkshire"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_leg4",
+      "round": "legends",
+      "difficulty": "hard",
+      "q": "The Roman fort at Templeborough was garrisoned by soldiers of which unit, named on tombstones found there?",
+      "options": [
+        "The Fourth Cohort of Gauls",
+        "The Ninth Legion",
+        "The Sixth Cohort of Nervians",
+        "The First Cohort of Batavians"
+      ],
+      "answer": 0,
+      "fact": "The fort was later buried under the Rotherham steelworks during the First World War and was never archaeologically excavated.",
+      "nugget": "The fort was later buried under the Rotherham steelworks during the First World War and was never archaeologically excavated.",
+      "sources": [
+        "https://www.roman-britain.co.uk/places/templeborough/"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_sport1",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "What is the nickname of Rotherham United?",
+      "options": [
+        "The Millers",
+        "The Blades",
+        "The Tykes",
+        "The Owls"
+      ],
+      "answer": 0,
+      "fact": "The nickname comes from the flour milling that was once a traditional industry in Rotherham, around the Millmoor area.",
+      "nugget": "The nickname comes from the flour milling that was once a traditional industry in Rotherham, around the Millmoor area.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotherham_United_F.C.",
+        "https://en.wikipedia.org/wiki/Rotherham"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_sport2",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "Rotherham United's home since July 2012 is named after the historic name of the land it stands on. What is it called?",
+      "options": [
+        "Millmoor Stadium",
+        "Don Valley Stadium",
+        "New York Stadium",
+        "The Foundry Stadium"
+      ],
+      "answer": 2,
+      "fact": "The site was once the Guest and Chrimes foundry, and the name New York Stadium beat \"The Foundry\" and \"The Waterfront Stadium\".",
+      "nugget": "The site was once the Guest and Chrimes foundry, and the name New York Stadium beat \"The Foundry\" and \"The Waterfront Stadium\".",
+      "sources": [
+        "https://en.wikipedia.org/wiki/New_York_Stadium"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_sport3",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "Before moving on, Rotherham United played at Millmoor, which had earlier been home to which club?",
+      "options": [
+        "Rotherham Town",
+        "Rotherham County",
+        "Parkgate United",
+        "Silverwood Colliery"
+      ],
+      "answer": 1,
+      "fact": "Millmoor was home to Rotherham County from 1907 to 1925; United was formed in 1925 by merging County with Rotherham Town.",
+      "nugget": "Millmoor was home to Rotherham County from 1907 to 1925; United was formed in 1925 by merging County with Rotherham Town.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Millmoor",
+        "https://en.wikipedia.org/wiki/Rotherham_United_F.C."
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_sport4",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "Which comedy double act, famous for \"to me, to you\", were both born in Rotherham?",
+      "options": [
+        "Cannon and Ball",
+        "Little and Large",
+        "Morecambe and Wise",
+        "The Chuckle Brothers"
+      ],
+      "answer": 3,
+      "fact": "Barry and Paul Elliott, the Chuckle Brothers, were born in Rotherham in 1944 and 1947.",
+      "nugget": "Barry and Paul Elliott, the Chuckle Brothers, were born in Rotherham in 1944 and 1947.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chuckle_Brothers",
+        "https://en.wikipedia.org/wiki/Rotherham"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_sport5",
+      "round": "sport",
+      "difficulty": "hard",
+      "q": "Which poet, born at the New Foundry in Masbrough, Rotherham, was known as the \"Corn Law rhymer\"?",
+      "options": [
+        "Ebenezer Elliott",
+        "John Clare",
+        "Robert Burns",
+        "William Wordsworth"
+      ],
+      "answer": 0,
+      "fact": "Ebenezer Elliott (1781–1849) wrote verse campaigning to repeal the Corn Laws, which he saw as causing hardship among the poor.",
+      "nugget": "Ebenezer Elliott (1781–1849) wrote verse campaigning to repeal the Corn Laws, which he saw as causing hardship among the poor.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ebenezer_Elliott"
+      ],
+      "type": "mcq"
+    }
+  ],
+  "tiebreakers": [
+    {
+      "id": "rll_tb1",
+      "round": "town",
+      "difficulty": "medium",
+      "q": "Around 1540, John Leland described Rotherham's \"fair Stone Bridge\" as having how many arches?",
+      "options": [
+        "Three",
+        "Five",
+        "Four",
+        "Six"
+      ],
+      "answer": 2,
+      "fact": "Leland also described the bridge chapel as \"a Chapel of Stone well wrought\".",
+      "nugget": "Leland also described the bridge chapel as \"a Chapel of Stone well wrought\".",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotherham_Bridge"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_tb2",
+      "round": "dalton",
+      "difficulty": "hard",
+      "q": "In which year did King George V and Queen Mary visit Silverwood Colliery?",
+      "options": [
+        "1904",
+        "1926",
+        "1935",
+        "1912"
+      ],
+      "answer": 3,
+      "fact": "They left early that day to drive to Cadeby Colliery after learning of the disaster that had struck that pit.",
+      "nugget": "They left early that day to drive to Cadeby Colliery after learning of the disaster that had struck that pit.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Silverwood_Colliery"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "rll_tb3",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "In which year was Rotherham United formed by the merger of Rotherham County and Rotherham Town?",
+      "options": [
+        "1925",
+        "1907",
+        "1919",
+        "1932"
+      ],
+      "answer": 0,
+      "fact": "The newly merged club was immediately placed in the Football League.",
+      "nugget": "The newly merged club was immediately placed in the Football League.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rotherham_United_F.C."
+      ],
+      "type": "mcq"
+    }
+  ]
+}
