@@ -1,3 +1,4 @@
+import { mountHud } from "./hudOverhaul.js?v=hud1";
 import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 // Neon Pub Quiz — phone player screen (join, solo, answer, buzzer tie-breaker, winner). Credit: JS47.
 import * as A from "./audio.js?v=fg3";
@@ -86,7 +87,7 @@ const sock = connect(onMsg, () => {
 const wp = walletProfile();
 const savedName = lsGet("npq.name", "");
 $("nameIn").value = savedName || wp.name || "";
-if (wp.name && !savedName) { $("walletNote").textContent = "Using your Acid Wallet name: " + wp.name; $("walletNote").classList.remove("hidden"); }
+// Saved player name is reused silently (no wallet wording on screen).
 if (wp.selfie) selfie = wp.selfie;
 if (room) { $("codeIn").value = room; $("roomRow").classList.add("hidden"); }
 if (soloWanted) $("roomRow").classList.add("hidden");
@@ -1051,4 +1052,12 @@ function syncPubPlay() {
   };
   const paSync = () => { try { if (pubAtmos && st) pubAtmos.setPhase(st, (st.phase === "question" || st.phase === "tiebreak") ? remaining(st, offset) / 1000 / (st.timeScale || 1) : null); } catch {} };
   setInterval(paSync, 500); // keeps the final-5-seconds thinking-lap lift in time
+}
+
+// ---------- Futuristic holographic HUD overhaul (JS47) ----------
+{
+  const hud = mountHud({ scope: "play", getSend: () => (m) => sock.send(m), getPin: () => ($("hudOwnerPin") && $("hudOwnerPin").value.trim()) || hpin || ($("hPin") && $("hPin").value.trim()) || "" });
+  const prevRenderHud = render;
+  render = function () { prevRenderHud(); window.__hudOffset = offset; try { hud.update(st, you); } catch (e) { console.warn("hud", e); } };
+  window.__hud = hud;
 }

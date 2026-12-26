@@ -34,8 +34,8 @@ export function loadPack(file = path.join(ROOT, "packs", "classic_pub_01.json"))
 }
 
 /**
- * Default game bank: classic pub pack pooled with the British Pub-Night pack
- * and the Rotherham, Dalton & St Leonard's Local Legends pack.
+ * Default game bank: classic pub pack pooled with the British Pub-Night pack,
+ * the Rotherham, Dalton & St Leonard's Local Legends pack and the British Pub Extra 100 pack.
  * loadPack() with no path stays the classic pack, so existing checks keep their original bank.
  * loadPack(explicitPath) still reads that one file.
  */
@@ -43,6 +43,7 @@ export const POOLED_PACK_FILES = [
   path.join(ROOT, "packs", "classic_pub_01.json"),
   path.join(ROOT, "packs", "british_pub_night_150.json"),
   path.join(ROOT, "packs", "rotherham_local_legends_30.json"),
+  path.join(ROOT, "packs", "british_pub_extra_100.json"),
 ];
 export function loadGamePack(files = POOLED_PACK_FILES) {
   const packs = files.map(f => loadPack(f));

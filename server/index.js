@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
 import { qrSvgPath } from "../shared/qr.js";
 import { speedStatic, keepMediaCache } from "./speedStatic.js";
+import { createChampionStore } from "./champion.js";
 import {
   loadPack, loadGamePack, pickQuestions, withShuffledOptions, shuffle, normaliseChoice, rankPlayers, leadersTied,
   normaliseResponse, scoreQuestion, botResponse, qType, isChoiceType, CHOICE_TYPES, TYPE_LABEL,
@@ -74,6 +75,10 @@ export function createQuizServer(opts = {}) {
   const timeScale = Number(opts.timeScale ?? process.env.QUIZ_TIME_SCALE ?? 1) || 1;
   const app = express();
   const rooms = new Map();
+  // WANTED: PUB CHAMPION weekly board + Stage Lighting (persisted to JSON unless disabled, e.g. in tests).
+  const champFile = opts.championFile !== undefined ? opts.championFile : (process.env.QUIZ_CHAMPION_FILE || (process.env.NODE_TEST_CONTEXT ? null : path.join(ROOT, "data", "pub_champion.json")));
+  const champions = createChampionStore({ file: champFile });
+  const broadcastAll = () => { for (const r of rooms.values()) broadcast(r); };
   app.use(speedStatic([path.join(ROOT, "public")]));
   app.use("/shared", express.static(path.join(ROOT, "shared")));
   app.use(express.static(path.join(ROOT, "public"), { extensions: ["html"], setHeaders: keepMediaCache }));
@@ -82,6 +87,25 @@ export function createQuizServer(opts = {}) {
   app.get("/tv", (_q, res) => res.sendFile(path.join(ROOT, "public", "tv.html")));
   app.get("/play", (_q, res) => res.sendFile(path.join(ROOT, "public", "play.html")));
   app.get("/host", (_q, res) => res.redirect(302, "/tv"));
+  // Direct inline vCard 3.0 for Save to Contacts: iOS Safari opens Create New Contact (no Share Sheet) (JS47).
+  const AOA_VCARD = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:;Arcades on Acid — Neon Pub Quiz;;;",
+    "FN:Arcades on Acid — Neon Pub Quiz",
+    "ORG:Arcades on Acid",
+    "URL:https://arcades-on-acid-hub.onrender.com/",
+    "NOTE:Neon Pub Quiz & free pub arcade games — tap the link to pick your game! (JS47)",
+    "END:VCARD",
+    ""
+  ].join("\r\n");
+  app.get("/arcades-on-acid.vcf", (_req, res) => {
+    res.setHeader("Content-Type", "text/vcard; charset=utf-8");
+    res.setHeader("Content-Disposition", 'inline; filename="arcades-on-acid.vcf"');
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    res.send(AOA_VCARD);
+  });
+
   app.get("/api/info", (_q, res) => res.set("Cache-Control", "no-store").json({ lan: lanAddresses(), game: "Neon Pub Quiz", credit: "JS47", maxPlayers: MAX_PLAYERS }));
   app.get("/api/avatars", (_q, res) => res.json({ cast: [...AVATAR_IDS], fun: FUN_AVATARS }));
   app.get("/api/pack", (_q, res) => res.json({ pack: PACK.pack, questions: PACK.questions.length, rounds: PACK.rounds, tiebreakers: PACK.tiebreakers.length }));
@@ -169,7 +193,7 @@ export function createQuizServer(opts = {}) {
 
   // ---------- views ----------
   function publicPlayer(p) {
-    return { pid: p.pid, name: p.name, avatar: p.avatar, selfie: p.selfie || null, isHouse: !!p.isHouse, isPub: !!p.pubKey, pubKey: p.pubKey || null, score: p.score, correct: p.correct, connected: p.isHouse || p.sockets.size > 0 };
+    return { pid: p.pid, name: p.name, avatar: p.avatar, selfie: p.selfie || null, isHouse: !!p.isHouse, isPub: !!p.pubKey, pubKey: p.pubKey || null, score: p.score, correct: p.correct, streak: p.streak, connected: p.isHouse || p.sockets.size > 0 };
   }
   function board(room) {
     const ranked = rankPlayers([...room.players.values()].map(p => ({ pid: p.pid, score: p.score, correct: p.correct, totalMs: p.totalMs, joinedAt: p.joinedAt })));
@@ -186,6 +210,7 @@ export function createQuizServer(opts = {}) {
     const st = {
       t: "state", code: room.code, phase: room.phase, solo: room.solo, paused: room.paused,
       venueName: room.venueName || "",
+      champion: champions.snapshot(),
       settings: room.settings,
       pub: room.pub, pubCount: pubBots(room).length, serverNow: Date.now(), timeScale,
       endsAt: room.paused ? 0 : room.phaseEndsAt, pausedLeft: room.paused ? room.pausedLeft : 0,
@@ -609,6 +634,8 @@ export function createQuizServer(opts = {}) {
       byTiebreak: !!tieWinnerPid, podium: b.slice(0, 3), board: b, tieHistory: room.tie ? room.tie.history : [],
     } : null;
     room.phase = "finished";
+    // Weekly Pub Champion board: TV-room games with real phone players only.
+    if (!room.solo && room.finalBoard && champions.recordGame(room.finalBoard)) { broadcastAll(); return; }
     broadcast(room);
   }
 
@@ -803,6 +830,21 @@ export function createQuizServer(opts = {}) {
       else if (m.fill) addPubBots(room, PUB_CAP_MAX);
       else addPubBots(room, 1);
       broadcast(room);
+      return;
+    }
+    // Stage Lighting: a landlord may tap the TV corner 💡 or use Settings on any screen in the room (visual only).
+    if (m.t === "stageLights") {
+      champions.setLights({ preset: m.preset, intensity: m.intensity });
+      broadcastAll();
+      return;
+    }
+    // Landlord Reset Leaderboard + Wooden Spoon toggle: Owner PIN checked on the server every time.
+    if (m.t === "championReset" || m.t === "woodenSpoon") {
+      if (String(m.pin || "") !== OWNER_PIN && !ws.ownerOk) return send(ws, { t: "pinNeeded", for: m.t });
+      if (m.t === "championReset") champions.reset();
+      else champions.setWoodenSpoon(!!m.on);
+      broadcastAll();
+      send(ws, { t: m.t === "championReset" ? "championResetDone" : "woodenSpoonSaved" });
       return;
     }
     if (m.t === "unlock" && !isController(ws)) { if (String(m.pin || "") === OWNER_PIN) ws.ownerOk = true; send(ws, { t: ws.ownerOk ? "unlocked" : "pinBad" }); return; }

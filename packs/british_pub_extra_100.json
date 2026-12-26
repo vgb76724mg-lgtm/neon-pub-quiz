@@ -1,0 +1,1947 @@
+{
+  "pack": "british_pub_extra_100",
+  "title": "Neon Pub Quiz — British Pub Extra (100 original questions)",
+  "credit": "JS47",
+  "notice": "Original questions written for Arcades on Acid. Free play only: fun points, no cash, no cash-out.",
+  "checkedOn": "2026-12-26",
+  "rounds": [
+    {
+      "id": "gk",
+      "name": "Warm-Up Pot Pourri",
+      "topic": "General Knowledge"
+    },
+    {
+      "id": "music",
+      "name": "Tunes at the Bar",
+      "topic": "Music"
+    },
+    {
+      "id": "film",
+      "name": "Picture House",
+      "topic": "Film & TV"
+    },
+    {
+      "id": "sport",
+      "name": "Terrace & Track",
+      "topic": "Sport"
+    },
+    {
+      "id": "science",
+      "name": "Wild & Wonder",
+      "topic": "Science & Nature"
+    },
+    {
+      "id": "pub",
+      "name": "Grub & Grog",
+      "topic": "Pub & Food/Drink"
+    },
+    {
+      "id": "history",
+      "name": "Crowns & Chronicles",
+      "topic": "History & Royals"
+    }
+  ],
+  "questions": [
+    {
+      "id": "x100_mu1",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Who was the lead singer of the rock band Queen?",
+      "options": [
+        "Freddie Mercury",
+        "David Bowie",
+        "Robert Plant",
+        "Roger Daltrey"
+      ],
+      "answer": 0,
+      "fact": "Freddie Mercury was Queen's lead singer from the band's formation in 1970 until his death in 1991.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Freddie_Mercury",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu2",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which singer and pianist had a 1972 hit with \"Rocket Man\"?",
+      "options": [
+        "David Bowie",
+        "Elton John",
+        "Rod Stewart",
+        "Billy Joel"
+      ],
+      "answer": 1,
+      "fact": "\"Rocket Man\" appeared on Elton John's 1972 album Honky Château, with lyrics by Bernie Taupin.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rocket_Man_(song)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu3",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "What was the first name of the Beatles' drummer, whose surname was Starr?",
+      "options": [
+        "Pete",
+        "John",
+        "Ringo",
+        "George"
+      ],
+      "answer": 2,
+      "fact": "Ringo Starr (born Richard Starkey) replaced Pete Best as the Beatles' drummer in 1962.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ringo_Starr",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu4",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which synth-pop duo had a 1983 hit with \"Sweet Dreams (Are Made of This)\"?",
+      "options": [
+        "Pet Shop Boys",
+        "Soft Cell",
+        "Yazoo",
+        "Eurythmics"
+      ],
+      "answer": 3,
+      "fact": "\"Sweet Dreams (Are Made of This)\" was recorded by Annie Lennox and Dave Stewart, the duo Eurythmics.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sweet_Dreams_(Are_Made_of_This)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu5",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which band had a 1981 UK number one with \"Don't You Want Me\"?",
+      "options": [
+        "The Human League",
+        "Duran Duran",
+        "Spandau Ballet",
+        "Depeche Mode"
+      ],
+      "answer": 0,
+      "fact": "\"Don't You Want Me\" by The Human League was the UK Christmas number one in 1981.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Don%27t_You_Want_Me",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu6",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Who sang the 1983 UK number one \"Karma Chameleon\"?",
+      "options": [
+        "Wham!",
+        "Culture Club",
+        "Duran Duran",
+        "Kajagoogoo"
+      ],
+      "answer": 1,
+      "fact": "\"Karma Chameleon\" by Culture Club, fronted by Boy George, spent six weeks at number one in the UK in 1983.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Karma_Chameleon",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu7",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which band released \"Relax\" in 1983, a song famously banned by BBC Radio 1?",
+      "options": [
+        "Bronski Beat",
+        "The Communards",
+        "Frankie Goes to Hollywood",
+        "Dead or Alive"
+      ],
+      "answer": 2,
+      "fact": "Frankie Goes to Hollywood's \"Relax\" was banned by BBC Radio 1 in January 1984 and went on to top the UK chart.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Relax_(Frankie_Goes_to_Hollywood_song)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu8",
+      "round": "music",
+      "difficulty": "hard",
+      "q": "Which band's drummer was Keith Moon?",
+      "options": [
+        "The Kinks",
+        "The Small Faces",
+        "Led Zeppelin",
+        "The Who"
+      ],
+      "answer": 3,
+      "fact": "Keith Moon was the drummer of The Who from 1964 until his death in 1978.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Keith_Moon",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu9",
+      "round": "music",
+      "difficulty": "hard",
+      "q": "Who was the lead singer of The Smiths?",
+      "options": [
+        "Morrissey",
+        "Johnny Marr",
+        "Ian Brown",
+        "Brett Anderson"
+      ],
+      "answer": 0,
+      "fact": "Morrissey was the lead singer of The Smiths, the Manchester band formed in 1982.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Smiths",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu10",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Who originally recorded \"Respect\" in 1965, before Aretha Franklin made it her signature hit?",
+      "options": [
+        "Sam Cooke",
+        "Otis Redding",
+        "Wilson Pickett",
+        "Solomon Burke"
+      ],
+      "answer": 1,
+      "fact": "Otis Redding wrote and released \"Respect\" in 1965; Aretha Franklin's 1967 version turned it into an anthem.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Respect_(song)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu11",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Who originally recorded \"Tainted Love\" in 1964, long before Soft Cell's 1981 hit version?",
+      "options": [
+        "Martha Reeves",
+        "Diana Ross",
+        "Gloria Jones",
+        "Dusty Springfield"
+      ],
+      "answer": 2,
+      "fact": "Gloria Jones first recorded \"Tainted Love\", written by Ed Cobb, in 1964; Soft Cell took it to UK number one in 1981.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tainted_Love",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu12",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Who originally sang \"I Will Always Love You\" in 1974, before Whitney Houston's version for The Bodyguard?",
+      "options": [
+        "Tammy Wynette",
+        "Loretta Lynn",
+        "Linda Ronstadt",
+        "Dolly Parton"
+      ],
+      "answer": 3,
+      "fact": "Dolly Parton wrote and recorded \"I Will Always Love You\" in 1974; Whitney Houston's 1992 cover became a worldwide smash.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/I_Will_Always_Love_You",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu13",
+      "round": "music",
+      "difficulty": "hard",
+      "q": "Who originally recorded \"It's All Over Now\" in 1964, before it became the Rolling Stones' first UK number one?",
+      "options": [
+        "The Valentinos",
+        "The Temptations",
+        "The Drifters",
+        "The Coasters"
+      ],
+      "answer": 0,
+      "fact": "\"It's All Over Now\" was written by Bobby and Shirley Womack and first recorded by Bobby's group The Valentinos in 1964.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/It%27s_All_Over_Now",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu14",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Who originally recorded \"Red Red Wine\" in 1967, before UB40's reggae hit version?",
+      "options": [
+        "Harry Nilsson",
+        "Neil Diamond",
+        "Tony Christie",
+        "Barry Manilow"
+      ],
+      "answer": 1,
+      "fact": "Neil Diamond wrote and recorded \"Red Red Wine\" in 1967; UB40's version topped the UK chart in 1983.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Red_Red_Wine",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu15",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Who originally recorded \"All Along the Watchtower\" in 1967, before Jimi Hendrix's famous 1968 version?",
+      "options": [
+        "Leonard Cohen",
+        "Neil Young",
+        "Bob Dylan",
+        "Van Morrison"
+      ],
+      "answer": 2,
+      "fact": "Bob Dylan wrote and recorded \"All Along the Watchtower\" for his 1967 album John Wesley Harding.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/All_Along_the_Watchtower",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_mu16",
+      "round": "music",
+      "difficulty": "hard",
+      "q": "Who originally recorded \"Hound Dog\" in 1952, before Elvis Presley's 1956 hit version?",
+      "options": [
+        "Bessie Smith",
+        "Etta James",
+        "Ruth Brown",
+        "Big Mama Thornton"
+      ],
+      "answer": 3,
+      "fact": "Big Mama Thornton took \"Hound Dog\", written by Leiber and Stoller, to number one on the US R&B chart in 1953.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hound_Dog_(song)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv1",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Who played Victor Meldrew in the BBC sitcom One Foot in the Grave?",
+      "options": [
+        "Richard Wilson",
+        "Geoffrey Palmer",
+        "Richard Briers",
+        "Peter Sallis"
+      ],
+      "answer": 0,
+      "fact": "Richard Wilson played the grumpy Victor Meldrew throughout One Foot in the Grave, which ran from 1990 to 2000.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/One_Foot_in_the_Grave",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv2",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Who played Hyacinth Bucket (pronounced 'Bouquet') in Keeping Up Appearances?",
+      "options": [
+        "Patricia Routledge",
+        "Penelope Keith",
+        "Felicity Kendal",
+        "Joanna Lumley"
+      ],
+      "answer": 1,
+      "fact": "Penelope Keith played the snobbish Hyacinth in Keeping Up Appearances from 1990 to 1995.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Keeping_Up_Appearances",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv3",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Which film series features a DeLorean car converted into a time machine?",
+      "options": [
+        "Ghostbusters",
+        "Knight Rider",
+        "Back to the Future",
+        "Blade Runner"
+      ],
+      "answer": 2,
+      "fact": "In Back to the Future (1985), Doc Brown turns a DeLorean into a time machine needing 1.21 gigawatts.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Back_to_the_Future",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv4",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Which 1984 film features the famous line \"I'll be back\"?",
+      "options": [
+        "RoboCop",
+        "Predator",
+        "Total Recall",
+        "The Terminator"
+      ],
+      "answer": 3,
+      "fact": "Arnold Schwarzenegger says \"I'll be back\" at the police station desk in James Cameron's The Terminator.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Terminator",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv5",
+      "round": "film",
+      "difficulty": "hard",
+      "q": "Who was the first actor to play the Doctor in Doctor Who, starting in 1963?",
+      "options": [
+        "William Hartnell",
+        "Patrick Troughton",
+        "Jon Pertwee",
+        "Tom Baker"
+      ],
+      "answer": 0,
+      "fact": "William Hartnell played the First Doctor from the very first episode, broadcast on 23 November 1963.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/William_Hartnell",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv6",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "In the sitcom 'Allo 'Allo!, what is the first name of the café owner played by Gorden Kaye?",
+      "options": [
+        "Edith",
+        "René",
+        "Yvette",
+        "Michelle"
+      ],
+      "answer": 1,
+      "fact": "Gorden Kaye played René Artois, the café owner caught between the Germans, the Resistance and his wife Edith.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/%27Allo_%27Allo!",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv7",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Who played the miserly shopkeeper Arkwright in the sitcom Open All Hours?",
+      "options": [
+        "Ronnie Corbett",
+        "David Jason",
+        "Ronnie Barker",
+        "Les Dawson"
+      ],
+      "answer": 2,
+      "fact": "Ronnie Barker played Arkwright, with David Jason as his nephew Granville, in Open All Hours.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Open_All_Hours",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv8",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Which long-running BBC radio soap opera is set in the fictional village of Ambridge?",
+      "options": [
+        "Mrs Dale's Diary",
+        "Waggoners' Walk",
+        "Citizens",
+        "The Archers"
+      ],
+      "answer": 3,
+      "fact": "The Archers began as a national BBC radio series in 1951 and is still set in Ambridge.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Archers",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv9",
+      "round": "film",
+      "difficulty": "hard",
+      "q": "In the sci-fi comedy Red Dwarf, what is the name of the ship's computer?",
+      "options": [
+        "Holly",
+        "Kryten",
+        "Talkie Toaster",
+        "Lister"
+      ],
+      "answer": 0,
+      "fact": "Holly is the increasingly eccentric computer aboard the mining ship Red Dwarf.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Holly_(Red_Dwarf)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv10",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Which make of car is driven in the famous chase through Turin in the 1969 film The Italian Job?",
+      "options": [
+        "Fiat 500",
+        "Mini",
+        "Ford Anglia",
+        "Hillman Imp"
+      ],
+      "answer": 1,
+      "fact": "Three Mini Coopers — red, white and blue — star in the Turin chase in the 1969 film The Italian Job.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Italian_Job",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv11",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Who played Jim Royle in the sitcom The Royle Family?",
+      "options": [
+        "Craig Cash",
+        "John Henshaw",
+        "Ricky Tomlinson",
+        "Bernard Hill"
+      ],
+      "answer": 2,
+      "fact": "Ricky Tomlinson played armchair philosopher Jim Royle, with Sue Johnston as Barbara.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Royle_Family",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv12",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "What is the first name of the title character in the Blackadder series?",
+      "options": [
+        "Percy",
+        "Baldrick",
+        "George",
+        "Edmund"
+      ],
+      "answer": 3,
+      "fact": "Rowan Atkinson's character is Edmund Blackadder in every series, from the Middle Ages to the First World War trenches.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Blackadder",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv13",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Which fictional detective lives at 221B Baker Street in London?",
+      "options": [
+        "Sherlock Holmes",
+        "Hercule Poirot",
+        "Miss Marple",
+        "Father Brown"
+      ],
+      "answer": 0,
+      "fact": "Arthur Conan Doyle gave Sherlock Holmes and Dr Watson the address 221B Baker Street.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/221B_Baker_Street",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv14",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Who played the title role in the 1994 film Forrest Gump?",
+      "options": [
+        "Robin Williams",
+        "Tom Hanks",
+        "Bill Murray",
+        "Kevin Costner"
+      ],
+      "answer": 1,
+      "fact": "Tom Hanks won the Academy Award for Best Actor for playing Forrest Gump.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Forrest_Gump",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_tv15",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Who played Rodney Trotter, Del Boy's younger brother, in Only Fools and Horses?",
+      "options": [
+        "Roger Lloyd-Pack",
+        "Patrick Murray",
+        "Nicholas Lyndhurst",
+        "John Challis"
+      ],
+      "answer": 2,
+      "fact": "Nicholas Lyndhurst played Rodney, the long-suffering younger brother, throughout Only Fools and Horses.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rodney_Trotter",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp1",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "Which country won the 2022 FIFA World Cup in Qatar?",
+      "options": [
+        "France",
+        "Brazil",
+        "Croatia",
+        "Argentina"
+      ],
+      "answer": 3,
+      "fact": "Argentina beat France on penalties after a 3–3 draw in the 2022 World Cup final in Lusail.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp2",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "Which club won the Premier League title in the 2023–24 season?",
+      "options": [
+        "Manchester City",
+        "Arsenal",
+        "Liverpool",
+        "Aston Villa"
+      ],
+      "answer": 0,
+      "fact": "Manchester City won the 2023–24 Premier League, their fourth title in a row.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/2023%E2%80%9324_Premier_League",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp3",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many players does a cricket team have on the fielding side, including the bowler and wicketkeeper?",
+      "options": [
+        "Ten",
+        "Eleven",
+        "Twelve",
+        "Nine"
+      ],
+      "answer": 1,
+      "fact": "A cricket team has eleven players, just like a football team.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cricket",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp4",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "In darts, what is the name of the line on the floor that players must throw from behind?",
+      "options": [
+        "The bull",
+        "The crease",
+        "The oche",
+        "The baulk"
+      ],
+      "answer": 2,
+      "fact": "The oche (usually said 'ockey') is set 2.37 metres from the face of the dartboard.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Darts",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp5",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "Which snooker player is nicknamed \"The Rocket\"?",
+      "options": [
+        "Stephen Hendry",
+        "Jimmy White",
+        "John Higgins",
+        "Ronnie O'Sullivan"
+      ],
+      "answer": 3,
+      "fact": "Ronnie O'Sullivan earned the nickname \"The Rocket\" for his lightning-fast play.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Ronnie_O%27Sullivan",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp6",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "Which boxer, born Cassius Clay, called himself \"The Greatest\"?",
+      "options": [
+        "Muhammad Ali",
+        "Joe Frazier",
+        "George Foreman",
+        "Sugar Ray Leonard"
+      ],
+      "answer": 0,
+      "fact": "Muhammad Ali famously declared \"I am the greatest\" during his boxing career.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Muhammad_Ali",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp7",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "In cricket, what is it called when a batter is out without scoring a run?",
+      "options": [
+        "A love",
+        "A duck",
+        "A blob",
+        "A bye"
+      ],
+      "answer": 1,
+      "fact": "A batter dismissed for nought is said to have scored a duck, or a 'golden duck' if out on the first ball.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Duck_(cricket)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp8",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "Which driver won the Formula 1 World Drivers' Championship in 2023?",
+      "options": [
+        "Lewis Hamilton",
+        "Charles Leclerc",
+        "Max Verstappen",
+        "Lando Norris"
+      ],
+      "answer": 2,
+      "fact": "Max Verstappen won the 2023 title with Red Bull Racing, his third drivers' championship in a row.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/2023_Formula_One_World_Championship",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp9",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "How many points is a try worth in rugby league?",
+      "options": [
+        "Five",
+        "Three",
+        "Six",
+        "Four"
+      ],
+      "answer": 3,
+      "fact": "A try is worth four points in rugby league, compared with five in rugby union.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Rugby_league",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp10",
+      "round": "sport",
+      "difficulty": "hard",
+      "q": "What is the maximum number of clubs a golfer may carry during a round under the Rules of Golf?",
+      "options": [
+        "Fourteen",
+        "Twelve",
+        "Fifteen",
+        "Sixteen"
+      ],
+      "answer": 0,
+      "fact": "Rule 4.1b limits a player to 14 clubs; carrying more brings penalty strokes.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Golf_club_(equipment)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp11",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "Which football club plays its home matches at Anfield?",
+      "options": [
+        "Everton",
+        "Liverpool",
+        "Manchester United",
+        "Leeds United"
+      ],
+      "answer": 1,
+      "fact": "Anfield has been Liverpool FC's home ground since the club was founded in 1892.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Anfield",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp12",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "In snooker, how many points is the yellow ball worth?",
+      "options": [
+        "Three",
+        "Four",
+        "Two",
+        "One"
+      ],
+      "answer": 2,
+      "fact": "The colours score: yellow 2, green 3, brown 4, blue 5, pink 6 and black 7.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Snooker",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp13",
+      "round": "sport",
+      "difficulty": "hard",
+      "q": "Which county cricket club plays its home matches at Headingley in Leeds?",
+      "options": [
+        "Lancashire",
+        "Nottinghamshire",
+        "Durham",
+        "Yorkshire"
+      ],
+      "answer": 3,
+      "fact": "Headingley has staged Yorkshire County Cricket Club matches since 1891.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Headingley_Cricket_Ground",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp14",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "Who kicked the winning drop goal for England in the 2003 Rugby World Cup final against Australia?",
+      "options": [
+        "Jonny Wilkinson",
+        "Matt Dawson",
+        "Lawrence Dallaglio",
+        "Jason Robinson"
+      ],
+      "answer": 0,
+      "fact": "Jonny Wilkinson's extra-time drop goal gave England a 20–17 win in Sydney on 22 November 2003.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/2003_Rugby_World_Cup_final",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sp15",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many balls are bowled in one standard over in cricket?",
+      "options": [
+        "Five",
+        "Six",
+        "Eight",
+        "Four"
+      ],
+      "answer": 1,
+      "fact": "A standard over is six balls, bowled by the same bowler from one end.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Over_(cricket)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo1",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which northern English city is nicknamed the Steel City?",
+      "options": [
+        "Rotherham",
+        "Middlesbrough",
+        "Sheffield",
+        "Scunthorpe"
+      ],
+      "answer": 2,
+      "fact": "Sheffield earned the nickname the Steel City from its world-famous steel industry.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sheffield",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo2",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "What is the highest mountain in England?",
+      "options": [
+        "Helvellyn",
+        "Skiddaw",
+        "Cross Fell",
+        "Scafell Pike"
+      ],
+      "answer": 3,
+      "fact": "Scafell Pike in the Lake District is England's highest peak at 978 metres.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Scafell_Pike",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo3",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which sea lies between Great Britain and Ireland?",
+      "options": [
+        "The Irish Sea",
+        "The North Sea",
+        "The Celtic Sea",
+        "The English Channel"
+      ],
+      "answer": 0,
+      "fact": "The Irish Sea separates the island of Ireland from Great Britain.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Irish_Sea",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo4",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "Which is the largest natural lake in England by surface area?",
+      "options": [
+        "Ullswater",
+        "Windermere",
+        "Coniston Water",
+        "Derwentwater"
+      ],
+      "answer": 1,
+      "fact": "Windermere in Cumbria is England's largest natural lake, about 10.5 miles long.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Windermere",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo5",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "The seaside town of Whitby, famous for its ruined abbey, is in which county?",
+      "options": [
+        "East Yorkshire",
+        "County Durham",
+        "North Yorkshire",
+        "Northumberland"
+      ],
+      "answer": 2,
+      "fact": "Whitby sits where the River Esk meets the North Sea, in North Yorkshire.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Whitby",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo6",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "The Angel of the North, a giant steel sculpture by Antony Gormley, stands beside the A1 near which town?",
+      "options": [
+        "Sunderland",
+        "Durham",
+        "Newcastle upon Tyne",
+        "Gateshead"
+      ],
+      "answer": 3,
+      "fact": "The Angel of the North, with its 54-metre wingspan, was unveiled in Gateshead in 1998.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Angel_of_the_North",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo7",
+      "round": "gk",
+      "difficulty": "hard",
+      "q": "What is the capital of the Isle of Man?",
+      "options": [
+        "Douglas",
+        "Peel",
+        "Ramsey",
+        "Castletown"
+      ],
+      "answer": 0,
+      "fact": "Douglas, on the east coast, is the capital and largest town of the Isle of Man.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Douglas,_Isle_of_Man",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo8",
+      "round": "gk",
+      "difficulty": "hard",
+      "q": "Which strait separates the island of Anglesey from mainland Wales?",
+      "options": [
+        "The Bristol Channel",
+        "The Menai Strait",
+        "The Sound of Mull",
+        "Milford Haven"
+      ],
+      "answer": 1,
+      "fact": "The Menai Strait is crossed by Thomas Telford's Menai Suspension Bridge, opened in 1826.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Menai_Strait",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo9",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "The city of Leeds is in which metropolitan county?",
+      "options": [
+        "South Yorkshire",
+        "North Yorkshire",
+        "West Yorkshire",
+        "Lancashire"
+      ],
+      "answer": 2,
+      "fact": "Leeds is the largest city in West Yorkshire.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Leeds",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo10",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "Which river flows through the city of Durham, beneath its cathedral and castle?",
+      "options": [
+        "The River Tees",
+        "The River Tyne",
+        "The River Esk",
+        "The River Wear"
+      ],
+      "answer": 3,
+      "fact": "The River Wear loops around the Durham peninsula where the cathedral and castle stand.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/River_Wear",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo11",
+      "round": "gk",
+      "difficulty": "hard",
+      "q": "What is the most southerly point of mainland Great Britain?",
+      "options": [
+        "Lizard Point",
+        "Land's End",
+        "Start Point",
+        "Portland Bill"
+      ],
+      "answer": 0,
+      "fact": "Lizard Point in Cornwall is the most southerly point of mainland Great Britain; Land's End is the most westerly.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lizard_Point,_Cornwall",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo12",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "In which English county is the prehistoric stone circle of Stonehenge?",
+      "options": [
+        "Dorset",
+        "Wiltshire",
+        "Somerset",
+        "Hampshire"
+      ],
+      "answer": 1,
+      "fact": "Stonehenge stands on Salisbury Plain in Wiltshire.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Stonehenge",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo13",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "The city of Hull, officially Kingston upon Hull, is in which ceremonial county?",
+      "options": [
+        "North Yorkshire",
+        "Lincolnshire",
+        "East Riding of Yorkshire",
+        "South Yorkshire"
+      ],
+      "answer": 2,
+      "fact": "Hull lies on the north bank of the Humber estuary in the East Riding of Yorkshire.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kingston_upon_Hull",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo14",
+      "round": "gk",
+      "difficulty": "hard",
+      "q": "Which bridge crosses the Humber estuary between East Yorkshire and Lincolnshire?",
+      "options": [
+        "The Severn Bridge",
+        "The Tyne Bridge",
+        "The Forth Road Bridge",
+        "The Humber Bridge"
+      ],
+      "answer": 3,
+      "fact": "The Humber Bridge opened in 1981 and links Hessle near Hull with Barton-upon-Humber.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Humber_Bridge",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_geo15",
+      "round": "gk",
+      "difficulty": "hard",
+      "q": "What is the longest river in the United Kingdom?",
+      "options": [
+        "The River Severn",
+        "The River Thames",
+        "The River Trent",
+        "The River Tay"
+      ],
+      "answer": 0,
+      "fact": "The Severn runs about 354 km from Wales through England to the Bristol Channel, longer than the Thames.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/River_Severn",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub1",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "How many fluid ounces are there in a British imperial pint?",
+      "options": [
+        "16",
+        "20",
+        "18",
+        "24"
+      ],
+      "answer": 1,
+      "fact": "A British imperial pint is 20 fluid ounces, while a US pint is 16.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pint",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub2",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "Which drink is made by fermenting apples?",
+      "options": [
+        "Perry",
+        "Wine",
+        "Cider",
+        "Mead"
+      ],
+      "answer": 2,
+      "fact": "Cider is made from fermented apple juice; perry is made from pears.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Cider",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub3",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "Which drink is made by fermenting pears?",
+      "options": [
+        "Cider",
+        "Port",
+        "Sherry",
+        "Perry"
+      ],
+      "answer": 3,
+      "fact": "Perry is the pear equivalent of cider, made from fermented pear juice.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Perry",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub4",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "The Leicestershire town of Melton Mowbray is famous for which savoury pastry?",
+      "options": [
+        "Pork pies",
+        "Sausage rolls",
+        "Cornish pasties",
+        "Scotch eggs"
+      ],
+      "answer": 0,
+      "fact": "Melton Mowbray pork pies have Protected Geographical Indication status.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Melton_Mowbray_pork_pie",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub5",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "Which traditional dish of meat, onions and potatoes, often topped with sliced potato, comes from Lancashire?",
+      "options": [
+        "Shepherd's pie",
+        "Lancashire hotpot",
+        "Scouse",
+        "Stovies"
+      ],
+      "answer": 1,
+      "fact": "Lancashire hotpot is traditionally made with lamb or mutton and topped with sliced potatoes.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Lancashire_hotpot",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub6",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "Haggis is a traditional dish of which country?",
+      "options": [
+        "Wales",
+        "Ireland",
+        "Scotland",
+        "England"
+      ],
+      "answer": 2,
+      "fact": "Haggis, traditionally served with neeps and tatties, is Scotland's national dish.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Haggis",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub7",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "Which crumbly cheese is named after a dale in Yorkshire?",
+      "options": [
+        "Cheshire",
+        "Red Leicester",
+        "Stilton",
+        "Wensleydale"
+      ],
+      "answer": 3,
+      "fact": "Wensleydale cheese is named after Wensleydale, a valley in the Yorkshire Dales.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Wensleydale_(cheese)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub8",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "Which classic British drink is beer mixed with lemonade?",
+      "options": [
+        "A shandy",
+        "A snakebite",
+        "A black velvet",
+        "A cider cup"
+      ],
+      "answer": 0,
+      "fact": "A shandy is beer (often lager or bitter) mixed with lemonade.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shandy",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub9",
+      "round": "pub",
+      "difficulty": "hard",
+      "q": "Eccles cakes, small pastries filled with currants, are named after a town in which metropolitan county?",
+      "options": [
+        "Merseyside",
+        "Greater Manchester",
+        "West Yorkshire",
+        "Lancashire"
+      ],
+      "answer": 1,
+      "fact": "Eccles is a town in the City of Salford, Greater Manchester.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Eccles_cake",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub10",
+      "round": "pub",
+      "difficulty": "easy",
+      "q": "Which brown British condiment, with a tangy, spicy flavour, is a favourite in a bacon sandwich?",
+      "options": [
+        "Tomato ketchup",
+        "Tartare sauce",
+        "Brown sauce",
+        "Mint sauce"
+      ],
+      "answer": 2,
+      "fact": "Brown sauce, such as HP Sauce, is a classic partner for bacon butties and a full English.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Brown_sauce",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub11",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "Bubble and squeak is traditionally made by frying up leftover potatoes and which vegetable?",
+      "options": [
+        "Carrots",
+        "Peas",
+        "Parsnips",
+        "Cabbage"
+      ],
+      "answer": 3,
+      "fact": "Bubble and squeak is named after the sounds it makes while frying, and is often served with cold meat.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bubble_and_squeak",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub12",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "Which spirit is the base of a Moscow Mule cocktail?",
+      "options": [
+        "Vodka",
+        "Gin",
+        "Rum",
+        "Tequila"
+      ],
+      "answer": 0,
+      "fact": "A Moscow Mule mixes vodka with ginger beer and lime juice, traditionally served in a copper mug.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Moscow_mule",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_pub13",
+      "round": "pub",
+      "difficulty": "medium",
+      "q": "A kipper is a whole herring that has been split, salted and preserved in which way?",
+      "options": [
+        "Pickled in vinegar",
+        "Smoked",
+        "Dried in the sun",
+        "Frozen"
+      ],
+      "answer": 1,
+      "fact": "Kippers are split herrings that are salted and smoked, a classic British breakfast.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Kipper",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci1",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "What is the chemical symbol for iron?",
+      "options": [
+        "Ir",
+        "In",
+        "Fe",
+        "Fr"
+      ],
+      "answer": 2,
+      "fact": "Fe comes from 'ferrum', the Latin word for iron.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Iron",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci2",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which is the largest planet in our solar system?",
+      "options": [
+        "Saturn",
+        "Neptune",
+        "Uranus",
+        "Jupiter"
+      ],
+      "answer": 3,
+      "fact": "Jupiter is so big that more than 1,000 Earths could fit inside it.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jupiter",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci3",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which gas in the air do humans need to breathe in to stay alive?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Hydrogen"
+      ],
+      "answer": 0,
+      "fact": "The air is about 21% oxygen, which our bodies use to release energy from food.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Oxygen",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci4",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "Which is the hottest planet in our solar system?",
+      "options": [
+        "Mercury",
+        "Venus",
+        "Mars",
+        "Jupiter"
+      ],
+      "answer": 1,
+      "fact": "Venus is hotter than Mercury, despite being further from the Sun, because of its thick carbon-dioxide atmosphere.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Venus",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci5",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "How many sides does a pentagon have?",
+      "options": [
+        "Six",
+        "Four",
+        "Five",
+        "Seven"
+      ],
+      "answer": 2,
+      "fact": "The prefix 'penta' comes from the Greek for five.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pentagon",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci6",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "What is the chemical symbol for sodium?",
+      "options": [
+        "So",
+        "Sd",
+        "S",
+        "Na"
+      ],
+      "answer": 3,
+      "fact": "Na comes from 'natrium', the Latin name for sodium.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sodium",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci7",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "What is the name of the force that pulls objects towards the Earth?",
+      "options": [
+        "Gravity",
+        "Friction",
+        "Magnetism",
+        "Inertia"
+      ],
+      "answer": 0,
+      "fact": "Gravity is the force that gives objects weight and keeps the Moon in orbit around the Earth.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gravity",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci8",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "Which scientist formulated the three laws of motion?",
+      "options": [
+        "Albert Einstein",
+        "Isaac Newton",
+        "Galileo Galilei",
+        "Robert Hooke"
+      ],
+      "answer": 1,
+      "fact": "Isaac Newton set out his three laws of motion in the Principia, published in 1687.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci9",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "What is the closest star to Earth?",
+      "options": [
+        "Proxima Centauri",
+        "Sirius",
+        "The Sun",
+        "Polaris"
+      ],
+      "answer": 2,
+      "fact": "The Sun is about 150 million km from Earth; the next nearest star, Proxima Centauri, is over four light years away.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Sun",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci10",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "How many teeth does a typical adult human have, including wisdom teeth?",
+      "options": [
+        "28",
+        "30",
+        "36",
+        "32"
+      ],
+      "answer": 3,
+      "fact": "Adults normally have 32 permanent teeth, including four wisdom teeth.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Human_tooth",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci11",
+      "round": "science",
+      "difficulty": "hard",
+      "q": "Which metal is liquid at room temperature?",
+      "options": [
+        "Mercury",
+        "Lead",
+        "Tin",
+        "Zinc"
+      ],
+      "answer": 0,
+      "fact": "Mercury melts at about −39 °C, so it is liquid at room temperature.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mercury_(element)",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci12",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "What is the scientific study of weather called?",
+      "options": [
+        "Geology",
+        "Meteorology",
+        "Astronomy",
+        "Seismology"
+      ],
+      "answer": 1,
+      "fact": "Meteorology is the study of the atmosphere and weather; a meteorologist may present the forecast.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Meteorology",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_sci13",
+      "round": "science",
+      "difficulty": "hard",
+      "q": "How many chromosomes are there in a typical human body cell?",
+      "options": [
+        "23",
+        "48",
+        "46",
+        "44"
+      ],
+      "answer": 2,
+      "fact": "Human body cells normally have 46 chromosomes, arranged in 23 pairs.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Chromosome",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi1",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "In which year was the Battle of Britain fought in the skies over southern England?",
+      "options": [
+        "1939",
+        "1941",
+        "1942",
+        "1940"
+      ],
+      "answer": 3,
+      "fact": "The Battle of Britain was fought between July and October 1940, when the RAF defeated the Luftwaffe's air campaign.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Britain",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi2",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Which English king led his army to victory at the Battle of Agincourt in 1415?",
+      "options": [
+        "Henry V",
+        "Henry IV",
+        "Edward III",
+        "Richard II"
+      ],
+      "answer": 0,
+      "fact": "Henry V's English army defeated a much larger French force at Agincourt on 25 October 1415.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Agincourt",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi3",
+      "round": "history",
+      "difficulty": "hard",
+      "q": "In which year did Robert the Bruce's Scottish army defeat the English at the Battle of Bannockburn?",
+      "options": [
+        "1297",
+        "1314",
+        "1346",
+        "1286"
+      ],
+      "answer": 1,
+      "fact": "The Battle of Bannockburn was fought on 23–24 June 1314, near Stirling.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Bannockburn",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi4",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Which British king abdicated in December 1936 so he could marry Wallis Simpson?",
+      "options": [
+        "George V",
+        "George VI",
+        "Edward VIII",
+        "Edward VII"
+      ],
+      "answer": 2,
+      "fact": "Edward VIII abdicated on 11 December 1936 and was succeeded by his brother, George VI.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Edward_VIII",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi5",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "In which city was Archduke Franz Ferdinand of Austria assassinated in June 1914?",
+      "options": [
+        "Vienna",
+        "Belgrade",
+        "Budapest",
+        "Sarajevo"
+      ],
+      "answer": 3,
+      "fact": "The assassination in Sarajevo on 28 June 1914 set off the crisis that led to the First World War.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi6",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Who was British Prime Minister for most of the Second World War, from May 1940?",
+      "options": [
+        "Winston Churchill",
+        "Neville Chamberlain",
+        "Clement Attlee",
+        "Anthony Eden"
+      ],
+      "answer": 0,
+      "fact": "Winston Churchill became Prime Minister on 10 May 1940 and led Britain until July 1945.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Winston_Churchill",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi7",
+      "round": "history",
+      "difficulty": "hard",
+      "q": "In which year did the Great Plague of London reach its height?",
+      "options": [
+        "1666",
+        "1665",
+        "1642",
+        "1688"
+      ],
+      "answer": 1,
+      "fact": "The Great Plague peaked in 1665, the year before the Great Fire of London.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Great_Plague_of_London",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi8",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Which British queen was married to Prince Albert?",
+      "options": [
+        "Queen Elizabeth II",
+        "Queen Anne",
+        "Queen Victoria",
+        "Queen Mary I"
+      ],
+      "answer": 2,
+      "fact": "Queen Victoria married her cousin Prince Albert of Saxe-Coburg and Gotha in 1840.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Albert,_Prince_Consort",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi9",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "In which year was the Battle of Waterloo fought?",
+      "options": [
+        "1805",
+        "1789",
+        "1832",
+        "1815"
+      ],
+      "answer": 3,
+      "fact": "The Duke of Wellington and Prussian allies defeated Napoleon at Waterloo on 18 June 1815.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi10",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Which English king was executed outside the Banqueting House in Whitehall in January 1649?",
+      "options": [
+        "Charles I",
+        "Charles II",
+        "James II",
+        "James I"
+      ],
+      "answer": 0,
+      "fact": "Charles I was beheaded on 30 January 1649 after the English Civil War.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Charles_I_of_England",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi11",
+      "round": "history",
+      "difficulty": "hard",
+      "q": "In which year was the National Health Service (NHS) launched in Britain?",
+      "options": [
+        "1945",
+        "1948",
+        "1951",
+        "1938"
+      ],
+      "answer": 1,
+      "fact": "The NHS began on 5 July 1948, under the post-war Labour government led by Clement Attlee.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/National_Health_Service",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi12",
+      "round": "history",
+      "difficulty": "hard",
+      "q": "Which of these is older: teaching at the University of Oxford, or the Aztec Empire?",
+      "options": [
+        "The Aztec Empire",
+        "They began in the same century",
+        "Teaching at Oxford",
+        "Neither existed before 1500"
+      ],
+      "answer": 2,
+      "fact": "Teaching at Oxford dates from around 1096, while the Aztec Empire began in 1428 — Oxford is over 300 years older.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/University_of_Oxford",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "x100_hi13",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "The Anglo-Zanzibar War of 1896 is often called the shortest war in history. Roughly how long did it last?",
+      "options": [
+        "About 3 hours",
+        "About 3 days",
+        "About 3 weeks",
+        "About 38 minutes"
+      ],
+      "answer": 3,
+      "fact": "The Anglo-Zanzibar War of 27 August 1896 lasted somewhere between 38 and 45 minutes.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War",
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    }
+  ],
+  "tiebreakers": []
+}

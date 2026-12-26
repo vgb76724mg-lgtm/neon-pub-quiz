@@ -1,5 +1,6 @@
 import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 // Neon Pub Quiz — TV / host screen. Credit: JS47.
+import { mountHud } from "./hudOverhaul.js?v=hud1";
 import * as A from "./audio.js?v=fg3";
 import { applyQaFx, mountFxSetting } from "./qaFx.js?v=fg4";
 import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLights.js?v=fg2";
@@ -455,4 +456,12 @@ function syncPubTv() {
   };
   const paSync = () => { try { if (pubAtmos && st) pubAtmos.setPhase(st, (st.phase === "question" || st.phase === "tiebreak") ? remaining(st, offset) / 1000 / (st.timeScale || 1) : null); } catch {} };
   setInterval(paSync, 500); // keeps the final-5-seconds thinking-lap lift in time
+}
+
+// ---------- Futuristic holographic HUD overhaul (JS47) ----------
+{
+  const hud = mountHud({ scope: "tv", getSend: () => (m) => sock.send(m), getPin: () => pin || ($("pinIn") && $("pinIn").value.trim()) || "" });
+  const prevRenderHud = render;
+  render = function () { prevRenderHud(); window.__hudOffset = offset; try { hud.update(st); } catch (e) { console.warn("hud", e); } };
+  window.__hud = hud;
 }

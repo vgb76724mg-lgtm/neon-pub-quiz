@@ -53,7 +53,7 @@ function paintPills() {
     p.classList.toggle("hidden", !walletReady);
     p.classList.toggle("clickable", b > 0);
     if (p.tagName !== "BUTTON") { p.setAttribute("role", b > 0 ? "button" : "status"); p.tabIndex = b > 0 ? 0 : -1; }
-    p.title = b > 0 ? "Your Acid Wallet · tap to spin your " + spinsWord(b) + " banked" : "Your Acid Wallet · fun tokens only";
+    p.title = b > 0 ? "Fun chips · tap to spin your " + spinsWord(b) + " banked" : "Fun chips only";
   });
   // Lobby + Stats "open bandit" buttons
   for (const id of ["bankedLobbyBtn", "bankedStatsBtn"]) {
@@ -115,9 +115,9 @@ function renderPodiumBonus() {
   box.classList.remove("hidden");
   const mine = myBonus(st, you);
   const won = lsGet(SESSION_WON_KEY, null);
-  let h = '<button type="button" class="bonuspill acidpill podiumpill' + (banked > 0 ? " clickable" : "") + '" id="walletPillPodium" title="Your Acid Wallet"><span class="pl">Acid Wallet</span> <b>' + pillText() + "</b></button>";
+  let h = '<button type="button" class="bonuspill acidpill podiumpill' + (banked > 0 ? " clickable" : "") + '" id="walletPillPodium" title="Fun chips"><span class="pl">Fun Chips</span> <b>' + pillText() + "</b></button>";
   if (a && a.enabled && mine.kind && mine.spins > 0) {
-    h += '<div class="bonuswon done" id="bonusBankedNote">🎰 ' + (mine.kind === "lucky" ? "Lucky Seat Bonus" : PLACE_LABEL[mine.kind] + " bonus") + ": <b>+" + spinsWord(mine.spins) + "</b> banked in your Acid Wallet!</div>";
+    h += '<div class="bonuswon done" id="bonusBankedNote">🎰 ' + (mine.kind === "lucky" ? "Lucky Seat Bonus" : PLACE_LABEL[mine.kind] + " bonus") + ": <b>+" + spinsWord(mine.spins) + "</b> banked for you!</div>";
   } else if (a && a.enabled && mine.kind && mine.spins === 0) {
     h += '<div class="bonusnote">' + PLACE_LABEL[mine.kind] + " bonus spins are switched off for this quiz.</div>";
   }
@@ -182,7 +182,7 @@ function nudgeBandit() {
   lsSet(HINT_KEY, true);
   let pill = $("banditHint");
   if (!pill) { pill = document.createElement("div"); pill.id = "banditHint"; pill.className = "hintpill bandithint"; pill.setAttribute("role", "status"); document.body.appendChild(pill); }
-  pill.textContent = "🎰 Bonus spins banked in your Acid Wallet! Spin now, save them up, or spin on the way out";
+  pill.textContent = "🎰 Bonus spins banked! Spin now, save them up, or spin on the way out";
   pill.classList.add("on");
   const btn = $("bonusClaimBtn");
   if (btn) btn.classList.add("nudge-glow");
@@ -255,7 +255,7 @@ function spinsLeft() {
 function paintPopup() {
   if (!session) return;
   const left = spinsLeft();
-  $("banditSub").textContent = session.mode === "test" ? "Owner test · " + spinsWord(left) + " left (not taken from your bank)" : "🎰 " + spinsWord(left) + " banked in your Acid Wallet";
+  $("banditSub").textContent = session.mode === "test" ? "Owner test · " + spinsWord(left) + " left (not taken from your bank)" : "🎰 " + spinsWord(left) + " banked for you";
   $("banditWallet").querySelector("b").textContent = pillText();
   $("banditWon").innerHTML = session.used ? "You won <b>+" + fmt(session.won) + " Acid Tokens</b> this visit" + (session.prizes.length ? "<br>" + esc(session.prizes.join(" · ")) : "") : "";
   const spin = $("banditSpin");
@@ -274,7 +274,7 @@ function resultText(res) {
   if (res.meterPaid && res.meterResult && !res.meterResult.capped) return "📈 Prize Meter full! +1 Free Pass Day";
   if (k === "twokind") return "🎉 Two of a kind! +" + fmt(res.chips) + " Acid Tokens";
   if (k === "threekind") return "🏆 Three of a kind! +" + fmt(res.chips) + " Acid Tokens";
-  if (k === "twogifts") return "🎁 Two gifts! +1 bonus pull for your wallet";
+  if (k === "twogifts") return "🎁 Two gifts! +1 bonus pull banked";
   if (k === "passday") return "🐸🐸🐸 +1 FREE PASS DAY";
   if (k === "weekend") return "🎁🎁🎁 FREE WEEKEND PASS";
   if (k === "super") return "🌟 SUPER RARE! Free " + (res.pass && res.pass.weeks || 2) + "-Week Pass";
@@ -353,7 +353,7 @@ function buildOwnerDials() {
     + '<div class="row"><label>Lucky Seat spins</label>' + seg("boLuckySpins", [1, 2, 3]) + "</div>"
     + '<div class="row"><label>Bandit payout preset</label><span class="seg presets" id="boPreset"><button type="button" data-v="sweet">Pub Sweet Spot</button><button type="button" data-v="original">Original / Generous</button><button type="button" data-v="tight">Tight</button></span></div>'
     + '<div class="row"><button type="button" class="btn amber wide" id="boTest">🎰 Test Bonus Bandit</button></div>'
-    + '<p class="note">Podium spins are banked into each player\'s Acid Wallet. Fun Acid Tokens only · no cash value · no cash-out · pay door OFF.</p>'
+    + '<p class="note">Podium spins are banked for each player. Fun Acid Tokens only · no cash value · no cash-out · pay door OFF.</p>'
     + "</div>";
   const done = card.querySelector("[data-close]");
   card.insertBefore(wrap, done ? done.parentElement : null);
@@ -414,7 +414,7 @@ function makePill(id, cls, parent, before) {
   const pill = document.createElement("button");
   pill.type = "button";
   pill.id = id; pill.className = "acidpill " + cls + " hidden";
-  pill.innerHTML = "Acid Wallet <b>🪙 0</b>";
+  pill.innerHTML = "Fun Chips <b>🪙 0</b>";
   pill.onclick = () => { if (bankedSpins() > 0) openBandit({ mode: "banked", title: "BONUS BANDIT" }); };
   if (before) parent.insertBefore(pill, before); else parent.appendChild(pill);
   return pill;

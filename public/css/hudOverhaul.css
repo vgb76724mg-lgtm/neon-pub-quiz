@@ -1,0 +1,259 @@
+/* Neon Pub Quiz — futuristic holographic HUD stage overhaul (26 Dec 2026, JS47).
+   100% original sci-fi HUD: neon light strips, sweeping studio spotlights, rotating reactor rings,
+   chamfered holo-glass panels with telemetry brackets. Stage Lighting: --neon-intensity 0..1.4 */
+
+:root { --neon-intensity: 1; --hud-a: #2df3ff; --hud-b: #ff3fd1; --hud-c: #ffc23d; }
+
+/* ---------- Backdrop: deep space navy + holographic grid ---------- */
+body.tv, body.phone {
+  background-color: #03060f !important;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 0%, color-mix(in srgb, var(--hud-a) calc(16% * var(--neon-intensity)), transparent), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 100% 100%, color-mix(in srgb, var(--hud-b) calc(12% * var(--neon-intensity)), transparent), transparent 70%),
+    linear-gradient(color-mix(in srgb, var(--hud-a) calc(7% * var(--neon-intensity)), transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--hud-a) calc(7% * var(--neon-intensity)), transparent) 1px, transparent 1px),
+    linear-gradient(180deg, #050a1a 0%, #03060f 60%, #02040a 100%) !important;
+  background-size: auto, auto, 48px 48px, 48px 48px, auto !important;
+  background-attachment: fixed !important;
+  transition: background-color .6s;
+}
+
+/* ---------- Stage lighting rig (fixed, never catches taps) ---------- */
+#hudRig { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; opacity: 1; }
+body.tv > :not(#hudRig):not(.sheet):not(.hostpanel), body.phone > :not(#hudRig):not(.sheet):not(.statspanel) { position: relative; z-index: 1; }
+body.tv > header.topbar, body.phone > header.topbar { z-index: 3; }
+body.tv > .sheet, body.phone > .sheet { z-index: 50; }
+body.tv > .hostpanel { z-index: 40; }
+
+/* perimeter neon light strips */
+.neon-strip { position: absolute; border-radius: 6px; background: linear-gradient(90deg, var(--hud-b), var(--hud-a) 50%, var(--hud-c));
+  opacity: calc(0.25 + 0.75 * min(1, var(--neon-intensity)));
+  box-shadow: 0 0 calc(10px * var(--neon-intensity)) var(--hud-a), 0 0 calc(26px * var(--neon-intensity)) var(--hud-b), 0 0 calc(48px * var(--neon-intensity)) color-mix(in srgb, var(--hud-a) 60%, transparent);
+  transition: opacity .35s, box-shadow .35s, background .6s; }
+.neon-strip.top { left: 10px; right: 10px; top: 3px; height: 4px; }
+.neon-strip.bottom { left: 10px; right: 10px; bottom: 3px; height: 4px; background: linear-gradient(90deg, var(--hud-c), var(--hud-b) 50%, var(--hud-a)); }
+.neon-strip.left, .neon-strip.right { top: 10px; bottom: 10px; width: 4px; background: linear-gradient(180deg, var(--hud-a), var(--hud-b) 50%, var(--hud-c)); }
+.neon-strip.left { left: 3px; } .neon-strip.right { right: 3px; }
+body.phone .neon-strip.top { top: 1px; height: 3px; } body.phone .neon-strip.bottom { height: 3px; }
+body.phone .neon-strip.left, body.phone .neon-strip.right { width: 3px; }
+
+/* sweeping overhead spotlight cones */
+.spot { position: absolute; top: -40px; width: 46vw; height: 120vh; transform-origin: 50% 0%;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hud-a) 70%, #fff) 0%, color-mix(in srgb, var(--hud-a) 30%, transparent) 35%, transparent 80%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  filter: blur(6px); mix-blend-mode: screen;
+  opacity: calc(0.42 * min(1.4, var(--neon-intensity)));
+  transition: opacity .35s; }
+.spot.s1 { left: -6vw; animation: sweepA 9s ease-in-out infinite alternate; }
+.spot.s2 { right: -6vw; animation: sweepB 11s ease-in-out infinite alternate;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hud-b) 70%, #fff) 0%, color-mix(in srgb, var(--hud-b) 30%, transparent) 35%, transparent 80%); }
+.spot.s3 { left: 27vw; width: 46vw; animation: sweepC 13s ease-in-out infinite alternate;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hud-c) 60%, #fff) 0%, color-mix(in srgb, var(--hud-c) 22%, transparent) 35%, transparent 80%); opacity: calc(0.26 * min(1.4, var(--neon-intensity))); }
+.spot-lamp { position: absolute; top: -6px; width: 70px; height: 16px; border-radius: 0 0 40px 40px; background: #0b1224; border: 1px solid color-mix(in srgb, var(--hud-a) 70%, transparent); box-shadow: 0 0 calc(18px * var(--neon-intensity)) var(--hud-a); opacity: calc(0.4 + 0.6 * min(1, var(--neon-intensity))); }
+.spot-lamp.l1 { left: 14%; } .spot-lamp.l2 { right: 14%; } .spot-lamp.l3 { left: calc(50% - 35px); }
+@keyframes sweepA { from { transform: rotate(-22deg); } to { transform: rotate(16deg); } }
+@keyframes sweepB { from { transform: rotate(22deg); } to { transform: rotate(-16deg); } }
+@keyframes sweepC { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+body.phone .spot { width: 90vw; opacity: calc(0.26 * min(1.4, var(--neon-intensity))); }
+body.phone .spot.s3, body.phone .spot-lamp { display: none; }
+
+/* lighting presets */
+body[data-lights="off"] .spot, body[data-lights="off"] .neon-strip { opacity: 0 !important; box-shadow: none !important; }
+body[data-lights="off"] .spot-lamp { opacity: .25; box-shadow: none; }
+body.reduce .spot, body.reduce-motion .spot { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .spot { animation: none !important; } .hud-rings .spin, .hud-rings .spinr { animation: none !important; } }
+
+/* ---------- Chamfered holo-glass panels with telemetry brackets ---------- */
+.tv .tube, .tv .qtext, .tv .ans, .tv .hostpanel, .tv .sheet .card, .phone .tube, .phone .pqtext, .phone .ans, .phone .sheet .card, .phone .rules {
+  border-radius: 0 !important;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.tv .tube, .tv .hostpanel, .tv .sheet .card {
+  background: linear-gradient(160deg, rgba(8,20,42,.86), rgba(3,8,20,.9)) !important;
+  border: 1px solid color-mix(in srgb, var(--hud-a) 55%, transparent) !important;
+  box-shadow: inset 0 0 30px rgba(45,243,255,.06), 0 0 calc(18px * var(--neon-intensity)) color-mix(in srgb, var(--hud-a) 30%, transparent) !important;
+}
+/* corner brackets */
+.hud-brackets { position: relative; }
+.hud-brackets::before, .hud-brackets::after { content: ""; position: absolute; width: 26px; height: 26px; pointer-events: none; z-index: 2;
+  border: 2px solid var(--hud-a); opacity: calc(0.45 + 0.5 * min(1, var(--neon-intensity))); filter: drop-shadow(0 0 calc(6px * var(--neon-intensity)) var(--hud-a)); }
+.hud-brackets::before { left: 6px; top: 6px; border-right: 0; border-bottom: 0; }
+.hud-brackets::after { right: 6px; bottom: 6px; border-left: 0; border-top: 0; }
+
+/* ---------- TV top bar ---------- */
+.tv .topbar { background: linear-gradient(180deg, rgba(4,10,24,.92), rgba(4,10,24,.6)) !important; border-bottom: 1px solid color-mix(in srgb, var(--hud-a) 45%, transparent) !important; padding-left: 18px; padding-right: 18px; }
+.tv .brand { letter-spacing: 3px; text-shadow: 0 0 calc(14px * var(--neon-intensity)) var(--hud-b), 0 0 2px #fff !important; }
+.tv .pill { border-radius: 0; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); border-color: color-mix(in srgb, var(--hud-a) 60%, transparent) !important; background: rgba(6,16,36,.8) !important; }
+
+/* TV corner lighting toggle */
+#tvLightBtn { position: fixed; right: 14px; bottom: 12px; z-index: 30; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--hud-c) 70%, transparent); background: rgba(4,10,24,.72); color: #fff; font-size: 22px; cursor: pointer; opacity: .55;
+  box-shadow: 0 0 calc(12px * var(--neon-intensity)) color-mix(in srgb, var(--hud-c) 60%, transparent); }
+#tvLightBtn:hover, #tvLightBtn:focus-visible { opacity: 1; }
+#tvLightPill { position: fixed; right: 64px; bottom: 18px; z-index: 30; font-size: 14px; font-weight: 800; letter-spacing: 1px; color: #ffe9a8; background: rgba(4,10,24,.85); padding: 4px 10px; border: 1px solid rgba(255,194,61,.5); pointer-events: none; transition: opacity .4s; opacity: 0; }
+#tvLightPill.show { opacity: 1; }
+
+/* ---------- Lobby: QR | centre | WANTED board ---------- */
+.tv .lobby { grid-template-columns: 372px minmax(0, 1fr) 372px; gap: 18px; padding: 12px 20px 16px; }
+.tv .lobby-left { padding: 12px 14px; gap: 5px; }
+.tv .qrbox { padding: 10px; border-radius: 8px; }
+.tv .qrbox img { width: 292px; height: 292px; }
+.tv .scan { font-size: 30px; }
+.tv .roomcode { font-size: 62px; }
+.tv .lobby-right { gap: 8px; }
+.tv .lobby .title { font-size: 38px; }
+.tv .plist { grid-template-columns: repeat(4, 1fr); }
+.tv .lobby-actions { flex-wrap: wrap; gap: 8px 12px; }
+.tv .lobby-actions .btn.big { font-size: 22px; padding: 10px 20px; }
+.tv .lobby-actions .note { font-size: 14px; }
+.tv .rounds span { border-radius: 0; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); background: rgba(6,18,40,.7); }
+
+/* ---------- WANTED: PUB CHAMPION board ---------- */
+.wanted { position: relative; display: flex; flex-direction: column; min-height: 0; padding: 8px 10px 8px; gap: 6px;
+  background: linear-gradient(165deg, rgba(6,18,40,.9), rgba(2,6,16,.94));
+  border: 1px solid color-mix(in srgb, var(--hud-c) 65%, transparent);
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: inset 0 0 40px rgba(255,194,61,.06), 0 0 calc(22px * var(--neon-intensity)) color-mix(in srgb, var(--hud-c) 35%, transparent); }
+.wanted-head { text-align: center; font-weight: 900; letter-spacing: 3px; font-size: 24px; line-height: 1.05; color: #ffe08a;
+  text-shadow: 0 0 calc(12px * var(--neon-intensity)) #ffb020, 0 0 2px #fff; }
+.wanted-head small { display: block; font-size: 12px; letter-spacing: 4px; color: #9ff9ff; text-shadow: none; margin-top: 2px; }
+.wanted-card { position: relative; flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; container-type: size; }
+.wanted-frame { position: relative; height: 100%; aspect-ratio: 3 / 4; max-width: 100%; container-type: inline-size; }
+.wanted-frame img { width: 100%; height: 100%; object-fit: cover; display: block; border: 1px solid color-mix(in srgb, var(--hud-a) 60%, transparent);
+  box-shadow: 0 0 calc(18px * var(--neon-intensity)) color-mix(in srgb, var(--hud-a) 45%, transparent); }
+.wanted-frame.boffin img { object-position: 50% 20%; }
+/* live stats projected onto Electro-Brunel's holo slate (percent of the 3:4 portrait) */
+.slate { position: absolute; left: 27%; top: 64.5%; width: 57%; height: 22.5%;
+  transform: rotate(-5.2deg); transform-origin: 50% 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.2cqw;
+  color: #d8feff; font-family: "Consolas", "Menlo", "DejaVu Sans Mono", monospace; pointer-events: none;
+  text-shadow: 0 0 6px #2df3ff, 0 0 14px rgba(45,243,255,.8); mix-blend-mode: screen; }
+.slate .s-tag { font-size: 3.1cqw; letter-spacing: .35cqw; color: #8ff6ff; opacity: .9; }
+.slate .s-name { font-size: 7.2cqw; font-weight: 900; line-height: 1; max-width: 96%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #f0ffff; }
+.slate .s-stats { font-size: 4.1cqw; font-weight: 800; letter-spacing: .1cqw; white-space: nowrap; }
+.slate .s-charge { font-size: 3.2cqw; font-weight: 800; letter-spacing: .08cqw; color: #ffe9a8; text-shadow: 0 0 6px #ffb020, 0 0 12px rgba(255,176,32,.7); max-width: 96%; line-height: 1.05; }
+.slate.empty .s-name { font-size: 5.2cqw; white-space: normal; }
+.bounty { align-self: center; font-weight: 900; letter-spacing: 1.5px; font-size: 14px; color: #06121f; padding: 4px 12px;
+  background: linear-gradient(90deg, #ffd36b, #ffb020); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  box-shadow: 0 0 calc(14px * var(--neon-intensity)) rgba(255,176,32,.7); white-space: nowrap; }
+.wanted-top { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.wanted-top .wt-h { font-size: 11px; letter-spacing: 3px; color: #9ff9ff; font-weight: 800; }
+.wanted-top .wt-row { display: flex; align-items: center; gap: 6px; padding: 1px 6px; background: rgba(45,243,255,.06); border-left: 2px solid color-mix(in srgb, var(--hud-a) 60%, transparent); }
+.wanted-top .wt-row b { margin-left: auto; color: #ffe08a; }
+.wanted-top .wt-row .av { width: 20px !important; height: 20px !important; }
+.wanted-top .wt-empty { color: #9fb6c9; font-size: 13px; padding: 2px 6px; }
+.spoon { align-self: center; font-size: 13px; font-weight: 800; color: #e8d3b0; border: 1px dashed rgba(232,211,176,.55); padding: 2px 10px; letter-spacing: .5px; }
+.spoon.hidden { display: none; }
+.wanted-live { position: absolute; left: 10px; top: 8px; font-size: 11px; letter-spacing: 2px; font-weight: 900; color: #ff5a6e; }
+.wanted-live::before { content: "● "; }
+
+/* winner screen: wanted board beside the podium */
+.tv .winscreen { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto auto auto auto; gap: 6px 22px; align-content: center; }
+.tv .winscreen > .wanted { grid-column: 2; grid-row: 1 / span 4; align-self: stretch; max-height: 640px; }
+.tv .winscreen > :not(.wanted) { grid-column: 1; }
+
+/* reveal: compact champion chip in the question header */
+.champchip { display: inline-flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 900; letter-spacing: 1px; color: #ffe08a; padding: 3px 10px;
+  border: 1px solid rgba(255,194,61,.6); background: rgba(20,12,4,.6); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); white-space: nowrap; }
+.champchip img { width: 26px; height: 26px; object-fit: cover; object-position: 50% 15%; border-radius: 50%; border: 1px solid #ffc23d; }
+
+/* ---------- Question stage: floating holo card ---------- */
+.tv .qscreen { gap: 10px; padding: 12px 30px 16px; }
+.tv .qtext { position: relative; font-size: 50px; color: #f4feff; background: linear-gradient(165deg, rgba(7,20,44,.9), rgba(3,8,22,.92)) !important;
+  border: 1px solid color-mix(in srgb, var(--hud-a) 60%, transparent);
+  box-shadow: inset 0 0 40px rgba(45,243,255,.07), 0 10px 40px rgba(0,0,0,.5), 0 0 calc(26px * var(--neon-intensity)) color-mix(in srgb, var(--hud-a) 35%, transparent);
+  text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 calc(10px * var(--neon-intensity)) color-mix(in srgb, var(--hud-a) 45%, transparent); }
+.tv .qtext::after { content: "Q·DATA ▸ " attr(data-tele); position: absolute; right: 18px; bottom: 5px; font: 700 11px/1 "Consolas", monospace; letter-spacing: 2px; color: color-mix(in srgb, var(--hud-a) 80%, #fff); opacity: .7; }
+.tv .qhead .badge { border-color: color-mix(in srgb, var(--hud-a) 70%, transparent) !important; }
+
+/* answer pods */
+.tv .tvans .ans, .tv .answers .ans { background: linear-gradient(160deg, rgba(8,22,46,.92), rgba(3,8,20,.94)) !important; border: 1px solid color-mix(in srgb, var(--hud-a) 45%, transparent) !important;
+  box-shadow: inset 0 0 18px rgba(45,243,255,.05), 0 0 calc(10px * var(--neon-intensity)) rgba(45,243,255,.18) !important; color: #f2feff; }
+.tv .answers .ans .txt { font-weight: 800; }
+.tv .answers .ans.correct, .tv .answers .ans.right { box-shadow: 0 0 calc(30px * max(.5, var(--neon-intensity))) rgba(125,255,107,.85), inset 0 0 24px rgba(125,255,107,.25) !important; border-color: #7dff6b !important; }
+
+/* ---------- Laser countdown + reactor rings ---------- */
+.tv .timerwrap { position: relative; align-items: center; }
+.hud-reactor { position: relative; display: inline-grid; place-items: center; width: 104px; height: 104px; flex: 0 0 auto; }
+.hud-reactor > .timenum { position: relative; z-index: 2; font-size: 46px !important; min-width: 0 !important; }
+.hud-rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 1; pointer-events: none; }
+.hud-rings circle, .hud-rings path { fill: none; }
+.hud-rings .spin { transform-origin: 50% 50%; animation: hudSpin 14s linear infinite; }
+.hud-rings .spinr { transform-origin: 50% 50%; animation: hudSpin 9s linear infinite reverse; }
+@keyframes hudSpin { to { transform: rotate(360deg); } }
+.hud-rings .track { stroke: rgba(45,243,255,.18); stroke-width: 5; }
+.hud-rings .prog { stroke: var(--laser, #2df3ff); stroke-width: 5; stroke-linecap: round; transition: stroke .4s; filter: drop-shadow(0 0 calc(5px * max(.4, var(--neon-intensity))) var(--laser, #2df3ff)); }
+.hud-rings .ticks { stroke: color-mix(in srgb, var(--hud-a) 70%, transparent); stroke-width: 1.2; opacity: calc(.4 + .5 * min(1, var(--neon-intensity))); }
+.hud-rings .outer { stroke: color-mix(in srgb, var(--hud-b) 70%, transparent); stroke-width: 1.5; stroke-dasharray: 6 10 22 8; opacity: calc(.35 + .55 * min(1, var(--neon-intensity))); }
+.hud-rings .inner { stroke: color-mix(in srgb, var(--hud-c) 70%, transparent); stroke-width: 1.2; stroke-dasharray: 2 6; opacity: calc(.35 + .5 * min(1, var(--neon-intensity))); }
+.hud-reactor.crit .prog { animation: critPulse .5s ease-in-out infinite alternate; }
+.hud-reactor.crit .timenum { color: #ff5a6e !important; text-shadow: 0 0 14px #ff2a4a, 0 0 2px #fff !important; }
+@keyframes critPulse { from { opacity: .55; } to { opacity: 1; } }
+body.reduce .hud-rings .spin, body.reduce .hud-rings .spinr, body.reduce .hud-reactor.crit .prog { animation: none !important; }
+
+.tv .timerwrap .bar, .phone .timerwrap .bar { position: relative; background: rgba(4,12,28,.85) !important; border: 1px solid color-mix(in srgb, var(--hud-a) 40%, transparent); border-radius: 0 !important;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); overflow: hidden; }
+.tv .timerwrap .bar > i, .phone .timerwrap .bar > i { background: linear-gradient(90deg, #2df3ff, #7af7ff) !important; box-shadow: 0 0 calc(14px * max(.4, var(--neon-intensity))) #2df3ff !important; transition: width .25s linear, background .4s; }
+.timerwrap.laser-warn .bar > i { background: linear-gradient(90deg, #ffc23d, #ffdf8a) !important; box-shadow: 0 0 calc(14px * max(.4, var(--neon-intensity))) #ffc23d !important; }
+.timerwrap.laser-crit .bar > i { background: linear-gradient(90deg, #ff2a4a, #ff7a8a) !important; box-shadow: 0 0 calc(18px * max(.4, var(--neon-intensity))) #ff2a4a !important; animation: critPulse .5s ease-in-out infinite alternate; }
+.timerwrap .bar::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 calc(5% - 1px), rgba(255,255,255,.22) calc(5% - 1px) 5%); }
+body.reduce .timerwrap.laser-crit .bar > i { animation: none !important; }
+
+/* ---------- Settings: Stage Lighting controls ---------- */
+.sl-seg button { min-width: 64px; }
+.sl-row input[type=range] { flex: 1; }
+.owner-hud { border-top: 1px dashed rgba(255,194,61,.4); margin-top: 8px; padding-top: 6px; }
+.owner-hud h3 { margin: 4px 0; font-size: 16px; }
+.hud-link { display: inline-block; margin: 6px 0; font-weight: 800; color: #9ff9ff; text-decoration: none; border: 1px solid rgba(45,243,255,.5); padding: 6px 12px; }
+.hud-foot { text-align: center; font-size: 12px; letter-spacing: 3px; color: #9fb6c9; margin-top: 6px; }
+
+/* ---------- Phone buzzer ---------- */
+.phone .topbar { background: linear-gradient(180deg, rgba(4,10,24,.94), rgba(4,10,24,.6)) !important; border-bottom: 1px solid color-mix(in srgb, var(--hud-a) 45%, transparent) !important; }
+.phone .pqtext { font-size: 25px; font-weight: 900; color: #f4feff; background: linear-gradient(165deg, rgba(7,20,44,.92), rgba(3,8,22,.94)) !important;
+  border: 1px solid color-mix(in srgb, var(--hud-a) 55%, transparent); padding: 14px 14px;
+  box-shadow: inset 0 0 24px rgba(45,243,255,.06), 0 0 calc(16px * var(--neon-intensity)) color-mix(in srgb, var(--hud-a) 30%, transparent); }
+.phone .pans .ans { background: linear-gradient(160deg, rgba(8,22,46,.94), rgba(3,8,20,.96)) !important; border: 1px solid color-mix(in srgb, var(--hud-a) 50%, transparent) !important; color: #f2feff;
+  box-shadow: inset 0 0 14px rgba(45,243,255,.06), 0 0 calc(10px * var(--neon-intensity)) rgba(45,243,255,.2) !important; transition: transform .08s, box-shadow .15s; min-height: 62px; }
+.phone .pans .ans .ltr { text-shadow: 0 0 calc(8px * var(--neon-intensity)) currentColor; }
+.phone .pans .ans:active { transform: scale(.97); box-shadow: 0 0 22px rgba(45,243,255,.7) !important; }
+.phone .pans .ans.picked, .phone .pans .ans.locked, .phone .pans .ans.sel { border-color: #ffc23d !important; box-shadow: 0 0 calc(20px * max(.5, var(--neon-intensity))) rgba(255,194,61,.75), inset 0 0 18px rgba(255,194,61,.18) !important; }
+.phone .pans .ans.correct, .phone .pans .ans.right { border-color: #7dff6b !important; box-shadow: 0 0 22px rgba(125,255,107,.8) !important; }
+.phone .pills-hud, .hudpill { display: inline-flex; gap: 6px; align-items: center; }
+#hudRankPill { font-size: 13px; font-weight: 900; letter-spacing: .5px; color: #d8feff; padding: 3px 8px; white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--hud-a) 60%, transparent); background: rgba(6,18,40,.8);
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+#hudRankPill b { color: #ffe08a; }
+.phone .pscore { color: #ffe08a; font-weight: 900; }
+.phone .btn.primary { box-shadow: 0 0 calc(16px * var(--neon-intensity)) rgba(45,243,255,.45); }
+
+/* ---------- fixes after first screen check ---------- */
+.tv .lobby-right > * { flex-shrink: 0; }
+.tv .lobby .plist { flex: 1 1 auto; min-height: 96px; }
+.tv .lobby .rounds { max-height: 118px; overflow: hidden; gap: 5px; }
+.tv .lobby .rounds span { font-size: 12.5px; padding: 2px 7px; }
+.tv .lobby-actions .note { flex-basis: 100%; }
+.slate { line-height: 1.08; }
+.slate .s-name { font-size: 6.4cqw; }
+.slate.empty .s-name { font-size: 4.8cqw; white-space: nowrap; }
+.slate .s-charge { font-size: 2.9cqw; }
+.slate .s-stats { font-size: 3.8cqw; }
+body.phone #settings.sheet { align-items: stretch; justify-content: center; }
+body.phone #settings.sheet .card { width: min(520px, 100%) !important; max-width: 100%; }
+body.phone .sl-seg { flex-wrap: wrap; }
+body.phone .sl-seg button { min-width: 0; padding-left: 10px; padding-right: 10px; }
+/* dim really tones the rig down */
+body[data-lights="dim"] .spot { opacity: calc(0.16 * var(--neon-intensity)) !important; }
+body[data-lights="dim"] .neon-strip { opacity: .38 !important; box-shadow: 0 0 6px var(--hud-a) !important; }
+.tv .lobby .rounds { max-height: 84px; }
+.tv .lobby .plist { min-height: 150px; align-content: start; grid-auto-rows: 72px; grid-template-rows: none; overflow: hidden; }
+.tv .lobby .plist .pcard .av { width: 40px !important; height: 40px !important; }
+.tv .lobby .plist .pcard .pn { font-size: 14px; }
+.slate > * { flex: 0 0 auto; }
+.slate .s-tag { font-size: 2.8cqw; }
+.slate .s-name, .slate.empty .s-name { font-size: 5.4cqw; white-space: nowrap; }
+.slate .s-stats { font-size: 3.4cqw; }
+.slate .s-charge { font-size: 2.6cqw; }
+body[data-lights="dim"] #hudRig { filter: brightness(.8); }
+body[data-lights="dim"] .spot.s1, body[data-lights="dim"] .spot.s2 { opacity: .05 !important; }
+body[data-lights="dim"] .spot.s3 { opacity: .03 !important; }
+body.phone #settings .card { width: calc(100vw - 28px) !important; }

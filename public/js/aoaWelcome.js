@@ -166,7 +166,6 @@
       '<label for="awwName">Your Name</label>' +
       '<input id="awwName" type="text" maxlength="16" autocomplete="nickname" placeholder="e.g. Sam" data-testid="welcome-name">' +
       '<div class="awwErr" id="awwErr" role="alert"></div>' +
-      '<p class="awwNote">\uD83D\uDC5B Your free Acid Wallet is created automatically \u2014 no sign-up, no fuss.</p>' +
       '<button type="button" class="awwContact" id="awwContact" data-testid="welcome-contact">\uD83D\uDCC7 Save to Contacts</button>' +
       '<p class="awwOpt">Optional \u2014 keeps the arcade one tap away</p>' +
       '<button type="button" class="awwPlay" id="awwPlay" data-testid="welcome-play">PLAY \u25B6</button>' +
@@ -193,30 +192,10 @@
     inp.addEventListener("input", function () { err.textContent = ""; });
 
     var contact = wrap.querySelector("#awwContact");
-    contact.addEventListener("click", async function (e) {
+    // Direct inline vCard navigation: iOS Safari opens the native Create New Contact card (no Share Sheet) (JS47).
+    contact.addEventListener("click", function (e) {
       e.preventDefault();
-      var markSaved = function () { contact.classList.add("saved"); contact.textContent = "\u2713 Saved"; };
-      if (typeof window.__aoaSaveContact === "function" && !window.__aoaWelcomeShare) {
-        try { await window.__aoaSaveContact(null); markSaved(); } catch (x) {}
-        return;
-      }
-      try {
-        if (navigator.share && navigator.canShare && typeof File === "function") {
-          var file = new File([VCARD], "Arcades-on-Acid.vcf", { type: "text/vcard" });
-          if (navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: "Arcades on Acid", text: "Save Arcades on Acid to your contacts" });
-            markSaved(); return;
-          }
-        }
-      } catch (x) { if (x && x.name === "AbortError") return; }
-      try {
-        var blob = new Blob([VCARD], { type: "text/vcard" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a"); a.href = url; a.download = "Arcades-on-Acid.vcf";
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        markSaved();
-      } catch (x) {}
+      window.location.href = "/arcades-on-acid.vcf";
     });
     window.__aoaWelcome = { shown: true };
   }
