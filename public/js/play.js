@@ -1,7 +1,7 @@
 import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 // Neon Pub Quiz — phone player screen (join, solo, answer, buzzer tie-breaker, winner). Credit: JS47.
 import * as A from "./audio.js?v=fg3";
-import { applyQaFx, mountFxSetting, mountAnswerStyleSetting, createTumbler, getAnswerStyle } from "./qaFx.js?v=fg4";
+import { applyQaFx, mountFxSetting, mountAnswerStyleSetting, createTumbler, getAnswerStyle } from "./qaFx.js?v=fg6";
 import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLights.js?v=fg2";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet, walletProfile } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
@@ -13,7 +13,13 @@ import { initQuizBandit, onQuizRender, onQuizJoined, onOwnerUnlocked } from "./q
 const hapLog = [];
 function hapNote(kind) { hapLog.push({ at: Math.round(performance.now()), kind }); if (hapLog.length > 40) hapLog.shift(); }
 let hapLast = 0;
+// Gavin (26 Dec 2026): the spring knock turns down / off with the sound — skip it when sound is muted
+// or the Sound volume dial is below halfway (under 50%).
+export function springAllowed() {
+  try { return !A.sound.muted && Number(A.sound.master) >= 0.5; } catch { return true; }
+}
 export function springKnock() {
+  if (!springAllowed()) { hapNote("skipped-quiet"); return; }
   const n = performance.now();
   if (n - hapLast < 60) return; // one knock per tap
   hapLast = n;
@@ -24,10 +30,11 @@ export function springKnock() {
 }
 // New question / "Lights Down" moment: short vibrate only (no gesture available for the iOS switch).
 export function lightsDownKnock() {
+  if (!springAllowed()) { hapNote("lightsdown-skipped-quiet"); return; }
   try { if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(45); } catch {}
   hapNote("lightsdown");
 }
-if (typeof window !== "undefined") window.__npqHaptics = { hapLog, springKnock, lightsDownKnock };
+if (typeof window !== "undefined") window.__npqHaptics = { hapLog, springKnock, lightsDownKnock, springAllowed };
 const HAPTIC_SEL = ".ans, .btn, .ocard, #buzzBtn, .iconbtn, .wlbtn, .seg button, .viewtabs button";
 document.addEventListener("pointerdown", (e) => {
   const b = e.target && e.target.closest ? e.target.closest(HAPTIC_SEL) : null;
@@ -293,7 +300,7 @@ function renderQ() {
     $("pAnswers").querySelectorAll(".ans").forEach(b => b.disabled = locked);
     syncTumblerQ(q, key, locked);
     applyQaFx({ screen: $("pq"), answers: $("pAnswers"), key: "q" + key, live: true, reveal: false, st, scope: "play", phone: true });
-    $("pLock").textContent = locked ? "Locked in! Waiting for the others…" : (type === "tv_picture" ? (q.art ? "Look at the picture, then tap your answer" : "Look at the picture, then tap your answer") : type === "odd_one_out" ? "Tap the odd one out" : "Tap your answer — quicker correct answers score more");
+    $("pLock").textContent = locked ? "Locked in! Waiting for the others…" : (getAnswerStyle() === "tumbler" && q.type !== "odd_one_out" && Array.isArray(q.options) && q.options.length === 4) ? "Scroll ▲▼ or swipe — tap highlighted answer to ✓ tick" : (type === "tv_picture" ? (q.art ? "Look at the picture, then tap your answer" : "Look at the picture, then tap your answer") : type === "odd_one_out" ? "Tap the odd one out" : "Tap your answer — quicker correct answers score more");
     return;
   }
   if (you && you.response != null) {

@@ -7,6 +7,8 @@ const FX_KEY = "npq.questionFx.v1";
 const STYLE_KEY = "npq.answerStyle.v1";
 const HINT_KEY = "npq.tumblerHintSeen.v1";
 const LETTERS = ["A", "B", "C", "D"];
+const SWIPE_STEP_PX = 48; // weighty swipe: px of thumb travel per detent
+const WHEEL_COOLDOWN_MS = 160; // one wheel detent per ~160ms
 const CLS = ["a", "b", "c", "d"];
 
 const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } };
@@ -178,7 +180,7 @@ export function mountAnswerStyleSetting(sheet, onChange) {
   sync();
 }
 
-// ---------- Safe Tumbler ----------
+// ---------- Safe Tumbler (all 4 answers visible; sliding gold bolt highlights the pick) ----------
 export function createTumbler({ host, after, id, knock, onSubmit }) {
   const el = document.createElement("div");
   el.className = "stdrum hidden";
@@ -190,61 +192,88 @@ export function createTumbler({ host, after, id, knock, onSubmit }) {
     '<span class="st-rivet tl"></span><span class="st-rivet tr"></span><span class="st-rivet bl"></span><span class="st-rivet br"></span>' +
     '<div class="st-plate">ANSWER TUMBLER</div>' +
     '<div class="st-body">' +
-      '<div class="st-bezel" aria-hidden="true"></div>' +
+      '<div class="st-bezel" aria-hidden="true"><span class="st-notch"></span></div>' +
       '<div class="st-win"><div class="st-reel"></div>' +
-        '<div class="st-bolt" role="button" aria-label="Tick the highlighted answer"><span class="st-tick">✓ TICK</span></div></div>' +
+        '<div class="st-bolt" role="button" aria-label="Tick the highlighted answer"><span class="st-pin l"></span><span class="st-pin r"></span><span class="st-tick">✓ TICK</span></div></div>' +
+      '<div class="st-bezel st-bezel-r" aria-hidden="true"><span class="st-notch"></span></div>' +
       '<div class="st-nav"><button type="button" class="st-arrow st-up" aria-label="Scroll up">▲</button>' +
         '<span class="st-tickhint">SCROLL<br>▲▼</span>' +
         '<button type="button" class="st-arrow st-down" aria-label="Scroll down">▼</button></div>' +
     '</div>';
   after.after(el);
   const reel = el.querySelector(".st-reel");
+  const win = el.querySelector(".st-win");
   const bolt = el.querySelector(".st-bolt");
-  let opts = [], pos = 0, sel = 0, key = "", locked = false, anim = 0, drag = null, submitType = "answer";
+  const notches = [...el.querySelectorAll(".st-notch")];
+  let opts = [], sel = 0, key = "", locked = false, drag = null, submitType = "answer", placed = false;
 
   function build(options) {
     opts = (options || []).slice(0, 4);
-    reel.innerHTML = opts.map((o, i) => '<div class="st-item" data-i="' + i + '"><button type="button" class="ans ' + CLS[i] + '" data-i="' + i + '" tabindex="-1"><span class="ltr">' + LETTERS[i] + '</span><span class="txt">' + esc(o) + '</span></button></div>').join("");
+    reel.innerHTML = opts.map((o, i) => '<div class="st-item" data-i="' + i + '" role="option"><button type="button" class="ans ' + CLS[i] + '" data-i="' + i + '" tabindex="-1"><span class="ltr">' + LETTERS[i] + '</span><span class="txt">' + esc(o) + '</span></button></div>').join("");
+    placed = false;
   }
-  function itemH() { const it = reel.querySelector(".st-item"); return (it ? it.offsetHeight : 64) + 14; }
+  function items() { return [...reel.querySelectorAll(".st-item")]; }
+  function itemH() { const it = reel.querySelector(".st-item"); return (it ? it.offsetHeight : 56) + 8; }
+  // Slide the glowing gold bolt (and the rail detent notches) onto the selected slot.
+  function place(animate) {
+    const it = items()[sel];
+    if (!it || el.classList.contains("hidden")) return;
+    const wr = win.getBoundingClientRect(), r = it.getBoundingClientRect();
+    if (!r.height) return;
+    const pill = it.querySelector(".ans").getBoundingClientRect();
+    const top = pill.top - wr.top - win.clientTop, h = pill.height;
+    const glide = animate && placed && !reducedMotion();
+    bolt.style.transition = glide ? "" : "none";
+    bolt.style.top = (top - 4).toFixed(1) + "px";
+    bolt.style.height = (h + 8).toFixed(1) + "px";
+    bolt.style.opacity = "1";
+    const cy = top + h / 2;
+    notches.forEach(n => { n.style.transition = glide ? "" : "none"; n.style.top = cy.toFixed(1) + "px"; n.style.opacity = "1"; });
+    if (!glide) { void bolt.offsetHeight; bolt.style.transition = ""; notches.forEach(n => n.style.transition = ""); }
+    placed = true;
+    fitTick();
+  }
+  // Keep the answer text clear of the ✓ TICK badge on the highlighted row (shrink slightly, wrap if needed).
+  function fitTick() {
+    const its = items();
+    its.forEach(it => { const tx = it.querySelector(".txt"); if (tx) tx.style.fontSize = ""; });
+    if (locked || !its[sel]) return;
+    const tx = its[sel].querySelector(".txt");
+    const tickEl = bolt.querySelector(".st-tick");
+    if (!tx || !tickEl || getComputedStyle(tickEl).display === "none") return;
+    const base = parseFloat(getComputedStyle(tx).fontSize) || 18;
+    for (let size = base; size >= 12; size -= 1) {
+      tx.style.fontSize = size === base ? "" : size + "px";
+      const limit = tickEl.getBoundingClientRect().left - 8;
+      const range = document.createRange(); range.selectNodeContents(tx);
+      const rects = [...range.getClientRects()];
+      const right = rects.length ? Math.max(...rects.map(r => r.right)) : tx.getBoundingClientRect().right;
+      if (right <= limit) break;
+    }
+  }
   function paint() {
-    const n = opts.length || 4, H = itemH();
-    reel.querySelectorAll(".st-item").forEach((it, i) => {
-      let d = i - pos; d = ((d % n) + n) % n; if (d > n / 2) d -= n;
-      const a = Math.abs(d);
-      it.style.transform = "translateY(" + (d * H).toFixed(1) + "px) rotateX(" + (-d * 38).toFixed(1) + "deg) scale(" + Math.max(.7, 1 - a * .1).toFixed(3) + ")";
-      it.style.opacity = String(a > 1.55 ? 0 : Math.max(0, 1 - a * 0.42));
-      it.style.zIndex = String(10 - Math.round(a * 2));
-      it.classList.toggle("centre", Math.round(pos) % n === i || ((Math.round(pos) % n) + n) % n === i);
+    items().forEach((it, i) => {
+      it.classList.toggle("centre", i === sel);
+      it.setAttribute("aria-selected", i === sel ? "true" : "false");
     });
-    sel = ((Math.round(pos) % n) + n) % n;
     el.dataset.sel = String(sel);
-  }
-  function settle(target) {
-    cancelAnimationFrame(anim);
-    const from = pos, t0 = performance.now(), dur = reducedMotion() ? 0 : 220;
-    const step = (t) => {
-      const k = dur ? Math.min(1, (t - t0) / dur) : 1;
-      const e = 1 - Math.pow(1 - k, 3);
-      pos = from + (target - from) * e;
-      paint();
-      if (k < 1) anim = requestAnimationFrame(step); else { pos = ((target % (opts.length || 4)) + (opts.length || 4)) % (opts.length || 4); paint(); }
-    };
-    anim = requestAnimationFrame(step);
+    place(true);
   }
   let lastDetent = 0;
   function detent() { const n = performance.now(); if (n - lastDetent < 70) return; lastDetent = n; try { knock && knock(); } catch {} }
-  function nudge(dir) {
-    if (locked) return;
-    const target = Math.round(pos) + dir;
-    detent();
-    settle(target);
+  function select(i, withKnock = true) {
+    const n = opts.length || 4;
+    const next = ((i % n) + n) % n;
+    if (next === sel) return;
+    sel = next;
+    if (withKnock) detent();
+    paint();
   }
+  function nudge(dir) { if (locked) return; select(sel + dir); }
   el.querySelector(".st-up").onclick = (e) => { e.stopPropagation(); nudge(-1); };
   el.querySelector(".st-down").onclick = (e) => { e.stopPropagation(); nudge(1); };
   function tick() {
     if (locked || !opts.length) return;
-    settle(Math.round(pos));
     try { knock && knock(); } catch {}
     onSubmit && onSubmit(submitType, sel);
   }
@@ -254,38 +283,52 @@ export function createTumbler({ host, after, id, knock, onSubmit }) {
     else if (e.key === "ArrowDown") { e.preventDefault(); nudge(1); }
     else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tick(); }
   });
-  const win = el.querySelector(".st-win");
+  function slotAt(y) {
+    let best = -1, bd = Infinity;
+    items().forEach((it, i) => { const r = it.getBoundingClientRect(); const d = Math.abs(y - (r.top + r.height / 2)); if (d < bd) { bd = d; best = i; } });
+    return best;
+  }
   win.addEventListener("pointerdown", (e) => {
     if (locked) return;
-    cancelAnimationFrame(anim);
-    drag = { id: e.pointerId, y: e.clientY, start: pos, moved: false, lastIdx: Math.round(pos) };
+    drag = { id: e.pointerId, y: e.clientY, moved: false, steps: 0, onBolt: !!e.target.closest(".st-bolt") };
     try { win.setPointerCapture(e.pointerId); } catch {}
   });
   win.addEventListener("pointermove", (e) => {
     if (!drag || drag.id !== e.pointerId) return;
     const dy = e.clientY - drag.y;
-    if (Math.abs(dy) > 6) drag.moved = true;
-    pos = drag.start - dy / itemH();
-    const idx = Math.round(pos);
-    if (idx !== drag.lastIdx) { drag.lastIdx = idx; detent(); }
-    paint();
+    if (Math.abs(dy) > 8) drag.moved = true;
+    if (!drag.moved) return;
+    // Weighty safe-tumbler swipe (Gavin, 26 Dec 2026): ~48px per detent, and the origin resets after every
+    // detent; only ONE detent per swipe gesture, so one casual thumb swipe can't skip two slots.
+    if (drag.steps > 0) return; // one detent per swipe: lift and swipe again for the next slot
+    if (Math.abs(dy) >= SWIPE_STEP_PX) {
+      select(sel + (dy > 0 ? 1 : -1));
+      drag.steps++;
+      drag.y = e.clientY; // clean per-step reset
+    }
   });
   const endDrag = (e) => {
     if (!drag || (e && drag.id !== e.pointerId)) return;
-    const moved = drag.moved; drag = null;
-    if (moved) settle(Math.round(pos));
-    else tick(); // a tap on the drum window ticks the highlighted centre answer
+    const d = drag; drag = null;
+    if (d.moved) return;
+    if (d.onBolt) { tick(); return; } // tap on the highlighted slot / ✓ TICK badge locks it in
+    const i = slotAt(e.clientY);
+    if (i < 0) return;
+    if (i === sel) tick();
+    else select(i); // tap another slot: glide the gold bolt onto it
   };
   win.addEventListener("pointerup", endDrag);
-  win.addEventListener("pointercancel", (e) => { if (drag) { drag = null; settle(Math.round(pos)); } });
-  el.addEventListener("wheel", (e) => { if (locked) return; e.preventDefault(); if (Math.abs(e.deltaY) < 2) return; nudge(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  win.addEventListener("pointercancel", () => { drag = null; });
+  let lastWheel = -1e9;
+  el.addEventListener("wheel", (e) => { if (locked) return; e.preventDefault(); if (Math.abs(e.deltaY) < 2) return; const n = performance.now(); if (n - lastWheel < WHEEL_COOLDOWN_MS) return; lastWheel = n; nudge(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(() => place(false)).observe(win);
 
   function flashHint() {
     if (lsGet(HINT_KEY, false)) return;
     lsSet(HINT_KEY, true);
     const f = document.createElement("div");
     f.className = "st-flash";
-    f.textContent = "Scroll ▲▼ or swipe — tap centre slot to ✓ tick";
+    f.textContent = "Scroll ▲▼ or swipe — tap highlighted answer to ✓ tick";
     el.appendChild(f);
     setTimeout(() => f.remove(), 2000);
   }
@@ -301,13 +344,11 @@ export function createTumbler({ host, after, id, knock, onSubmit }) {
       else if (s.answersEl) s.answersEl.style.display = "";
       if (!on) return;
       submitType = s.type || "answer";
-      if (s.key !== key) { key = s.key; build(s.q.options); pos = 0; }
+      if (s.key !== key) { key = s.key; build(s.q.options); sel = 0; }
       locked = !!s.locked || !!s.reveal;
       el.classList.toggle("locked", locked);
-      if (locked && s.picked != null && s.picked >= 0) { cancelAnimationFrame(anim); pos = s.picked; }
-      paint();
-      const n = opts.length;
-      reel.querySelectorAll(".st-item").forEach((it, i) => {
+      if (locked && s.picked != null && s.picked >= 0) sel = Math.min(s.picked, Math.max(0, opts.length - 1));
+      items().forEach((it, i) => {
         const b = it.querySelector(".ans");
         b.classList.remove("picked", "dim", "right", "wrongpick");
         if (s.reveal) {
@@ -319,9 +360,10 @@ export function createTumbler({ host, after, id, knock, onSubmit }) {
       });
       el.classList.remove("right-lock", "wrong-lock");
       if (s.reveal && s.picked != null) el.classList.add(s.picked === s.q.answer ? "right-lock" : "wrong-lock");
+      paint();
+      requestAnimationFrame(() => place(false));
       if (!locked && lsGet(HINT_KEY + ".pending", false)) { lsSet(HINT_KEY + ".pending", false); flashHint(); }
       else if (!locked && !lsGet(HINT_KEY, false)) flashHint();
-      void n;
     },
     get selected() { return sel; },
   };
