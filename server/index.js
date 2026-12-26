@@ -24,8 +24,8 @@ import {
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 // Reveal Hold pacing (Gavin, 26 Dec 2026: "game is fast .. answers correct or not are not clear").
-// Base hold 6 s (owner dial 3–10 s behind PIN 4444) + 2 s extra whenever a "Did you know?" nugget is on screen.
-export const REVEAL_HOLD_DEFAULT = 6;
+// Base hold 8 s (owner dial 3–10 s behind PIN 4444) — lengthened 26 Dec 2026 so the pub can read the reveal + 2 s extra whenever a "Did you know?" nugget is on screen.
+export const REVEAL_HOLD_DEFAULT = 8;
 export const REVEAL_HOLD_MIN = 3;
 export const REVEAL_HOLD_MAX = 10;
 export const REVEAL_NUGGET_EXTRA = 2;
@@ -137,7 +137,7 @@ export function createQuizServer(opts = {}) {
   function makeRoom() {
     const room = {
       code: newCode(), hosts: new Set(), players: new Map(), createdAt: Date.now(),
-      settings: { questionCount: 20, seconds: 20, speedBonus: true, botsAnswer: true, revealSeconds: REVEAL_HOLD_DEFAULT, ...BONUS_DEFAULTS },
+      settings: { questionCount: 20, seconds: 24, speedBonus: true, botsAnswer: true, revealSeconds: REVEAL_HOLD_DEFAULT, ...BONUS_DEFAULTS },
       phase: "lobby", questions: [], qIndex: -1, timer: null, botTimers: [],
       phaseEndsAt: 0, phaseStartedAt: 0, paused: false, pausedLeft: 0, tick: 0,
       tie: null, winner: null, lastResult: null, solo: false, gameNo: 0,

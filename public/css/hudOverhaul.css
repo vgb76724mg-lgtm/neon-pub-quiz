@@ -20,7 +20,7 @@ body.tv, body.phone {
 
 /* ---------- Stage lighting rig (fixed, never catches taps) ---------- */
 #hudRig { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; opacity: 1; }
-body.tv > :not(#hudRig):not(.sheet):not(.hostpanel), body.phone > :not(#hudRig):not(.sheet):not(.statspanel) { position: relative; z-index: 1; }
+body.tv > :not(#hudRig):not(.sheet):not(.hostpanel):not(.credit), body.phone > :not(#hudRig):not(.sheet):not(.statspanel):not(.credit) { position: relative; z-index: 1; }
 body.tv > header.topbar, body.phone > header.topbar { z-index: 3; }
 body.tv > .sheet, body.phone > .sheet { z-index: 50; }
 body.tv > .hostpanel { z-index: 40; }
@@ -257,3 +257,73 @@ body[data-lights="dim"] #hudRig { filter: brightness(.8); }
 body[data-lights="dim"] .spot.s1, body[data-lights="dim"] .spot.s2 { opacity: .05 !important; }
 body[data-lights="dim"] .spot.s3 { opacity: .03 !important; }
 body.phone #settings .card { width: calc(100vw - 28px) !important; }
+
+
+/* ===== Landlord & phone polish (OLL-513, 26 Dec 2026, JS47) ===== */
+/* JS47 credit stays pinned bottom-right, fully on screen (the HUD stacking rule above no longer turns it into a
+   relative block that slid off the left edge, which showed as a stray "J47" / "S47" sliver). */
+body.phone > .credit, body.tv > .credit {
+  position: fixed;
+  left: auto;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: calc(5px + env(safe-area-inset-bottom, 0px));
+  z-index: 4;
+  white-space: nowrap;
+}
+
+/* Phone TV Picture Clue: compact header, question and picture so A, B, C, D + hint all fit a short in-app browser (390x660-680). */
+.phone #pq.haspic { gap: 6px; padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+.phone #pq.haspic .phead { font-size: 15px; }
+.phone #pq.haspic .timerwrap { margin: 0; }
+.phone #pq.haspic #pSecs, .phone #pq.haspic .timenum { font-size: 28px; }
+.phone #pq.haspic .pqtext {
+  font-size: clamp(20px, 5.6vw, 26px);
+  line-height: 1.14;
+  padding: 6px 10px;
+}
+.phone #pq.haspic .picstage { flex: 0 1 auto; min-height: 0; }
+.phone #pq.haspic .picstage img.punimg,
+.phone #pq.haspic .picstage svg {
+  max-height: min(24svh, 24dvh, 170px);
+}
+.phone #pq.haspic .pans.answers:not(.tumbler-hidden) {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 7px;
+  grid-template-rows: repeat(4, minmax(44px, 1fr));
+}
+.phone #pq.haspic .pans .ans {
+  min-height: 44px;
+  font-size: clamp(20px, 5.6vw, 26px);
+  padding: 4px 14px;
+}
+.phone #pq.haspic .pans .ans .ltr { font-size: clamp(18px, 5vw, 23px); width: 1.6em; height: 1.6em; }
+.phone #pq.haspic .plock { min-height: 16px; font-size: 13px; line-height: 1.2; }
+@media (max-height: 720px) {
+  .phone #pq.haspic .picstage img.punimg,
+  .phone #pq.haspic .picstage svg { max-height: min(21svh, 21dvh, 140px); }
+  .phone #pq.haspic .pqtext { font-size: clamp(19px, 5.3vw, 24px); padding: 5px 8px; }
+}
+
+/* Phone reveal: the CORRECT ANSWER card already shows the answer, the pick and the speed bonus,
+   so the duplicate A-D result rows step aside and "Did you know?" gets its own solid, bright card in normal flow. */
+.phone #pr .rchoices { display: none !important; }
+.phone #pr { justify-content: flex-start; gap: 10px; }
+.phone #pr #rNugget {
+  position: static;
+  flex: 0 0 auto;
+  margin: 4px 0 2px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 3px solid #ffd23f;
+  background: #1b1233;
+  color: #fffbea;
+  font-size: clamp(21px, 5.6vw, 26px) !important;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 1;
+  text-shadow: 0 1px 0 #000;
+  box-shadow: 0 0 18px rgba(255, 210, 63, .55), inset 0 0 0 2px rgba(255, 255, 255, .08);
+  z-index: auto;
+}

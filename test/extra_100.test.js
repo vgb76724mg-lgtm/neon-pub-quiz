@@ -27,14 +27,14 @@ test("extra pack: 100 original multiple-choice questions, all valid, credit JS47
   assert.ok(curve.length >= 6 && curve.length <= 8, "6-8 'who originally recorded/sang' curveballs, got " + curve.length);
 });
 
-test("pooled bank: 360 unique valid questions (343 game questions + 17 tie-breakers), no duplicate stems", () => {
+test("pooled bank: 660 unique valid questions (628 game questions + 32 tie-breakers), no duplicate stems", () => {
   const pooled = loadGamePack();
   assert.deepEqual(validatePack(pooled), []);
-  assert.equal(pooled.questions.length, 343);
-  assert.equal(pooled.tiebreakers.length, 17);
+  assert.equal(pooled.questions.length, 628);
+  assert.equal(pooled.tiebreakers.length, 32);
   const all = [...pooled.questions, ...pooled.tiebreakers];
-  assert.equal(all.length, 360);
-  assert.equal(new Set(all.map(q => q.id)).size, 360, "unique ids");
+  assert.equal(all.length, 660);
+  assert.equal(new Set(all.map(q => q.id)).size, 660, "unique ids");
   for (const q of all) assert.deepEqual(validateQuestion(q), [], q.id);
   // Stems must be unique across the bank. Pre-existing exceptions (before this pack): picture clues that share a
   // prompt but show different pictures, and the bones question asked once as MCQ and once as Closest Guess.
@@ -54,4 +54,34 @@ test("pooled bank: 360 unique valid questions (343 game questions + 17 tie-break
   assert.equal(newQs.length, 100);
   assert.equal(new Set(newQs.map(q => norm(q.q))).size, 100, "new stems unique");
   for (const q of newQs) assert.ok(!oldStems.has(norm(q.q)), "new stem repeats an existing one: " + q.id);
+});
+
+// Neon Pub Quiz — Batch 300 pack checks (pooled bank 360 -> 660). Credit: JS47.
+const batch = loadPack(new URL("../packs/batch_300_questions.json", import.meta.url).pathname);
+
+test("batch 300 pack: 285 questions + 15 tie-breakers, all valid, with Did-you-know facts, credit JS47", () => {
+  assert.equal(batch.questions.length, 285);
+  assert.equal(batch.tiebreakers.length, 15);
+  assert.equal(batch.credit, "JS47");
+  const rounds = new Set(batch.rounds.map(r => r.id));
+  for (const q of [...batch.questions, ...batch.tiebreakers]) {
+    assert.equal(q.type, "mcq", q.id);
+    assert.deepEqual(validateQuestion(q), [], q.id);
+    assert.ok(rounds.has(q.round), q.id + " round " + q.round);
+    assert.ok(typeof q.fact === "string" && q.fact.trim().length > 10, q.id + " needs a reveal fact");
+    assert.ok(typeof q.nugget === "string" && q.nugget.trim().length > 10, q.id + " needs a Did you know? nugget");
+  }
+  const text = fs.readFileSync(new URL("../packs/batch_300_questions.json", import.meta.url), "utf8");
+  assert.ok(!/Gavin Turner|gav1n444/i.test(text), "no personal name or handle");
+});
+
+test("pooled bank includes every Batch 300 question and tie-breaker, themes present", () => {
+  const pooled = loadGamePack();
+  assert.ok(pooled.pooledFrom.includes("neon_pub_batch_300"));
+  const mainIds = new Set(pooled.questions.map(q => q.id));
+  const tbIds = new Set(pooled.tiebreakers.map(q => q.id));
+  for (const q of batch.questions) assert.ok(mainIds.has(q.id), "missing " + q.id);
+  for (const q of batch.tiebreakers) assert.ok(tbIds.has(q.id), "missing tie-breaker " + q.id);
+  const themes = new Set([...pooled.questions, ...pooled.tiebreakers].map(q => q.theme));
+  for (const t of ["remedy", "sheffield", "canals", "locals"]) assert.ok(themes.has(t), "theme " + t);
 });

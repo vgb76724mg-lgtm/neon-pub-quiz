@@ -144,7 +144,10 @@
     "#aoaWelcome input{width:100%;box-sizing:border-box;font-size:22px;font-weight:800;padding:12px 14px;border-radius:14px;border:3px solid #18c3b8;min-height:54px;background:#fff;color:#111}",
     "#aoaWelcome .awwErr{min-height:1.3em;margin:6px 0 2px;font-size:14px;font-weight:800;color:#ffb3c7;text-align:left;line-height:1.3}",
     "#aoaWelcome .awwNote{margin:6px 0 12px;font-size:13.5px;line-height:1.35;color:#d8feff;opacity:.92}",
-    "#aoaWelcome .awwContact{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 4px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;font-size:16px;font-weight:800;cursor:pointer}",
+    "#aoaWelcome a.awwContact{text-decoration:none;box-sizing:border-box}#aoaWelcome .awwContact{position:relative;z-index:2;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 4px;border-radius:14px;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;font-size:16px;font-weight:800;cursor:pointer}",
+    "#aoaWelcome .awwPair{display:flex;gap:8px;margin:0 0 4px}",
+    "#aoaWelcome .awwPair .awwContact{flex:1 1 0;width:auto;min-width:0;margin:0;padding:8px 6px;font-size:13.5px;line-height:1.15;white-space:nowrap}",
+    "#aoaWelcome .awwSend{border-color:rgba(124,240,107,.6)}",
     "#aoaWelcome .awwContact.saved{border-color:#7cf06b;color:#b9ffb0}",
     "#aoaWelcome .awwOpt{font-size:12px;opacity:.7;margin:0 0 14px}",
     "#aoaWelcome .awwPlay{display:block;width:100%;min-height:64px;border-radius:18px;border:3px solid #fff3b0;background:linear-gradient(180deg,#ffe066,#ffb300);color:#3a2208;font-size:28px;font-weight:900;letter-spacing:.06em;cursor:pointer;box-shadow:0 6px 0 #9a6400,0 10px 24px rgba(0,0,0,.5)}",
@@ -152,6 +155,42 @@
     "#aoaWelcome .awwFoot{margin:12px 0 0;font-size:11.5px;opacity:.65;letter-spacing:.04em}",
     "@media (max-height:620px){#aoaWelcome .awwCard{padding:14px 16px 12px}#aoaWelcome h2{font-size:24px}#aoaWelcome .awwPlay{min-height:54px;font-size:24px}}"
   ].join("\n");
+
+  // ---------- Send to a friend (share sheet on phones, copy link on desktop) ----------
+  function friendUrl() {
+    var hub = !!document.querySelector(".hub-shell");
+    return hub ? location.origin + "/" : "https://arcades-on-acid-hub.onrender.com/";
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy"); document.body.removeChild(ta); return ok;
+    } catch (e) { return false; }
+  }
+  function copyFriend(btn, url) {
+    var done = function (ok) {
+      var old = btn.getAttribute("data-label") || btn.innerHTML;
+      btn.setAttribute("data-label", old);
+      btn.textContent = ok ? "Link copied!" : "Copy: " + url.replace(/^https?:\/\//, "");
+      clearTimeout(btn.__t); btn.__t = setTimeout(function () { btn.innerHTML = old; }, 2000);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(legacyCopy(url)); });
+    } else done(legacyCopy(url));
+  }
+  function sendToFriend(btn) {
+    var url = friendUrl();
+    if (typeof navigator.share === "function") {
+      try {
+        var p = navigator.share({ title: "Arcades on Acid", text: "Come play Arcades on Acid!", url: url });
+        if (p && p.catch) p.catch(function (err) { if (!(err && err.name === "AbortError")) copyFriend(btn, url); });
+        return;
+      } catch (e) { /* fall through to copy */ }
+    }
+    copyFriend(btn, url);
+  }
 
   function show() {
     if (document.getElementById("aoaWelcome")) return;
@@ -166,7 +205,10 @@
       '<label for="awwName">Your Name</label>' +
       '<input id="awwName" type="text" maxlength="16" autocomplete="nickname" placeholder="e.g. Sam" data-testid="welcome-name">' +
       '<div class="awwErr" id="awwErr" role="alert"></div>' +
-      '<button type="button" class="awwContact" id="awwContact" data-testid="welcome-contact">\uD83D\uDCC7 Save to Contacts</button>' +
+      '<div class="awwPair">' +
+      '<a class="awwContact" id="awwContact" href="/arcades-on-acid.vcf" data-testid="welcome-contact">\uD83D\uDCC7 Save to Contacts</a>' +
+      '<button type="button" class="awwContact awwSend" id="awwSend" data-testid="welcome-send">\uD83D\uDCE8 Send to a friend</button>' +
+      '</div>' +
       '<p class="awwOpt">Optional \u2014 keeps the arcade one tap away</p>' +
       '<button type="button" class="awwPlay" id="awwPlay" data-testid="welcome-play">PLAY \u25B6</button>' +
       '<p class="awwFoot">JS47 \u00B7 fun chips only \u00B7 no real money</p>' +
@@ -191,12 +233,11 @@
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); finish(); } });
     inp.addEventListener("input", function () { err.textContent = ""; });
 
-    var contact = wrap.querySelector("#awwContact");
-    // Direct inline vCard navigation: iOS Safari opens the native Create New Contact card (no Share Sheet) (JS47).
-    contact.addEventListener("click", function (e) {
-      e.preventDefault();
-      window.location.href = "/arcades-on-acid.vcf";
-    });
+    // Native link navigation only (no preventDefault), so iOS opens the inline vCard contact card (JS47).
+
+    // Send to a friend: opens the phone's share sheet (WhatsApp / Messages / Mail); desktop copies the link (JS47).
+    var sendBtn = wrap.querySelector("#awwSend");
+    if (sendBtn) sendBtn.addEventListener("click", function (e) { e.preventDefault(); sendToFriend(sendBtn); });
     window.__aoaWelcome = { shown: true };
   }
 

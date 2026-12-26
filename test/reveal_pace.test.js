@@ -37,8 +37,8 @@ async function shutdown(server) {
 }
 const holdOf = (s) => Math.round((s.endsAt - s.startedAt) / (s.timeScale || 1));
 
-test("reveal hold: default 6 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dial 3–10 s", async () => {
-  assert.equal(REVEAL_HOLD_DEFAULT, 6);
+test("reveal hold: default 8 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dial 3–10 s", async () => {
+  assert.equal(REVEAL_HOLD_DEFAULT, 8);
   assert.equal(REVEAL_NUGGET_EXTRA, 2);
   const { server } = createQuizServer({ timeScale: 1 });
   await new Promise(r => server.listen(0, "127.0.0.1", r));
@@ -50,8 +50,8 @@ test("reveal hold: default 6 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dia
   phone.send({ t: "join", room: code, name: "Pace Pat" });
   await phone.wait(m => m.t === "joined");
   const room = [...server.__quizRooms.values()][0];
-  assert.equal(room.settings.revealSeconds, 6, "default reveal hold is 6 s");
-  assert.equal(room.settings.seconds, 20, "question time stays a relaxed 20 s");
+  assert.equal(room.settings.revealSeconds, 8, "default reveal hold is 8 s");
+  assert.equal(room.settings.seconds, 24, "question time is a relaxed 24 s");
 
   host.send({ t: "start" });
   await host.untilState(s => s.phase === "question");
@@ -59,14 +59,14 @@ test("reveal hold: default 6 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dia
   let rv = await host.untilState(s => s.phase === "reveal");
   const q0 = room.questions[room.qIndex];
   const nug0 = String(q0.nugget || q0.fact || "").trim() ? 2 : 0;
-  assert.equal(holdOf(rv), (6 + nug0) * 1000, "default reveal hold (+nugget extra)");
+  assert.equal(holdOf(rv), (8 + nug0) * 1000, "default reveal hold (+nugget extra)");
 
   // Wrong PIN cannot move the dial.
   const stranger = client(port); await stranger.open;
   stranger.send({ t: "host", room: code });
   stranger.send({ t: "settings", revealSeconds: 10, pin: "1234" });
   await stranger.wait(m => m.t === "pinNeeded");
-  assert.equal(room.settings.revealSeconds, 6, "wrong PIN leaves the dial alone");
+  assert.equal(room.settings.revealSeconds, 8, "wrong PIN leaves the dial alone");
 
   // Owner PIN 4444 sets it, and re-times the reveal currently on screen.
   host.send({ t: "settings", revealSeconds: 9, pin: "4444" });
@@ -80,8 +80,8 @@ test("reveal hold: default 6 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dia
   await host.wait(m => m.t === "settingsSaved" && m.settings.revealSeconds === 10);
   host.send({ t: "settings", revealSeconds: 1, pin: "4444" });
   await host.wait(m => m.t === "settingsSaved" && m.settings.revealSeconds === 3);
-  host.send({ t: "settings", revealSeconds: 6, pin: "4444" });
-  await host.wait(m => m.t === "settingsSaved" && m.settings.revealSeconds === 6);
+  host.send({ t: "settings", revealSeconds: 8, pin: "4444" });
+  await host.wait(m => m.t === "settingsSaved" && m.settings.revealSeconds === 8);
 
   // Next reveal uses the dial + nugget extra.
   host.send({ t: "skip" });
@@ -90,7 +90,7 @@ test("reveal hold: default 6 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dia
   rv = await host.untilState(s => s.phase === "reveal" && s.q.index === 1);
   const q1 = room.questions[1];
   const nug1 = String(q1.nugget || q1.fact || "").trim() ? 2 : 0;
-  assert.equal(holdOf(rv), (6 + nug1) * 1000);
+  assert.equal(holdOf(rv), (8 + nug1) * 1000);
 
   // Dial is exposed behind the owner PIN on TV and phone host panels.
   const tv = fs.readFileSync(new URL("../public/tv.html", import.meta.url), "utf8");
@@ -116,7 +116,7 @@ test("reveal hold: test fast-timer flag (timeScale) still speeds reveals up", as
   host.send({ t: "skip" });
   const rv = await host.untilState(s => s.phase === "reveal");
   const real = rv.endsAt - rv.startedAt;
-  assert.ok(real <= 8 * 1000 * 0.02 + 5, "scaled reveal is short in tests: " + real);
+  assert.ok(real <= 10 * 1000 * 0.02 + 5, "scaled reveal is short in tests: " + real);
   await host.untilState(s => s.phase !== "reveal", 3000);
   host.ws.close(); phone.ws.close();
   await shutdown(server);

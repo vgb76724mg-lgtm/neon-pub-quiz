@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Neon Pub Quiz — Play</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/play.css"><link rel="stylesheet" href="/css/bandit.css"><link rel="stylesheet" href="/css/pubbots.css"><link rel="stylesheet" href="/css/winlights.css?v=fg2"><link rel="stylesheet" href="/css/studio.css?v=fg9"><link rel="stylesheet" href="/css/qaFx.css?v=fg6">
-<link rel="stylesheet" href="/css/qaFx.css?v=fg6"><link rel="stylesheet" href="/css/paceClarity.css?v=pc1"><link rel="stylesheet" href="/css/hudOverhaul.css?v=hud1"></head>
+<link rel="stylesheet" href="/css/qaFx.css?v=fg6"><link rel="stylesheet" href="/css/paceClarity.css?v=pc1"><link rel="stylesheet" href="/css/hudOverhaul.css?v=hud3"></head>
 <body class="phone"><label id="hapLbl" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;overflow:hidden;pointer-events:none"><input id="hapSw" type="checkbox" switch tabindex="-1"></label>
 <header class="topbar">
   <div class="brand neon-mag">NEON<br>PUB QUIZ</div>
@@ -115,8 +115,8 @@
     <div class="row"><label for="hPin">Owner PIN</label><input id="hPin" class="pin" type="password" inputmode="numeric" maxlength="4" style="width:100px"><button class="btn small" id="hUnlock">Unlock</button></div>
     <div id="hOwner" class="hidden">
       <div class="row"><label>Questions</label><span class="seg"><button data-hqc="10">10</button><button data-hqc="20">20</button><button data-hqc="30">30</button></span></div>
-      <div class="row"><label for="hSecs">Seconds <b id="hSecsV">20</b></label><input id="hSecs" type="range" min="10" max="30"></div>
-      <div class="row"><label for="hRev">Reveal hold <b id="hRevV">6</b> s</label><input id="hRev" type="range" min="3" max="10" step="1" value="6" data-testid="reveal-hold"></div>
+      <div class="row"><label for="hSecs">Seconds <b id="hSecsV">24</b></label><input id="hSecs" type="range" min="10" max="30"></div>
+      <div class="row"><label for="hRev">Reveal hold <b id="hRevV">8</b> s</label><input id="hRev" type="range" min="3" max="10" step="1" value="6" data-testid="reveal-hold"></div>
       <div class="row"><button class="btn small" id="hAdd">+10 house players</button><button class="btn small" id="hFill">Fill to 30</button></div>
       <div class="row"><button class="btn small amber" id="hTie">⚡ Test Tie-Breaker</button></div>
       <div class="row"><label>Asked <b id="hAskedN">0</b>/<b id="hBankN">30</b></label><button class="btn small" id="hResetAsked">↺ Reset asked questions</button></div>
@@ -142,6 +142,6 @@
 </aside>
 <div class="credit">JS47</div>
 <script src="/aoa-bandit/aoaBanditCore.js"></script>
-<script src="/js/aoaWelcome.js?v=wel1"></script>
+<script src="/js/aoaWelcome.js?v=wel2"></script>
 <script type="module" src="/js/play.js?v=fg7"></script>
 </body></html>
