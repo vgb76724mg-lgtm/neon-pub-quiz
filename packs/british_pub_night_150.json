@@ -1,0 +1,2851 @@
+{
+  "pack": "british_pub_night_150",
+  "title": "Neon Pub Quiz — British Pub-Night Pack (150 original questions)",
+  "credit": "JS47",
+  "notice": "Original questions written for Arcades on Acid. Free play only: fun points, no cash, no cash-out.",
+  "checkedOn": "2026-12-26",
+  "rounds": [
+    {
+      "id": "gk",
+      "name": "Roads & Rivers",
+      "topic": "UK & World Geography"
+    },
+    {
+      "id": "film",
+      "name": "Telly Night",
+      "topic": "Telly, Film & Comedy"
+    },
+    {
+      "id": "music",
+      "name": "Jukebox",
+      "topic": "Music & Pop Culture"
+    },
+    {
+      "id": "history",
+      "name": "Crowns & Chronicles",
+      "topic": "History & Royals"
+    },
+    {
+      "id": "science",
+      "name": "Bar Snacks & Beakers",
+      "topic": "Science, Nature & Pub Grub"
+    },
+    {
+      "id": "sport",
+      "name": "Darts & Dugouts",
+      "topic": "Sport & Games"
+    }
+  ],
+  "questions": [
+    {
+      "id": "bpn_geo1",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which river flows through the centre of London?",
+      "options": [
+        "The Thames",
+        "The Severn",
+        "The Mersey",
+        "The Tyne"
+      ],
+      "answer": 0,
+      "fact": "The Thames runs about 346 km from Gloucestershire through London to the North Sea.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo2",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What is the capital city of Wales?",
+      "options": [
+        "Swansea",
+        "Cardiff",
+        "Newport",
+        "Wrexham"
+      ],
+      "answer": 1,
+      "fact": "Cardiff became the official capital of Wales in 1955.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo3",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What is the capital city of Northern Ireland?",
+      "options": [
+        "Derry",
+        "Lisburn",
+        "Belfast",
+        "Newry"
+      ],
+      "answer": 2,
+      "fact": "Belfast sits at the head of Belfast Lough, where the River Lagan meets the sea.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo4",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which is the highest mountain in the United Kingdom?",
+      "options": [
+        "Snowdon (Yr Wyddfa)",
+        "Scafell Pike",
+        "Ben Macdui",
+        "Ben Nevis"
+      ],
+      "answer": 3,
+      "fact": "Ben Nevis, near Fort William in Scotland, stands 1,345 metres tall.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo5",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which English county is traditionally nicknamed the Garden of England?",
+      "options": [
+        "Kent",
+        "Devon",
+        "Surrey",
+        "Essex"
+      ],
+      "answer": 0,
+      "fact": "Kent earned the nickname for its orchards and hop gardens.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo6",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "The Giant's Causeway, with its thousands of basalt columns, is on the coast of which part of the UK?",
+      "options": [
+        "Scotland",
+        "Northern Ireland",
+        "Wales",
+        "England"
+      ],
+      "answer": 1,
+      "fact": "The Giant's Causeway on Northern Ireland's north coast has about 40,000 interlocking basalt columns.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo7",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which stretch of water separates England from France?",
+      "options": [
+        "The North Sea",
+        "The Irish Sea",
+        "The English Channel",
+        "The Bristol Channel"
+      ],
+      "answer": 2,
+      "fact": "At its narrowest point, the Strait of Dover, the Channel is about 33 km wide.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo8",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which Lancashire seaside resort is famous for its Tower, built in the 1890s?",
+      "options": [
+        "Southend-on-Sea",
+        "Skegness",
+        "Weston-super-Mare",
+        "Blackpool"
+      ],
+      "answer": 3,
+      "fact": "Blackpool Tower was inspired by the Eiffel Tower and opened in 1894.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo9",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What is the capital city of Australia?",
+      "options": [
+        "Canberra",
+        "Sydney",
+        "Melbourne",
+        "Brisbane"
+      ],
+      "answer": 0,
+      "fact": "Canberra was chosen as a compromise capital between rivals Sydney and Melbourne.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo10",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What is the capital city of Canada?",
+      "options": [
+        "Toronto",
+        "Ottawa",
+        "Vancouver",
+        "Montreal"
+      ],
+      "answer": 1,
+      "fact": "Ottawa was chosen as Canada's capital by Queen Victoria in 1857.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo11",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which ocean lies between Europe and North America?",
+      "options": [
+        "The Pacific Ocean",
+        "The Indian Ocean",
+        "The Atlantic Ocean",
+        "The Arctic Ocean"
+      ],
+      "answer": 2,
+      "fact": "The Atlantic is the world's second-largest ocean.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo12",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "Which is the longest river that flows entirely within England?",
+      "options": [
+        "The Severn",
+        "The Trent",
+        "The Great Ouse",
+        "The Thames"
+      ],
+      "answer": 3,
+      "fact": "The Severn is longer overall, but it rises in Wales; the Thames is the longest river wholly in England.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo13",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "Which Scottish loch is the largest in Great Britain by surface area?",
+      "options": [
+        "Loch Lomond",
+        "Loch Ness",
+        "Loch Awe",
+        "Loch Tay"
+      ],
+      "answer": 0,
+      "fact": "Loch Lomond covers about 71 square km; Loch Ness is smaller in area but holds more water.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo14",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "Which Scottish city is nicknamed the Granite City?",
+      "options": [
+        "Dundee",
+        "Aberdeen",
+        "Inverness",
+        "Stirling"
+      ],
+      "answer": 1,
+      "fact": "Many of Aberdeen's buildings are made from local grey granite that sparkles with mica.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo15",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "Which motorway, opened in 1959, was Britain's first inter-city motorway?",
+      "options": [
+        "The M6",
+        "The M4",
+        "The M1",
+        "The M62"
+      ],
+      "answer": 2,
+      "fact": "The first stretch of the M1 opened on 2 November 1959; the earlier Preston Bypass of 1958 is now part of the M6.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo16",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "Which English city is famous for its Roman baths and the honey-coloured stone of the Royal Crescent?",
+      "options": [
+        "York",
+        "Chester",
+        "Wells",
+        "Bath"
+      ],
+      "answer": 3,
+      "fact": "Bath's Georgian Royal Crescent is a sweeping curve of 30 terraced houses.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo17",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "On which river does the city of Newcastle upon Tyne stand?",
+      "options": [
+        "The Tyne",
+        "The Wear",
+        "The Tees",
+        "The Tweed"
+      ],
+      "answer": 0,
+      "fact": "Newcastle faces Gateshead across the River Tyne.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo18",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "What is the capital city of Spain?",
+      "options": [
+        "Barcelona",
+        "Madrid",
+        "Seville",
+        "Valencia"
+      ],
+      "answer": 1,
+      "fact": "Madrid sits near the centre of Spain, on the River Manzanares.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo19",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "In which country is the ancient rock-carved city of Petra?",
+      "options": [
+        "Egypt",
+        "Lebanon",
+        "Jordan",
+        "Syria"
+      ],
+      "answer": 2,
+      "fact": "Petra's most famous carved facade is the Treasury, cut straight into rose-red sandstone.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo20",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which US city is widely nicknamed the Big Apple?",
+      "options": [
+        "Chicago",
+        "Los Angeles",
+        "Boston",
+        "New York"
+      ],
+      "answer": 3,
+      "fact": "The nickname was popularised among jazz musicians in the 1930s and later by New York's tourist board.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo21",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Snowdonia, also known as Eryri, is a national park in which country?",
+      "options": [
+        "Wales",
+        "Scotland",
+        "England",
+        "Northern Ireland"
+      ],
+      "answer": 0,
+      "fact": "Eryri was the first national park designated in Wales, in 1951.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo22",
+      "round": "gk",
+      "difficulty": "hard",
+      "q": "Which English city stands where the rivers Ouse and Foss meet and is still ringed by medieval walls?",
+      "options": [
+        "Lincoln",
+        "York",
+        "Durham",
+        "Norwich"
+      ],
+      "answer": 1,
+      "fact": "York's city walls, known as the Bar Walls, run for about 3.4 km.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo23",
+      "round": "gk",
+      "difficulty": "hard",
+      "q": "Which is the largest ceremonial county in England by area?",
+      "options": [
+        "Lincolnshire",
+        "Cumbria",
+        "North Yorkshire",
+        "Devon"
+      ],
+      "answer": 2,
+      "fact": "North Yorkshire covers roughly 8,600 square km, well ahead of Lincolnshire in second place.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo24",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which Italian city is famous for its canals and gondolas?",
+      "options": [
+        "Florence",
+        "Naples",
+        "Genoa",
+        "Venice"
+      ],
+      "answer": 3,
+      "fact": "Venice is built across a group of small islands in a lagoon.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_geo25",
+      "round": "gk",
+      "difficulty": "medium",
+      "q": "Which famous London bridge, painted blue and white, stands beside the Tower of London?",
+      "options": [
+        "Tower Bridge",
+        "London Bridge",
+        "Westminster Bridge",
+        "Blackfriars Bridge"
+      ],
+      "answer": 0,
+      "fact": "Tower Bridge opened in 1894 and its roadway can lift to let tall ships pass.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv1",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Who played Derek 'Del Boy' Trotter in Only Fools and Horses?",
+      "options": [
+        "Nicholas Lyndhurst",
+        "David Jason",
+        "Roger Lloyd-Pack",
+        "Lennard Pearce"
+      ],
+      "answer": 1,
+      "fact": "Nicholas Lyndhurst played Del's brother Rodney.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv2",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Which sitcom stars Basil Fawlty as the owner of a chaotic hotel in Torquay?",
+      "options": [
+        "Keeping Up Appearances",
+        "Are You Being Served?",
+        "Fawlty Towers",
+        "Dad's Army"
+      ],
+      "answer": 2,
+      "fact": "Fawlty Towers ran for just 12 episodes across 1975 and 1979.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv3",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Which long-running BBC sitcom was filmed in and around the Yorkshire village of Holmfirth?",
+      "options": [
+        "Open All Hours",
+        "Heartbeat",
+        "The Royle Family",
+        "Last of the Summer Wine"
+      ],
+      "answer": 3,
+      "fact": "Last of the Summer Wine ran from 1973 to 2010.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv4",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "In Doctor Who, what does the TARDIS usually look like on the outside?",
+      "options": [
+        "A police box",
+        "A red phone box",
+        "A grandfather clock",
+        "A garden shed"
+      ],
+      "answer": 0,
+      "fact": "The TARDIS is stuck looking like a 1960s police box because of a faulty chameleon circuit.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv5",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Which BBC soap opera is set in and around Albert Square in Walford?",
+      "options": [
+        "Coronation Street",
+        "EastEnders",
+        "Emmerdale",
+        "Hollyoaks"
+      ],
+      "answer": 1,
+      "fact": "EastEnders first aired in February 1985.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv6",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "In which fictional town is Coronation Street set?",
+      "options": [
+        "Walford",
+        "Ambridge",
+        "Weatherfield",
+        "Hotten"
+      ],
+      "answer": 2,
+      "fact": "Weatherfield is a fictional town in Greater Manchester.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv7",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Who created and played the largely silent comedy character Mr Bean?",
+      "options": [
+        "John Cleese",
+        "Lenny Henry",
+        "Harry Enfield",
+        "Rowan Atkinson"
+      ],
+      "answer": 3,
+      "fact": "Mr Bean first appeared on television in 1990.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv8",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Which sitcom is set in the Grace Brothers department store and features the cat-loving Mrs Slocombe?",
+      "options": [
+        "Are You Being Served?",
+        "Mr Selfridge",
+        "Open All Hours",
+        "The Fall and Rise of Reginald Perrin"
+      ],
+      "answer": 0,
+      "fact": "Mrs Slocombe was famous for her ever-changing hair colour and her 'pussy'.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv9",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "In Dad's Army, what is the surname of the pompous captain of the Walmington-on-Sea Home Guard?",
+      "options": [
+        "Wilson",
+        "Mainwaring",
+        "Jones",
+        "Godfrey"
+      ],
+      "answer": 1,
+      "fact": "Captain Mainwaring was played by Arthur Lowe.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv10",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Which comedy double act is famous for the song 'Bring Me Sunshine'?",
+      "options": [
+        "The Two Ronnies",
+        "Cannon and Ball",
+        "Morecambe and Wise",
+        "Little and Large"
+      ],
+      "answer": 2,
+      "fact": "'Bring Me Sunshine' became Eric and Ernie's signature tune.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv11",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "In Wallace & Gromit, what kind of animal is Gromit?",
+      "options": [
+        "A cat",
+        "A rabbit",
+        "A sheep",
+        "A dog"
+      ],
+      "answer": 3,
+      "fact": "Gromit is a clever dog who often has to rescue his cheese-loving owner Wallace.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv12",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Which British sitcom follows the staff of a paper merchant's office in Slough?",
+      "options": [
+        "The Office",
+        "The IT Crowd",
+        "Twenty Twelve",
+        "W1A"
+      ],
+      "answer": 0,
+      "fact": "Ricky Gervais and Stephen Merchant created The Office, first shown in 2001.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv13",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Who played Arthur Daley, the wheeler-dealer in the TV series Minder?",
+      "options": [
+        "Dennis Waterman",
+        "George Cole",
+        "Bob Hoskins",
+        "Michael Caine"
+      ],
+      "answer": 1,
+      "fact": "Dennis Waterman played Arthur's minder, Terry McCann.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv14",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "In The Lion King, what is the name of Simba's father?",
+      "options": [
+        "Scar",
+        "Rafiki",
+        "Mufasa",
+        "Zazu"
+      ],
+      "answer": 2,
+      "fact": "Scar is Mufasa's brother and Simba's uncle.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv15",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "What is the name of Harry Potter's snowy owl?",
+      "options": [
+        "Errol",
+        "Pigwidgeon",
+        "Crookshanks",
+        "Hedwig"
+      ],
+      "answer": 3,
+      "fact": "Crookshanks is Hermione's cat, not an owl.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv16",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Which Monty Python film features the Knights who say 'Ni!'?",
+      "options": [
+        "Monty Python and the Holy Grail",
+        "Life of Brian",
+        "The Meaning of Life",
+        "Monty Python's Flying Circus"
+      ],
+      "answer": 0,
+      "fact": "The Knights who say 'Ni' demand a shrubbery.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv17",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "Who played the title role in the BBC sitcom The Vicar of Dibley?",
+      "options": [
+        "Jennifer Saunders",
+        "Dawn French",
+        "Joanna Lumley",
+        "Julie Walters"
+      ],
+      "answer": 1,
+      "fact": "Geraldine Granger arrived as Dibley's first female vicar in 1994.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv18",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Sooty is a glove puppet of which animal?",
+      "options": [
+        "A dog",
+        "A rabbit",
+        "A bear",
+        "A monkey"
+      ],
+      "answer": 2,
+      "fact": "Sooty's pal Sweep is the dog.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv19",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Who directed the original 1977 Star Wars film?",
+      "options": [
+        "Steven Spielberg",
+        "Ridley Scott",
+        "James Cameron",
+        "George Lucas"
+      ],
+      "answer": 3,
+      "fact": "George Lucas also created the story.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv20",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "Which ITV soap opera is set in a village in the Yorkshire Dales?",
+      "options": [
+        "Emmerdale",
+        "Coronation Street",
+        "Hollyoaks",
+        "Doctors"
+      ],
+      "answer": 0,
+      "fact": "Emmerdale began in 1972 under the name Emmerdale Farm.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv21",
+      "round": "film",
+      "difficulty": "easy",
+      "q": "What is the name of the cowboy doll in the Toy Story films?",
+      "options": [
+        "Buzz",
+        "Woody",
+        "Jessie",
+        "Rex"
+      ],
+      "answer": 1,
+      "fact": "Woody is voiced by Tom Hanks.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv22",
+      "round": "film",
+      "difficulty": "hard",
+      "q": "What make of three-wheeled van do Del Boy and Rodney drive in Only Fools and Horses?",
+      "options": [
+        "Bond",
+        "Robin Hood",
+        "Reliant",
+        "Mini"
+      ],
+      "answer": 2,
+      "fact": "The yellow Reliant Regal Supervan III became one of the show's best-known props.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv23",
+      "round": "film",
+      "difficulty": "hard",
+      "q": "In the sitcom Porridge, what is the name of the prison where Norman Fletcher is held?",
+      "options": [
+        "Wakefield",
+        "Strangeways",
+        "Parkhurst",
+        "Slade"
+      ],
+      "answer": 3,
+      "fact": "Fletcher, played by Ronnie Barker, was a cunning old lag at HMP Slade.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv24",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "In the film Casablanca, which song does Sam play 'again' at Ilsa's request?",
+      "options": [
+        "As Time Goes By",
+        "Moon River",
+        "La Vie en Rose",
+        "The Way You Look Tonight"
+      ],
+      "answer": 0,
+      "fact": "'As Time Goes By' was written by Herman Hupfeld in 1931.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tv25",
+      "round": "film",
+      "difficulty": "medium",
+      "q": "In the 1993 film Groundhog Day, in which small Pennsylvania town does Phil Connors keep reliving the same day?",
+      "options": [
+        "Philadelphia",
+        "Punxsutawney",
+        "Pittsburgh",
+        "Harrisburg"
+      ],
+      "answer": 1,
+      "fact": "Punxsutawney is famous for its real-life Groundhog Day celebrations.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu1",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which band released 'Bohemian Rhapsody' in 1975?",
+      "options": [
+        "The Who",
+        "Led Zeppelin",
+        "Queen",
+        "Genesis"
+      ],
+      "answer": 2,
+      "fact": "The song was written by Queen's Freddie Mercury.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu2",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which singer was widely known as the King of Rock and Roll?",
+      "options": [
+        "Chuck Berry",
+        "Little Richard",
+        "Buddy Holly",
+        "Elvis Presley"
+      ],
+      "answer": 3,
+      "fact": "Elvis was born in Tupelo, Mississippi, in 1935.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu3",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which English city is the home town of the Beatles?",
+      "options": [
+        "Liverpool",
+        "Manchester",
+        "London",
+        "Birmingham"
+      ],
+      "answer": 0,
+      "fact": "John, Paul, George and Ringo all grew up in Liverpool.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu4",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which Somerset festival is famous for its Pyramid Stage?",
+      "options": [
+        "Reading",
+        "Glastonbury",
+        "Download",
+        "Latitude"
+      ],
+      "answer": 1,
+      "fact": "The first Glastonbury Festival was held in 1970, just after the Isle of Wight Festival.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu5",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which Swedish group won the 1974 Eurovision Song Contest with 'Waterloo'?",
+      "options": [
+        "Roxette",
+        "Ace of Base",
+        "ABBA",
+        "The Cardigans"
+      ],
+      "answer": 2,
+      "fact": "ABBA took their name from the initials of Agnetha, Björn, Benny and Anni-Frid.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu6",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Who released the 1982 album Thriller?",
+      "options": [
+        "Prince",
+        "Lionel Richie",
+        "Stevie Wonder",
+        "Michael Jackson"
+      ],
+      "answer": 3,
+      "fact": "Thriller is widely listed as the best-selling album of all time.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu7",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which Manchester band had a famous chart rivalry with Blur in the 1990s?",
+      "options": [
+        "Oasis",
+        "The Stone Roses",
+        "Happy Mondays",
+        "The Verve"
+      ],
+      "answer": 0,
+      "fact": "In August 1995 Blur's 'Country House' beat Oasis's 'Roll With It' to number one.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu8",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which Spice Girl was nicknamed Ginger Spice?",
+      "options": [
+        "Melanie Brown",
+        "Geri Halliwell",
+        "Emma Bunton",
+        "Victoria Beckham"
+      ],
+      "answer": 1,
+      "fact": "Emma Bunton was Baby Spice, Melanie Brown was Scary Spice and Victoria Beckham was Posh Spice.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu9",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "What is the highest of the common female singing voice types?",
+      "options": [
+        "Alto",
+        "Mezzo-soprano",
+        "Soprano",
+        "Contralto"
+      ],
+      "answer": 2,
+      "fact": "From highest to lowest, the main female voices are soprano, mezzo-soprano and contralto (alto).",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu10",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "How many lines make up a musical staff (stave)?",
+      "options": [
+        "Four",
+        "Six",
+        "Seven",
+        "Five"
+      ],
+      "answer": 3,
+      "fact": "Notes sit on the lines or in the spaces between them.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu11",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which instrument was Louis Armstrong famous for playing?",
+      "options": [
+        "Trumpet",
+        "Saxophone",
+        "Trombone",
+        "Clarinet"
+      ],
+      "answer": 0,
+      "fact": "Armstrong was also famous for his gravelly singing voice.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu12",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which instrument is the cellist Yo-Yo Ma famous for playing?",
+      "options": [
+        "Violin",
+        "Cello",
+        "Double bass",
+        "Viola"
+      ],
+      "answer": 1,
+      "fact": "Yo-Yo Ma began learning the cello at the age of four.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu13",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which girl group had a worldwide hit with 'Wannabe' in 1996?",
+      "options": [
+        "All Saints",
+        "Girls Aloud",
+        "Spice Girls",
+        "Atomic Kitten"
+      ],
+      "answer": 2,
+      "fact": "'Wannabe' was the Spice Girls' debut single.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu14",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which Norwegian duo had a hit with 'Take On Me' in 1985?",
+      "options": [
+        "Roxette",
+        "Erasure",
+        "Pet Shop Boys",
+        "a-ha"
+      ],
+      "answer": 3,
+      "fact": "The 'Take On Me' video mixes live action with pencil-sketch animation.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu15",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "What does the abbreviation DJ stand for?",
+      "options": [
+        "Disc jockey",
+        "Dance judge",
+        "Drum jammer",
+        "Digital jukebox"
+      ],
+      "answer": 0,
+      "fact": "Disc jockeys were originally named for playing records, or discs.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu16",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which alien rock-star alter ego did David Bowie create in the early 1970s?",
+      "options": [
+        "Aladdin Sane",
+        "Ziggy Stardust",
+        "The Thin White Duke",
+        "Major Tom"
+      ],
+      "answer": 1,
+      "fact": "Ziggy Stardust appeared on the 1972 album The Rise and Fall of Ziggy Stardust and the Spiders from Mars.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu17",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Who composed the opera The Marriage of Figaro?",
+      "options": [
+        "Beethoven",
+        "Verdi",
+        "Mozart",
+        "Puccini"
+      ],
+      "answer": 2,
+      "fact": "Mozart's opera, with a libretto by Lorenzo Da Ponte, premiered in Vienna in 1786.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu18",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which band has Mick Jagger as its lead singer?",
+      "options": [
+        "The Kinks",
+        "The Animals",
+        "The Yardbirds",
+        "The Rolling Stones"
+      ],
+      "answer": 3,
+      "fact": "The Rolling Stones formed in London in 1962.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu19",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "How many musicians play in a string quartet?",
+      "options": [
+        "Four",
+        "Three",
+        "Five",
+        "Six"
+      ],
+      "answer": 0,
+      "fact": "A string quartet is usually two violins, a viola and a cello.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu20",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Which instrument, made with a bag and pipes, is strongly associated with Scotland?",
+      "options": [
+        "Accordion",
+        "Bagpipes",
+        "Harp",
+        "Fiddle"
+      ],
+      "answer": 1,
+      "fact": "The Great Highland bagpipe is the best-known type.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu21",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "In which city was the singer Adele born?",
+      "options": [
+        "Manchester",
+        "Birmingham",
+        "London",
+        "Liverpool"
+      ],
+      "answer": 2,
+      "fact": "Adele was born in Tottenham, north London, in 1988.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu22",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "Which group, made up of brothers Barry, Robin and Maurice Gibb, had hits with 'Stayin' Alive'?",
+      "options": [
+        "The Hollies",
+        "The Tremeloes",
+        "The Searchers",
+        "Bee Gees"
+      ],
+      "answer": 3,
+      "fact": "'Stayin' Alive' featured on the Saturday Night Fever soundtrack.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu23",
+      "round": "music",
+      "difficulty": "easy",
+      "q": "Who sang 'Like a Virgin' in 1984?",
+      "options": [
+        "Madonna",
+        "Cyndi Lauper",
+        "Tina Turner",
+        "Cher"
+      ],
+      "answer": 0,
+      "fact": "'Like a Virgin' was the title track of Madonna's second album.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu24",
+      "round": "music",
+      "difficulty": "medium",
+      "q": "The BBC Proms, a famous season of concerts, are held mainly in which city?",
+      "options": [
+        "Manchester",
+        "London",
+        "Birmingham",
+        "Edinburgh"
+      ],
+      "answer": 1,
+      "fact": "Most Proms concerts take place at the Royal Albert Hall.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_mu25",
+      "round": "music",
+      "difficulty": "hard",
+      "q": "Which instrument has 47 strings and 7 pedals?",
+      "options": [
+        "Piano",
+        "Harpsichord",
+        "Concert harp",
+        "Zither"
+      ],
+      "answer": 2,
+      "fact": "The seven pedals of a concert harp change the pitch of the strings.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi1",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "In which year was the Battle of Hastings fought?",
+      "options": [
+        "1215",
+        "1314",
+        "1415",
+        "1066"
+      ],
+      "answer": 3,
+      "fact": "William of Normandy defeated King Harold at Hastings.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi2",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Which English king agreed to Magna Carta in 1215?",
+      "options": [
+        "King John",
+        "Richard I",
+        "Henry II",
+        "Edward I"
+      ],
+      "answer": 0,
+      "fact": "Magna Carta was sealed at Runnymede, beside the Thames.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi3",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Which king of England had six wives?",
+      "options": [
+        "Henry VII",
+        "Henry VIII",
+        "Charles II",
+        "George IV"
+      ],
+      "answer": 1,
+      "fact": "Two of Henry VIII's wives, Anne Boleyn and Catherine Howard, were executed.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi4",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Which of Henry VIII's wives was executed in 1536?",
+      "options": [
+        "Catherine of Aragon",
+        "Jane Seymour",
+        "Anne Boleyn",
+        "Anne of Cleves"
+      ],
+      "answer": 2,
+      "fact": "Anne Boleyn was Henry's second wife and the mother of Elizabeth I.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi5",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "In which year did the Great Fire of London begin?",
+      "options": [
+        "1605",
+        "1642",
+        "1688",
+        "1666"
+      ],
+      "answer": 3,
+      "fact": "The fire started in a bakery on Pudding Lane.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi6",
+      "round": "history",
+      "difficulty": "hard",
+      "q": "Who was Prime Minister of the UK when Britain declared war on Germany in September 1939?",
+      "options": [
+        "Neville Chamberlain",
+        "Winston Churchill",
+        "Stanley Baldwin",
+        "Clement Attlee"
+      ],
+      "answer": 0,
+      "fact": "Churchill replaced Chamberlain as prime minister in May 1940.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi7",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Which Roman wall, started around AD 122, runs across northern England from the Solway Firth to the River Tyne?",
+      "options": [
+        "The Antonine Wall",
+        "Hadrian's Wall",
+        "Offa's Dyke",
+        "The Berlin Wall"
+      ],
+      "answer": 1,
+      "fact": "Hadrian's Wall was built on the orders of the emperor Hadrian; the Antonine Wall was built further north, in Scotland.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi8",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "What was the name of the ship that carried the Pilgrim Fathers to America in 1620?",
+      "options": [
+        "The Santa Maria",
+        "The Golden Hind",
+        "The Mayflower",
+        "The Beagle"
+      ],
+      "answer": 2,
+      "fact": "The Mayflower sailed from Plymouth in Devon.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi9",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Who discovered penicillin in 1928?",
+      "options": [
+        "Louis Pasteur",
+        "Edward Jenner",
+        "Joseph Lister",
+        "Alexander Fleming"
+      ],
+      "answer": 3,
+      "fact": "Fleming noticed that a mould had killed bacteria in a dish in his London lab.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi10",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Which queen reigned over England from 1558 to 1603?",
+      "options": [
+        "Elizabeth I",
+        "Mary I",
+        "Mary, Queen of Scots",
+        "Victoria"
+      ],
+      "answer": 0,
+      "fact": "Elizabeth I was the daughter of Henry VIII and Anne Boleyn.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi11",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "In which year did Queen Victoria come to the throne?",
+      "options": [
+        "1819",
+        "1837",
+        "1851",
+        "1861"
+      ],
+      "answer": 1,
+      "fact": "Victoria was 18 when she became queen.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi12",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Who was the first woman to become Prime Minister of the United Kingdom?",
+      "options": [
+        "Theresa May",
+        "Barbara Castle",
+        "Margaret Thatcher",
+        "Queen Elizabeth II"
+      ],
+      "answer": 2,
+      "fact": "Margaret Thatcher became prime minister in 1979.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi13",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Which British admiral was killed at the Battle of Trafalgar in 1805?",
+      "options": [
+        "Francis Drake",
+        "Walter Raleigh",
+        "James Cook",
+        "Horatio Nelson"
+      ],
+      "answer": 3,
+      "fact": "Nelson was shot by a French marksman aboard HMS Victory.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi14",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "What was the name of Nelson's flagship at Trafalgar?",
+      "options": [
+        "HMS Victory",
+        "HMS Endeavour",
+        "HMS Bounty",
+        "HMS Warrior"
+      ],
+      "answer": 0,
+      "fact": "HMS Victory is preserved at Portsmouth Historic Dockyard.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi15",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Which plot to blow up Parliament, remembered every 5 November, was uncovered in 1605?",
+      "options": [
+        "The Popish Plot",
+        "The Gunpowder Plot",
+        "The Rye House Plot",
+        "The Babington Plot"
+      ],
+      "answer": 1,
+      "fact": "Guy Fawkes was found guarding the gunpowder under the House of Lords.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi16",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Who was the first person to walk on the Moon, in 1969?",
+      "options": [
+        "Buzz Aldrin",
+        "Yuri Gagarin",
+        "Neil Armstrong",
+        "Michael Collins"
+      ],
+      "answer": 2,
+      "fact": "Buzz Aldrin followed Armstrong onto the lunar surface.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi17",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "Who invented the World Wide Web in 1989?",
+      "options": [
+        "Alan Turing",
+        "Bill Gates",
+        "Steve Jobs",
+        "Tim Berners-Lee"
+      ],
+      "answer": 3,
+      "fact": "Berners-Lee came up with the idea while working at CERN.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi18",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "The Bayeux Tapestry mainly tells the story of which event?",
+      "options": [
+        "The Norman conquest of England",
+        "The Battle of Agincourt",
+        "The signing of Magna Carta",
+        "The Crusades"
+      ],
+      "answer": 0,
+      "fact": "The tapestry shows the events leading up to the Battle of Hastings.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi19",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Which London palace is the British monarch's official residence in the capital?",
+      "options": [
+        "Windsor Castle",
+        "Buckingham Palace",
+        "Kensington Palace",
+        "Holyrood Palace"
+      ],
+      "answer": 1,
+      "fact": "Buckingham Palace has been the monarch's London home since 1837.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi20",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "In which year did the First World War end?",
+      "options": [
+        "1914",
+        "1916",
+        "1918",
+        "1919"
+      ],
+      "answer": 2,
+      "fact": "The armistice took effect at 11 am on 11 November 1918.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi21",
+      "round": "history",
+      "difficulty": "hard",
+      "q": "Who was the first Tudor king of England?",
+      "options": [
+        "Henry VIII",
+        "Richard III",
+        "Edward IV",
+        "Henry VII"
+      ],
+      "answer": 3,
+      "fact": "Henry Tudor won the crown at the Battle of Bosworth in 1485.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi22",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Which ancient people built the pyramids at Giza?",
+      "options": [
+        "The ancient Egyptians",
+        "The ancient Romans",
+        "The ancient Greeks",
+        "The Aztecs"
+      ],
+      "answer": 0,
+      "fact": "The Great Pyramid at Giza was built for the pharaoh Khufu.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi23",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "In which London fortress are the Crown Jewels kept?",
+      "options": [
+        "Buckingham Palace",
+        "The Tower of London",
+        "The Palace of Westminster",
+        "Hampton Court Palace"
+      ],
+      "answer": 1,
+      "fact": "The Tower of London was founded by William the Conqueror.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi24",
+      "round": "history",
+      "difficulty": "easy",
+      "q": "Which British monarch celebrated a Platinum Jubilee in 2022?",
+      "options": [
+        "King Charles III",
+        "Queen Victoria",
+        "Queen Elizabeth II",
+        "King George VI"
+      ],
+      "answer": 2,
+      "fact": "A Platinum Jubilee marks 70 years on the throne.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_hi25",
+      "round": "history",
+      "difficulty": "medium",
+      "q": "In which year did the Second World War end?",
+      "options": [
+        "1944",
+        "1943",
+        "1946",
+        "1945"
+      ],
+      "answer": 3,
+      "fact": "VE Day was on 8 May 1945, and the war ended after Japan's surrender in September 1945.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci1",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "How many legs does an insect have?",
+      "options": [
+        "Six",
+        "Four",
+        "Eight",
+        "Ten"
+      ],
+      "answer": 0,
+      "fact": "Insects also have three main body parts: head, thorax and abdomen.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci2",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which is the largest animal known to have ever lived?",
+      "options": [
+        "The African elephant",
+        "The blue whale",
+        "The sperm whale",
+        "The whale shark"
+      ],
+      "answer": 1,
+      "fact": "Blue whales can grow to around 30 metres long.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci3",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which planet is closest to the Sun?",
+      "options": [
+        "Venus",
+        "Mars",
+        "Mercury",
+        "Earth"
+      ],
+      "answer": 2,
+      "fact": "Mercury races round the Sun once every 88 Earth days.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci4",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "What is the common name for the substance with the chemical formula H2O?",
+      "options": [
+        "Salt",
+        "Sugar",
+        "Vinegar",
+        "Water"
+      ],
+      "answer": 3,
+      "fact": "Each water molecule has two hydrogen atoms and one oxygen atom.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci5",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which organ pumps blood around the human body?",
+      "options": [
+        "The heart",
+        "The liver",
+        "The lungs",
+        "The kidneys"
+      ],
+      "answer": 0,
+      "fact": "The heart beats about 100,000 times a day.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci6",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "How many chambers does a healthy human heart have?",
+      "options": [
+        "Two",
+        "Four",
+        "Three",
+        "Five"
+      ],
+      "answer": 1,
+      "fact": "The four chambers are two atria and two ventricles.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci7",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "At sea level, at what temperature does pure water boil, in degrees Celsius?",
+      "options": [
+        "90",
+        "120",
+        "100",
+        "212"
+      ],
+      "answer": 2,
+      "fact": "212 is the boiling point in degrees Fahrenheit.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci8",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "Which vitamin does the body make when skin is exposed to sunlight?",
+      "options": [
+        "Vitamin A",
+        "Vitamin C",
+        "Vitamin K",
+        "Vitamin D"
+      ],
+      "answer": 3,
+      "fact": "Vitamin D helps the body absorb calcium for healthy bones.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci9",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "What is a group of lions called?",
+      "options": [
+        "A pride",
+        "A pack",
+        "A herd",
+        "A flock"
+      ],
+      "answer": 0,
+      "fact": "Lions are the only cats that live in big family groups.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci10",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "How many arms does an octopus have?",
+      "options": [
+        "Six",
+        "Eight",
+        "Ten",
+        "Twelve"
+      ],
+      "answer": 1,
+      "fact": "Octopuses are cephalopods, a group whose name means 'head-feet'.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci11",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which planet is best known for its bright, spectacular rings?",
+      "options": [
+        "Jupiter",
+        "Uranus",
+        "Saturn",
+        "Neptune"
+      ],
+      "answer": 2,
+      "fact": "Saturn's rings are made mostly of chunks of ice.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci12",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "What is the largest organ of the human body?",
+      "options": [
+        "The liver",
+        "The brain",
+        "The lungs",
+        "The skin"
+      ],
+      "answer": 3,
+      "fact": "An adult's skin covers about 2 square metres.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci13",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "Which nut is the main ingredient of marzipan?",
+      "options": [
+        "Almond",
+        "Hazelnut",
+        "Walnut",
+        "Peanut"
+      ],
+      "answer": 0,
+      "fact": "Marzipan is made from ground almonds and sugar.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci14",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which fruit is dried to make a prune?",
+      "options": [
+        "Grape",
+        "Plum",
+        "Apricot",
+        "Fig"
+      ],
+      "answer": 1,
+      "fact": "Dried grapes become raisins or sultanas.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci15",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "By law, Scotch whisky must be made in which country?",
+      "options": [
+        "Ireland",
+        "England",
+        "Scotland",
+        "Wales"
+      ],
+      "answer": 2,
+      "fact": "Scotch whisky must also be matured in oak casks in Scotland for at least three years.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci16",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "What type of beer is Guinness?",
+      "options": [
+        "A lager",
+        "A pale ale",
+        "A bitter",
+        "A stout"
+      ],
+      "answer": 3,
+      "fact": "Guinness has been brewed at St James's Gate in Dublin since 1759.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci17",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "Which cheese is traditionally used on a pizza Margherita?",
+      "options": [
+        "Mozzarella",
+        "Cheddar",
+        "Stilton",
+        "Brie"
+      ],
+      "answer": 0,
+      "fact": "A classic Margherita is topped with tomato, mozzarella and basil.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci18",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which vegetable is used to make traditional British chips?",
+      "options": [
+        "Parsnip",
+        "Potato",
+        "Carrot",
+        "Turnip"
+      ],
+      "answer": 1,
+      "fact": "Fish and chips became a British staple in the 19th century.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci19",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which hot drink is brewed from roasted beans?",
+      "options": [
+        "Tea",
+        "Cocoa",
+        "Coffee",
+        "Bovril"
+      ],
+      "answer": 2,
+      "fact": "Coffee beans are actually the seeds of the coffee cherry.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci20",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "What is the name of the process by which a caterpillar changes into a butterfly?",
+      "options": [
+        "Photosynthesis",
+        "Hibernation",
+        "Germination",
+        "Metamorphosis"
+      ],
+      "answer": 3,
+      "fact": "The caterpillar forms a chrysalis before emerging as a butterfly.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci21",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which flightless bird lives in and around Antarctica?",
+      "options": [
+        "Penguin",
+        "Ostrich",
+        "Kiwi",
+        "Emu"
+      ],
+      "answer": 0,
+      "fact": "Emperor penguins are the largest living penguins.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci22",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which African animal is known for its black-and-white striped coat?",
+      "options": [
+        "Okapi",
+        "Zebra",
+        "Giraffe",
+        "Hyena"
+      ],
+      "answer": 1,
+      "fact": "Every zebra's stripe pattern is unique.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci23",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "Which gas makes up most of the Earth's atmosphere?",
+      "options": [
+        "Oxygen",
+        "Carbon dioxide",
+        "Nitrogen",
+        "Argon"
+      ],
+      "answer": 2,
+      "fact": "Nitrogen makes up about 78% of the air, and oxygen about 21%.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci24",
+      "round": "science",
+      "difficulty": "easy",
+      "q": "Which organ is protected by the skull?",
+      "options": [
+        "The heart",
+        "The lungs",
+        "The liver",
+        "The brain"
+      ],
+      "answer": 3,
+      "fact": "The skull also protects the eyes and ears.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sci25",
+      "round": "science",
+      "difficulty": "medium",
+      "q": "The Cornish pasty is a traditional dish from which English county?",
+      "options": [
+        "Cornwall",
+        "Devon",
+        "Somerset",
+        "Dorset"
+      ],
+      "answer": 0,
+      "fact": "A traditional Cornish pasty is filled with beef, potato, swede and onion.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp1",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many players does a rugby union team have on the pitch?",
+      "options": [
+        "13",
+        "15",
+        "11",
+        "12"
+      ],
+      "answer": 1,
+      "fact": "Rugby league teams have 13 players.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp2",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "How many players does a rugby league team have on the pitch?",
+      "options": [
+        "15",
+        "11",
+        "13",
+        "14"
+      ],
+      "answer": 2,
+      "fact": "Rugby league split from rugby union in 1895.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp3",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "What is the highest score possible with three darts?",
+      "options": [
+        "150",
+        "170",
+        "200",
+        "180"
+      ],
+      "answer": 3,
+      "fact": "180 means three treble 20s.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp4",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "What is the very centre of a dartboard, worth 50 points, called?",
+      "options": [
+        "The bullseye",
+        "The treble",
+        "The double",
+        "The oche"
+      ],
+      "answer": 0,
+      "fact": "The outer bull is worth 25 and the inner bull 50.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp5",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "How many red balls are on a snooker table at the start of a frame?",
+      "options": [
+        "12",
+        "15",
+        "10",
+        "21"
+      ],
+      "answer": 1,
+      "fact": "There are also six colours and the white cue ball.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp6",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "In snooker, how many points is the black ball worth?",
+      "options": [
+        "6",
+        "5",
+        "7",
+        "8"
+      ],
+      "answer": 2,
+      "fact": "The colours rise in value from yellow (2) to black (7).",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp7",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "What is the highest possible break in a standard game of snooker?",
+      "options": [
+        "155",
+        "140",
+        "160",
+        "147"
+      ],
+      "answer": 3,
+      "fact": "A 147 needs all 15 reds each followed by a black, then all six colours.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp8",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "Which country won the 1966 FIFA World Cup?",
+      "options": [
+        "England",
+        "West Germany",
+        "Brazil",
+        "Portugal"
+      ],
+      "answer": 0,
+      "fact": "England beat West Germany 4-2 after extra time at Wembley.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp9",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "The Ashes is a famous contest between England and Australia in which sport?",
+      "options": [
+        "Rugby union",
+        "Cricket",
+        "Tennis",
+        "Golf"
+      ],
+      "answer": 1,
+      "fact": "The Ashes began in 1882 after Australia beat England at The Oval.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp10",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many holes are played in a standard full round of golf?",
+      "options": [
+        "9",
+        "12",
+        "18",
+        "24"
+      ],
+      "answer": 2,
+      "fact": "A full round is usually two loops of nine holes.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp11",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "Wimbledon is home to the world's oldest championships in which sport?",
+      "options": [
+        "Cricket",
+        "Golf",
+        "Badminton",
+        "Tennis"
+      ],
+      "answer": 3,
+      "fact": "The first Wimbledon championships were held in 1877.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp12",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "How many points is a try worth in rugby union?",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "6"
+      ],
+      "answer": 0,
+      "fact": "A conversion kick after a try is worth 2 more points.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp13",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "The Tour de France is a famous race in which sport?",
+      "options": [
+        "Motor racing",
+        "Cycling",
+        "Running",
+        "Horse racing"
+      ],
+      "answer": 1,
+      "fact": "The first Tour de France was held in 1903.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp14",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many squares are there on a chessboard?",
+      "options": [
+        "32",
+        "48",
+        "64",
+        "81"
+      ],
+      "answer": 2,
+      "fact": "A chessboard is an 8 by 8 grid of light and dark squares.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp15",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "In chess, which piece can move only diagonally?",
+      "options": [
+        "The rook",
+        "The knight",
+        "The queen",
+        "The bishop"
+      ],
+      "answer": 3,
+      "fact": "Each player starts with two bishops, one on a light square and one on a dark square.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp16",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many players from one basketball team are on the court at once?",
+      "options": [
+        "5",
+        "6",
+        "7",
+        "4"
+      ],
+      "answer": 0,
+      "fact": "Basketball was invented by James Naismith in 1891.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp17",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "In which country did sumo wrestling develop?",
+      "options": [
+        "China",
+        "Japan",
+        "Mongolia",
+        "South Korea"
+      ],
+      "answer": 1,
+      "fact": "Sumo bouts take place in a circular ring called a dohyo.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp18",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "In cricket, how many runs does a batter score for hitting the ball to the boundary along the ground?",
+      "options": [
+        "6",
+        "2",
+        "4",
+        "3"
+      ],
+      "answer": 2,
+      "fact": "A ball hit over the boundary without bouncing scores 6.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp19",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "Which football club plays its home matches at Old Trafford?",
+      "options": [
+        "Manchester City",
+        "Liverpool",
+        "Everton",
+        "Manchester United"
+      ],
+      "answer": 3,
+      "fact": "Old Trafford has been Manchester United's home since 1910.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp20",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "The Grand National is a famous steeplechase in which sport?",
+      "options": [
+        "Horse racing",
+        "Greyhound racing",
+        "Athletics",
+        "Cycling"
+      ],
+      "answer": 0,
+      "fact": "The Grand National is run at Aintree, near Liverpool.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp21",
+      "round": "sport",
+      "difficulty": "easy",
+      "q": "How many points is a double 20 worth in darts?",
+      "options": [
+        "20",
+        "40",
+        "60",
+        "30"
+      ],
+      "answer": 1,
+      "fact": "Double 20 is a favourite finish for darts players.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp22",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "How many events make up a decathlon?",
+      "options": [
+        "7",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": 2,
+      "fact": "The decathlon is spread over two days.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp23",
+      "round": "sport",
+      "difficulty": "hard",
+      "q": "How many dominoes are in a standard double-six set?",
+      "options": [
+        "21",
+        "24",
+        "36",
+        "28"
+      ],
+      "answer": 3,
+      "fact": "A double-six set contains every pairing from 0-0 up to 6-6.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp24",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "In football, if the ball goes out over the goal line last touched by a defender, what is awarded to the attacking team?",
+      "options": [
+        "A corner kick",
+        "A goal kick",
+        "A throw-in",
+        "A free kick"
+      ],
+      "answer": 0,
+      "fact": "If an attacker touches it last, the defending team gets a goal kick.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_sp25",
+      "round": "sport",
+      "difficulty": "medium",
+      "q": "How many players from one netball team are on the court at once?",
+      "options": [
+        "5",
+        "7",
+        "6",
+        "9"
+      ],
+      "answer": 1,
+      "fact": "Only the goal shooter and goal attack may score in netball.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    }
+  ],
+  "tiebreakers": [
+    {
+      "id": "bpn_tb1",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "How many days are there in a week?",
+      "options": [
+        "Five",
+        "Seven",
+        "Six",
+        "Eight"
+      ],
+      "answer": 1,
+      "fact": "A week has seven days.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tb2",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "What colour are traditional London buses?",
+      "options": [
+        "Blue",
+        "Green",
+        "Red",
+        "Yellow"
+      ],
+      "answer": 2,
+      "fact": "London's red buses are a famous symbol of the city.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tb3",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "How many wheels does a unicycle have?",
+      "options": [
+        "Two",
+        "Three",
+        "Four",
+        "One"
+      ],
+      "answer": 3,
+      "fact": "'Uni' means one.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tb4",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which animal is famous for saying 'moo'?",
+      "options": [
+        "A cow",
+        "A sheep",
+        "A pig",
+        "A horse"
+      ],
+      "answer": 0,
+      "fact": "Sheep say 'baa'.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tb5",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "How many months are there in a year?",
+      "options": [
+        "Ten",
+        "Twelve",
+        "Eleven",
+        "Thirteen"
+      ],
+      "answer": 1,
+      "fact": "A year has twelve months.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    },
+    {
+      "id": "bpn_tb6",
+      "round": "gk",
+      "difficulty": "easy",
+      "q": "Which colour are emeralds usually?",
+      "options": [
+        "Red",
+        "Blue",
+        "Green",
+        "Yellow"
+      ],
+      "answer": 2,
+      "fact": "Rubies are red and sapphires are usually blue.",
+      "sources": [
+        "Original question written for Neon Pub Quiz (JS47)"
+      ],
+      "type": "mcq"
+    }
+  ]
+}

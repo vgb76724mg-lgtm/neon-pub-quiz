@@ -1,5 +1,8 @@
+import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 // Neon Pub Quiz — TV / host screen. Credit: JS47.
-import * as A from "./audio.js";
+import * as A from "./audio.js?v=fg3";
+import { applyQaFx, mountFxSetting } from "./qaFx.js?v=fg4";
+import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLights.js?v=fg2";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 
@@ -21,6 +24,8 @@ function photoSceneHTML(q, reveal, pins) {
 
 
 wireChrome();
+mountWinLightsToggle(document.getElementById("settings"));
+mountFxSetting(document.getElementById("settings"));
 const USED_KEY = "npq.usedQuestionIds";
 let st = null, offset = 0, code = null, joinUrl = "", lastPhase = "", lastTickSec = null, lastQKey = "", ownerOk = false, pin = "";
 
@@ -82,8 +87,10 @@ function onMsg(m) {
     $("roomBig").textContent = code; $("roomPill").textContent = "ROOM " + code;
     return;
   }
+  if (m.t === "pinNeeded" && m.for === "pubSettings") { tvPub.pinBad(); return; }
   if (m.t === "pinNeeded") { $("pinBox").classList.remove("hidden"); toast("Enter the owner PIN to use host dials"); return; }
   if (m.t === "pinBad") { toast("Wrong PIN"); return; }
+  if (m.t === "pubSettingsSaved") { tvPub.unlocked(); return; }
   if (m.t === "unlocked") { ownerOk = true; $("ownerBox").classList.remove("hidden"); $("pinBox").classList.add("hidden"); return; }
   if (m.t === "settingsSaved") { ownerOk = true; $("ownerBox").classList.remove("hidden"); $("pinBox").classList.add("hidden"); return; }
   if (m.t === "venueSaved") { paintVenue(m.venueName); return; }
@@ -108,7 +115,7 @@ function render() {
     $("lobbyQs").textContent = st.settings.questionCount + " QUESTIONS";
     $("lobbySecs").textContent = st.settings.seconds + " SECONDS EACH";
     $("lobbyRounds").innerHTML = roundsHTML(st.rounds);
-    $("lobbyPlayers").innerHTML = st.players.map(p => '<div class="pcard' + (p.isHouse ? " house" : "") + '">' + avatarHTML(p, 54) + '<div class="pn">' + esc(p.name) + "</div>" + (p.isHouse ? "" : "") + "</div>").join("") || '<div class="note" style="grid-column:1/-1;font-size:22px;padding:20px">Players appear here as they scan the QR code.</div>';
+    $("lobbyPlayers").innerHTML = st.players.map(p => '<div class="pcard' + (p.isHouse ? " house" : "") + (p.isPub ? " pub" : "") + '">' + avatarHTML(p, 54) + '<div class="pn">' + esc(p.name) + "</div>" + (p.isHouse ? "" : "") + "</div>").join("") || '<div class="note" style="grid-column:1/-1;font-size:22px;padding:20px">Players appear here as they scan the QR code.</div>';
     $("startBtn").disabled = st.playerCount < 1;
     $("lobbyHint").textContent = st.playerCount ? st.playerCount + " in the room — press START when everyone is in" : "Waiting for players… host can fill house players from 🎛️";
   } else if (phase === "question" || phase === "reveal") {
@@ -123,6 +130,7 @@ function render() {
   }
   if (phase !== lastPhase) onPhaseChange(lastPhase, phase);
   lastPhase = phase;
+  syncPubTv();
   syncHost();
 }
 
@@ -139,7 +147,7 @@ function oddCardsHTML(q) {
 }
 
 
-const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk" };
+const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk", history: "history" };
 function applyCategory(el, q) {
   const cat = q && CAT_BY_ROUND[q.round] ? CAT_BY_ROUND[q.round] : "gk";
   if (el) el.dataset.category = cat;
@@ -164,6 +172,7 @@ function renderQuestion() {
   if (choice) {
     if (key !== lastQKey || ans.children.length !== 4) { ans.innerHTML = answersHTML(q, { disabled: true }); lastQKey = key; }
     paintAnswers(ans, q, { reveal });
+    applyQaFx({ screen: $("question"), answers: ans, key: "q" + q.index + "|" + q.text, live: !reveal, reveal, st, scope: "tv" });
   } else if (key !== lastQKey) {
     lastQKey = key;
     if (type === "tv_picture") { /* handled above */ }
@@ -214,8 +223,8 @@ function renderQuestion() {
   $("qFact").textContent = fact;
   $("qTimer").style.visibility = reveal ? "hidden" : "visible";
   if (reveal && st.board) {
-    const top = st.board.slice(0, 5).map(p => p.rank + ". " + esc(p.name) + " " + p.score).join("   ·   ");
-    $("qAnswered").innerHTML = '<span style="color:#ffc23d">TOP:</span> ' + top;
+    const top = st.board.slice(0, 5).map(p => '<span class="topchip">' + p.rank + ". " + avatarHTML(p, 26) + "<span>" + esc(p.name) + "</span> <b>" + p.score + "</b></span>").join("");
+    $("qAnswered").innerHTML = '<span class="topline"><span style="color:#ffc23d">TOP:</span> ' + top + "</span>";
   }
 }
 
@@ -237,6 +246,7 @@ function renderTie() {
     if ($("tieAnswers").dataset.key !== q.text + st.phase) { $("tieAnswers").innerHTML = answersHTML(q, { disabled: true }); $("tieAnswers").dataset.key = q.text + st.phase; }
     const last = tie.history[tie.history.length - 1];
     paintAnswers($("tieAnswers"), q, { reveal: st.phase === "tiebreakReveal", wrongPick: last && !last.correct ? last.choice : null });
+    applyQaFx({ screen: $("tie"), answers: $("tieAnswers"), key: "tie" + q.text + "|" + tie.round, live: st.phase === "tiebreak", reveal: st.phase === "tiebreakReveal", st, tie: true, scope: "tv" });
   }
   const res = $("tieResult");
   if (st.phase === "tiebreakReveal") {
@@ -267,14 +277,34 @@ function renderWinner() {
   }
 }
 
+// Did anyone in the room get this question right? Uses the reveal results.
+function roomGotItRight() {
+  const res = Array.isArray(st && st.results) ? st.results : null;
+  if (res) return res.some(r => r && r.correct);
+  return true; // no results info: keep the friendly clap rather than booing blind
+}
+
 function onPhaseChange(prev, phase) {
   lastTickSec = null;
+  syncStudioBeds(prev, phase);
   if (phase === "tiebreak") A.buzzOpen();
-  if (phase === "reveal") A.timeUp();
-  if (phase === "finished") { A.fanfare(); confetti(); }
+  // Fairground laps (26 Dec 2026): reveal with correct answer(s) = pub clap + grumble; nobody correct = buzzer/clown horn + crowd boo.
+  if (phase === "reveal") {
+    if (roomGotItRight()) A.clapGrumble(); else A.roomWhiff(0.6);
+    if (prev === "question" && A.isLightsDownMoment({ phase: "question", q: st && st.q })) A.bigRevealHit(0.78);
+  }
+  // Final-stretch questions open on the Lights Down drop instead of the between-rounds bell, so the two don't pile up.
+  if (phase === "question" && (prev === "lobby" || prev === "reveal") && !(st && A.isLightsDownMoment(st))) A.betweenRoundsBell();
+  if (phase === "tiebreakReveal") A.bigRevealHit(0.78);
+  if (phase === "finished") {
+    A.bigRevealHit(0.58);
+    setTimeout(() => { if (st && st.phase === "finished") A.championWin(); }, 480);
+    confetti(); celebrateChampion("#champ");
+  }
+  if (phase !== "finished") stopWinLights();
   if (phase === "tiebreakReveal" && st.tie) {
     const last = st.tie.history[st.tie.history.length - 1];
-    if (last) (last.correct ? A.correct : A.wrong)();
+    if (last) (last.correct ? A.clapGrumble : A.wrongAnswerLap)();
   }
   if (phase !== "finished") clearConfetti();
 }
@@ -288,6 +318,44 @@ function confetti() {
   document.body.appendChild(c);
 }
 function clearConfetti() { const c = $("confetti"); if (c) c.remove(); }
+
+
+// Lights Down studio tension (26 Dec 2026): drop + gentle pulse on the last 5 questions and tie-breakers;
+// countdown slice 2s / 3s / 5s once per question; everything stops on reveal, podium or lobby.
+let studioHold = "";
+function studioKey() {
+  if (!st) return "";
+  if (String(st.phase).startsWith("tiebreak")) return "tie|" + (st.startedAt || "") + "|" + ((st.tie && st.tie.round) || 0);
+  return "q|" + (st.startedAt || "") + "|" + (st.q ? st.q.index : "");
+}
+function syncStudioBeds(prev, phase) {
+  const live = phase === "question" || phase === "tiebreak";
+  if (!live) {
+    A.stopStudioBeds({ hit: phase === "lobby" });
+    studioHold = "";
+    return;
+  }
+  if (st && st.paused) return;
+  if (phase === "question" && A.isLightsDownMoment(st)) {
+    const key = studioKey();
+    if (studioHold !== key) { studioHold = key; A.lightsDownDrop(); }
+    A.startTensionPulse();
+  } else if (phase === "tiebreak") {
+    const key = studioKey();
+    if (studioHold !== key) { studioHold = key; A.lightsDownDrop(); }
+    A.startTensionPulse();
+  } else {
+    A.stopTensionPulse();
+    studioHold = "";
+  }
+}
+function studioCountdown(rem) {
+  if (!st) return;
+  if (st.paused) { A.stopCountdownSlice(); return; }
+  if (st.phase !== "question" && st.phase !== "tiebreak") return;
+  const len = A.countdownLengthFor(st);
+  if (rem <= len && rem > 0.04) A.countdownSlice(len, studioKey());
+}
 
 // countdown loop + ticks in final 6 seconds
 function loop() {
@@ -309,11 +377,20 @@ function loop() {
     $("tieBar").style.width = Math.max(0, Math.min(100, rem / total * 100)) + "%";
     $("tieTimer").classList.toggle("urgent", rem <= 6 && rem > 0);
     if (st.tie && st.tie.buzzedPid) tickCheck(rem);
+    else studioCountdown(rem);
+  } else if (st.paused) {
+    A.stopStudioBeds();
   }
+  if (st.paused && (st.phase === "question" || st.phase === "tiebreak")) A.stopStudioBeds();
+  else if (!st.paused && (st.phase === "question" || st.phase === "tiebreak") && A.isLightsDownMoment(st)) A.startTensionPulse();
 }
 function tickCheck(rem) {
-  if (st.paused) return;
+  if (st.paused) { A.stopCountdownSlice(); return; }
+  studioCountdown(rem);
   const s = Math.ceil(rem);
+  // The studio countdown clip carries the final seconds on the TV, so the old synth tick stays quiet under it.
+  const len = A.countdownLengthFor(st);
+  if (s <= len) return;
   if (s <= 6 && s >= 1 && s !== lastTickSec) { lastTickSec = s; A.tick(s); }
 }
 requestAnimationFrame(loop);
@@ -349,3 +426,13 @@ function syncHost() {
   $("askedN").textContent = st.askedCount ?? 0; $("bankN").textContent = st.bankSize ?? 30;
 }
 window.__npq = { get state() { return st; }, get joinUrl() { return joinUrl; } };
+
+// ---------- 1-tap Pub Room House Bots (JS47) ----------
+const tvPub = wirePubBots({ bar: $("tvPubBar"), owner: $("tvPubOwner"), send: (m) => sock.send(m) });
+const tvBanter = makeBanterLayer($("question"), "tv-banter");
+document.querySelector("#question .qhead").appendChild(tvBanter.el);
+function syncPubTv() {
+  if (!st) return;
+  tvPub.sync(st, { visible: st.phase === "lobby" });
+  tvBanter.update(st, st.phase === "reveal" || st.phase === "tiebreakReveal" || st.phase === "finished");
+}

@@ -33,6 +33,53 @@ export function loadPack(file = path.join(ROOT, "packs", "classic_pub_01.json"))
   return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
+/**
+ * Default game bank: classic pub pack pooled with the British Pub-Night pack.
+ * loadPack() with no path stays the classic pack, so existing checks keep their original bank.
+ * loadPack(explicitPath) still reads that one file.
+ */
+export const POOLED_PACK_FILES = [
+  path.join(ROOT, "packs", "classic_pub_01.json"),
+  path.join(ROOT, "packs", "british_pub_night_150.json"),
+];
+export function loadGamePack(files = POOLED_PACK_FILES) {
+  const packs = files.map(f => loadPack(f));
+  const rounds = [];
+  const seenRound = new Set();
+  for (const pack of packs) {
+    for (const r of pack.rounds || []) {
+      if (seenRound.has(r.id)) continue;
+      seenRound.add(r.id);
+      rounds.push(r);
+    }
+  }
+  const questions = [];
+  const tiebreakers = [];
+  const seenQ = new Set();
+  for (const pack of packs) {
+    for (const q of pack.questions || []) {
+      if (seenQ.has(q.id)) continue;
+      seenQ.add(q.id);
+      questions.push(q);
+    }
+    for (const q of pack.tiebreakers || []) {
+      if (seenQ.has(q.id)) continue;
+      seenQ.add(q.id);
+      tiebreakers.push(q);
+    }
+  }
+  const base = packs[0] || {};
+  return {
+    ...base,
+    pack: "neon_pub_pooled",
+    title: "Neon Pub Quiz — pooled pub bank",
+    rounds,
+    questions,
+    tiebreakers,
+    pooledFrom: packs.map(p => p.pack),
+  };
+}
+
 const distinct4 = (arr) => Array.isArray(arr) && arr.length === 4 && arr.every(o => typeof o === "string" && o.trim()) && new Set(arr.map(o => o.trim().toLowerCase())).size === 4;
 
 /** Validates one question according to its type. */

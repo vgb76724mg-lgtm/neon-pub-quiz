@@ -9,17 +9,21 @@ import { WebSocketServer } from "ws";
 import { qrSvgPath } from "../shared/qr.js";
 import { speedStatic, keepMediaCache } from "./speedStatic.js";
 import {
-  loadPack, pickQuestions, withShuffledOptions, shuffle, normaliseChoice, rankPlayers, leadersTied,
+  loadPack, loadGamePack, pickQuestions, withShuffledOptions, shuffle, normaliseChoice, rankPlayers, leadersTied,
   normaliseResponse, scoreQuestion, botResponse, qType, isChoiceType, CHOICE_TYPES, TYPE_LABEL,
   MAX_PLAYERS, QUESTION_COUNTS, SCORE,
   isReservedOwnerName, RESERVED_NAME_MSG,
 } from "../shared/quiz.js";
 import { BONUS_DEFAULTS, cleanBonusSettings, computeBonusAward } from "../shared/bonusAward.js";
+import {
+  safePubRoster, isPubKey, pubRegular, pubBotResponse, pubBotDelay, pubBanterLine, makePubBag,
+  cleanPubSettings, PUB_CAP_MAX, isReservedBotName,
+} from "../shared/pubBots.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ";
 export const OWNER_PIN = process.env.QUIZ_OWNER_PIN || "4444";
-const PACK = loadPack();
+const PACK = loadGamePack();
 const ROUND_BY_ID = Object.fromEntries(PACK.rounds.map(r => [r.id, r]));
 
 function loadRoster() {
@@ -34,7 +38,7 @@ function loadRoster() {
   return [{ id: "old_bo", name: "Old Bo", avatar: "old_bo" }, { id: "karen", name: "Karen", avatar: "karen" }];
 }
 const ROSTER = loadRoster();
-const AVATAR_IDS = new Set(fs.readdirSync(path.join(ROOT, "public", "avatars")).filter(f => f.endsWith(".svg")).map(f => f.replace(/\.svg$/, "")));
+const AVATAR_IDS = new Set(fs.readdirSync(path.join(ROOT, "public", "avatars")).filter(f => f.endsWith(".svg")).map(f => f.replace(/\.svg$/, "")).filter(id => !id.startsWith("pub_")));
 const FUN_AVATARS = ["🍺", "🎯", "🐸", "🦊", "🐙", "🦉", "🎸", "🚀", "⭐", "🍋", "🦔", "🐧"];
 
 export const VENUE_NAME_MAX = 36;
@@ -109,6 +113,8 @@ export function createQuizServer(opts = {}) {
       tie: null, winner: null, lastResult: null, solo: false, gameNo: 0,
       usedQuestionIds: new Set(), recycledLast: false,
       venueName: "",
+      // 1-tap Pub Room House Bots (owner dials behind PIN 4444)
+      pub: cleanPubSettings({}), pubBag: makePubBag(), pubBanter: [], pubBanterSeq: 0,
     };
     rooms.set(room.code, room);
     return room;
@@ -116,6 +122,8 @@ export function createQuizServer(opts = {}) {
 
   const humans = room => [...room.players.values()].filter(p => !p.isHouse);
   const houses = room => [...room.players.values()].filter(p => p.isHouse);
+  const pubBots = room => [...room.players.values()].filter(p => p.pubKey);
+  const oldHouses = room => [...room.players.values()].filter(p => p.isHouse && !p.pubKey);
 
   function ownerClaim(m) {
     return !!(m && (m.owner === true || m.owner === "1") && String(m.ownerPin || "") === OWNER_PIN);
@@ -155,7 +163,7 @@ export function createQuizServer(opts = {}) {
 
   // ---------- views ----------
   function publicPlayer(p) {
-    return { pid: p.pid, name: p.name, avatar: p.avatar, selfie: p.selfie || null, isHouse: !!p.isHouse, score: p.score, correct: p.correct, connected: p.isHouse || p.sockets.size > 0 };
+    return { pid: p.pid, name: p.name, avatar: p.avatar, selfie: p.selfie || null, isHouse: !!p.isHouse, isPub: !!p.pubKey, pubKey: p.pubKey || null, score: p.score, correct: p.correct, connected: p.isHouse || p.sockets.size > 0 };
   }
   function board(room) {
     const ranked = rankPlayers([...room.players.values()].map(p => ({ pid: p.pid, score: p.score, correct: p.correct, totalMs: p.totalMs, joinedAt: p.joinedAt })));
@@ -172,7 +180,8 @@ export function createQuizServer(opts = {}) {
     const st = {
       t: "state", code: room.code, phase: room.phase, solo: room.solo, paused: room.paused,
       venueName: room.venueName || "",
-      settings: room.settings, serverNow: Date.now(), timeScale,
+      settings: room.settings,
+      pub: room.pub, pubCount: pubBots(room).length, serverNow: Date.now(), timeScale,
       endsAt: room.paused ? 0 : room.phaseEndsAt, pausedLeft: room.paused ? room.pausedLeft : 0,
       startedAt: room.phaseStartedAt,
       playerCount: room.players.size, humanCount: humans(room).length, houseCount: houses(room).length, maxPlayers: MAX_PLAYERS,
@@ -227,6 +236,7 @@ export function createQuizServer(opts = {}) {
     }
     if (room.phase === "reveal" || room.phase === "leaderboard" || room.phase === "finished" || room.phase.startsWith("tiebreak")) st.board = board(room);
     if (room.phase === "reveal") st.results = room.lastResult;
+    if (room.pub.banter && room.pubBanter.length && ["reveal", "tiebreakReveal", "finished"].includes(room.phase)) st.pubBanter = room.pubBanter;
     if (room.tie && room.phase.startsWith("tiebreak")) {
       st.tie = {
         round: room.tie.round, contenders: room.tie.contenders.map(pid => publicPlayer(room.players.get(pid))).filter(Boolean),
@@ -280,8 +290,61 @@ export function createQuizServer(opts = {}) {
     const hs = shuffle(houses(room));
     for (const h of hs.slice(0, n)) room.players.delete(h.pid);
   }
-  function mkPlayer({ pid, name, avatar, selfie = null, isHouse = false }) {
-    return { pid, name, avatar, selfie, isHouse, sockets: new Set(), score: 0, correct: 0, streak: 0, totalMs: 0, answer: null, joinedAt: Date.now() + Math.random(), skill: isHouse ? 0.45 + Math.random() * 0.45 : 0 };
+  function mkPlayer({ pid, name, avatar, selfie = null, isHouse = false, pubKey = null }) {
+    return { pid, name, avatar, selfie, isHouse, pubKey, sockets: new Set(), score: 0, correct: 0, streak: 0, totalMs: 0, answer: null, joinedAt: Date.now() + Math.random(), skill: isHouse ? 0.45 + Math.random() * 0.45 : 0 };
+  }
+
+  // ---------- 1-tap Pub Room House Bots ----------
+  function addPubBots(room, n) {
+    const seated = pubBots(room);
+    let added = 0;
+    for (let i = 0; i < n; i++) {
+      if (pubBots(room).length >= room.pub.cap || room.players.size >= MAX_PLAYERS) break;
+      const takenKeys = new Set(pubBots(room).map(p => p.pubKey));
+      const takenNames = new Set([...room.players.values()].map(p => p.name.trim().toLowerCase()));
+      for (const b of safePubRoster()) if (takenNames.has(b.name.toLowerCase())) takenKeys.add(b.key);
+      const bot = room.pubBag.next(takenKeys);
+      if (!bot || isReservedBotName(bot.name)) break;
+      const pid = "pub_" + rid();
+      room.players.set(pid, mkPlayer({ pid, name: bot.name, avatar: bot.avatar, isHouse: true, pubKey: bot.key }));
+      added++;
+    }
+    void seated;
+    return added;
+  }
+  function clearPubBots(room) {
+    const list = pubBots(room);
+    for (const b of list) room.players.delete(b.pid);
+    room.pubBanter = [];
+    return list.length;
+  }
+  function trimPubBots(room) {
+    const list = pubBots(room).sort((a, b) => b.joinedAt - a.joinedAt);
+    while (list.length > room.pub.cap) room.players.delete(list.shift().pid);
+  }
+  function schedulePubBot(room, b, limit, fromMs = 0) {
+    const q = room.questions[room.qIndex];
+    const delay = Math.max(300, pubBotDelay(b.pubKey, q, limit) - fromMs);
+    const t = setTimeout(() => {
+      if (room.phase !== "question" || room.paused || room.questions[room.qIndex] !== q) return;
+      recordResponse(room, b, pubBotResponse(q, b.pubKey, room.pub.difficulty));
+    }, delay * timeScale);
+    room.botTimers.push(t);
+  }
+  /** Short pub banter bubbles on the reveal (2–3 s on screen). Never delays the round. */
+  function makeBanter(room, results) {
+    room.pubBanterSeq++;
+    const bots = pubBots(room);
+    if (!room.pub.banter || !bots.length) { room.pubBanter = []; return; }
+    const byPid = new Map((results || []).map(r => [r.pid, r]));
+    const picks = shuffle(bots).slice(0, Math.min(bots.length, 2 + (room.pubBanterSeq % 2)));
+    room.pubBanter = picks.map(b => {
+      const r = byPid.get(b.pid);
+      const kind = !r || r.value === null || r.value === undefined ? "idle" : (r.correct ? "right" : "wrong");
+      const text = pubBanterLine(b.pubKey, kind, Math.random, b.lastBanter || "");
+      b.lastBanter = text;
+      return { pid: b.pid, pubKey: b.pubKey, name: b.name, avatar: b.avatar, text, kind, seq: room.pubBanterSeq };
+    });
   }
   function resetScores(room) {
     for (const p of room.players.values()) { p.score = 0; p.correct = 0; p.streak = 0; p.totalMs = 0; p.answer = null; }
@@ -313,11 +376,13 @@ export function createQuizServer(opts = {}) {
     const limit = room.settings.seconds * 1000;
     schedule(room, limit, () => revealQuestion(room));
     if (room.settings.botsAnswer) scheduleBots(room, limit);
+    for (const b of pubBots(room)) schedulePubBot(room, b, limit);
+    room.pubBanter = [];
     broadcast(room);
   }
 
   function scheduleBots(room, limit) {
-    for (const b of houses(room)) {
+    for (const b of oldHouses(room)) {
       const delay = limit * (0.12 + Math.random() * 0.7);
       const t = setTimeout(() => {
         if (room.phase !== "question" || room.paused) return;
@@ -384,6 +449,7 @@ export function createQuizServer(opts = {}) {
       results.push({ pid: p.pid, choice: a && Number.isInteger(a.choice) ? a.choice : null, value: a && hasResponse(q, a) ? a.value : null, correct, points: s.points, dist: s.dist, diff: s.diff, hits: s.hits, closest: s.closest, exact: s.exact });
     }
     room.lastResult = results;
+    makeBanter(room, results);
     room.phase = "reveal";
     schedule(room, room.settings.revealSeconds * 1000, () => afterReveal(room));
     broadcast(room);
@@ -458,7 +524,8 @@ export function createQuizServer(opts = {}) {
         if (room.phase !== "tiebreak" || tie.buzzedPid !== p.pid) return;
         const q = tie.question;
         let c = q.answer;
-        if (Math.random() > Math.max(0.6, p.skill)) { const w = [0, 1, 2, 3].filter(i => i !== q.answer); c = w[Math.floor(Math.random() * w.length)]; }
+        const tieSkill = p.pubKey ? Math.max(0.5, pubRegular(p.pubKey).accuracy + (room.pub.difficulty === "brainbox" ? 0.1 : room.pub.difficulty === "easy" ? -0.1 : 0)) : Math.max(0.6, p.skill);
+        if (Math.random() > tieSkill) { const w = [0, 1, 2, 3].filter(i => i !== q.answer); c = w[Math.floor(Math.random() * w.length)]; }
         tiebreakAnswer(room, p, c);
       }, (1800 + Math.random() * 3000) * timeScale);
       room.botTimers.push(t);
@@ -557,10 +624,16 @@ export function createQuizServer(opts = {}) {
     room.timer = setTimeout(() => { room.timer = null; fn(); }, left);
     if (ph === "question" && room.settings.botsAnswer) {
       const limit = room.settings.seconds * 1000;
-      for (const b of houses(room)) {
+      for (const b of oldHouses(room)) {
         if (b.answer && b.answer.q === room.qIndex) continue;
         const t = setTimeout(() => { if (room.phase !== "question" || room.paused) return; const q = room.questions[room.qIndex]; recordResponse(room, b, botResponse(q, b.skill)); }, Math.random() * Math.max(500, limit - room.pausedElapsed / timeScale) * 0.6 * timeScale);
         room.botTimers.push(t);
+      }
+    }
+    if (ph === "question") {
+      for (const b of pubBots(room)) {
+        if (b.answer && b.answer.q === room.qIndex && b.answer.locked) continue;
+        schedulePubBot(room, b, room.settings.seconds * 1000, room.pausedElapsed / timeScale);
       }
     }
     broadcast(room);
@@ -677,6 +750,30 @@ export function createQuizServer(opts = {}) {
       }
       Object.assign(room.settings, cleanBonusSettings(m));
       broadcast(room); send(ws, { t: "settingsSaved", settings: room.settings });
+      return;
+    }
+    // Pub Room House Bots owner dials: PIN checked on the server every time.
+    if (m.t === "pubSettings") {
+      if (String(m.pin || "") !== OWNER_PIN) return send(ws, { t: "pinNeeded", for: m.t });
+      ws.ownerOk = true;
+      const next = Object.assign({}, room.pub);
+      if (m.cap !== undefined) next.cap = m.cap;
+      if (m.difficulty !== undefined) next.difficulty = m.difficulty;
+      if (typeof m.banter === "boolean") next.banter = m.banter;
+      room.pub = cleanPubSettings(next);
+      if (!room.pub.banter) room.pubBanter = [];
+      if (room.phase === "lobby" || room.phase === "finished") trimPubBots(room);
+      broadcast(room); send(ws, { t: "pubSettingsSaved", pub: room.pub });
+      return;
+    }
+    // 1-tap Pub Room House Bots: TV host or the solo-phone host, lobby / finished only (never mid-question).
+    if (m.t === "pubBots") {
+      if (!isController(ws)) return send(ws, { t: "error", code: "not_host", msg: "Only the host can add Pub Bots" });
+      if (room.phase !== "lobby" && room.phase !== "finished") return send(ws, { t: "pubBotsLocked", msg: "Pub Bots can be changed in the lobby" });
+      if (m.clear) clearPubBots(room);
+      else if (m.fill) addPubBots(room, PUB_CAP_MAX);
+      else addPubBots(room, 1);
+      broadcast(room);
       return;
     }
     if (m.t === "unlock" && !isController(ws)) { if (String(m.pin || "") === OWNER_PIN) ws.ownerOk = true; send(ws, { t: ws.ownerOk ? "unlocked" : "pinBad" }); return; }

@@ -1,8 +1,44 @@
+import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 // Neon Pub Quiz — phone player screen (join, solo, answer, buzzer tie-breaker, winner). Credit: JS47.
-import * as A from "./audio.js";
+import * as A from "./audio.js?v=fg3";
+import { applyQaFx, mountFxSetting, mountAnswerStyleSetting, createTumbler, getAnswerStyle } from "./qaFx.js?v=fg4";
+import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLights.js?v=fg2";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet, walletProfile } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 import { initQuizBandit, onQuizRender, onQuizJoined, onOwnerUnlocked } from "./quiz-bandit.js";
+
+// ---- Short haptic "spring knock" (Gavin, 26 Dec 2026): crisp physical knock on answer taps / big action buttons.
+// iPhone: iOS 17.4+ Taptic Engine via the hidden <input type="checkbox" switch> label click (needs the tap gesture).
+// Android: navigator.vibrate(45). Always guarded so unsupported browsers never throw.
+const hapLog = [];
+function hapNote(kind) { hapLog.push({ at: Math.round(performance.now()), kind }); if (hapLog.length > 40) hapLog.shift(); }
+let hapLast = 0;
+export function springKnock() {
+  const n = performance.now();
+  if (n - hapLast < 60) return; // one knock per tap
+  hapLast = n;
+  let vibrated = false;
+  try { if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") vibrated = !!navigator.vibrate(45); } catch {}
+  if (!vibrated) { try { const lbl = document.getElementById("hapLbl"); if (lbl) lbl.click(); } catch {} }
+  hapNote(vibrated ? "knock+vibrate" : "knock");
+}
+// New question / "Lights Down" moment: short vibrate only (no gesture available for the iOS switch).
+export function lightsDownKnock() {
+  try { if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate(45); } catch {}
+  hapNote("lightsdown");
+}
+if (typeof window !== "undefined") window.__npqHaptics = { hapLog, springKnock, lightsDownKnock };
+const HAPTIC_SEL = ".ans, .btn, .ocard, #buzzBtn, .iconbtn, .wlbtn, .seg button, .viewtabs button";
+document.addEventListener("pointerdown", (e) => {
+  const b = e.target && e.target.closest ? e.target.closest(HAPTIC_SEL) : null;
+  if (b && !b.disabled) springKnock();
+}, true);
+// keyboard / assistive activation of an answer (no pointerdown)
+document.addEventListener("click", (e) => {
+  if (e.detail !== 0) return;
+  const b = e.target && e.target.closest ? e.target.closest(HAPTIC_SEL) : null;
+  if (b && !b.disabled) springKnock();
+}, true);
 
 const PIN_COLS = ["#ff3fd1", "#2df3ff", "#ffc23d", "#7dff6b", "#ff8a3d", "#b388ff", "#ff5a6e", "#ffffff"];
 function photoPinsHTML(pins) {
@@ -25,6 +61,7 @@ function photoSceneHTML(q, reveal, pins) {
 
 
 wireChrome();
+mountWinLightsToggle(document.getElementById("settings"));
 const params = new URLSearchParams(location.search);
 let room = (params.get("room") || "").toUpperCase();
 const soloWanted = params.get("solo") === "1";
@@ -158,7 +195,10 @@ function onMsg(m) {
     if (!joined) show("join");
     return;
   }
+  if (m.t === "pinNeeded" && m.for === "pubSettings") { playPub.pinBad(); return; }
   if (m.t === "pinNeeded") { toast("Enter the owner PIN for host dials"); return; }
+  if (m.t === "pubSettingsSaved") { playPub.unlocked(); return; }
+  if (m.t === "pinNeeded" && m.for === "pubSettings") { playPub.pinBad(); return; }
   if (m.t === "unlocked" || m.t === "settingsSaved") { onOwnerUnlocked(); $("hOwner").classList.remove("hidden"); return; }
   if (m.t === "askedReset") { lsSet(USED_KEY, []); toast("Asked questions reset"); return; }
   if (m.t === "you") { you = m;  if (st) render(); return; }
@@ -200,9 +240,12 @@ function render() {
     show("pw"); renderWinner();
   }
   if (ph !== lastPhase) { lastTickSec = null; onPhase(lastPhase, ph); }
+  if (ph !== lastPhase && ph === "question" && joined) lightsDownKnock();
   lastPhase = ph;
+  revealResultSound();
   $("hostTools").classList.toggle("hidden", !(you && you.isHost));
   if (st) { $("hAskedN").textContent = st.askedCount ?? 0; $("hBankN").textContent = st.bankSize ?? 30; $("hPause").textContent = st.paused ? "▶ Resume" : "⏸ Pause"; document.querySelectorAll("[data-hqc]").forEach(b => b.classList.toggle("on", Number(b.dataset.hqc) === st.settings.questionCount)); }
+  syncPubPlay();
 }
 
 let qKey = "";
@@ -239,6 +282,7 @@ function renderQ() {
   $("guessBox").classList.toggle("hidden", type !== "closest_guess");
   $("orderBox").classList.toggle("hidden", type !== "put_in_order");
   const isChoice = CHOICE.includes(type);
+  if (!isChoice && pTumbler) pTumbler.update({ active: false, answersEl: $("pAnswers") });
   $("pAnswers").classList.toggle("hidden", !isChoice);
   $("pAnswers").classList.toggle("oocards", type === "odd_one_out");
   $("lockBtn").classList.toggle("hidden", isChoice);
@@ -247,6 +291,8 @@ function renderQ() {
     if (key !== qKey) { $("pAnswers").innerHTML = choiceCardsHTML(q); qKey = key; bindAnswers($("pAnswers"), "answer"); }
     paintAnswers($("pAnswers"), q, { picked: locked ? you.choice : null });
     $("pAnswers").querySelectorAll(".ans").forEach(b => b.disabled = locked);
+    syncTumblerQ(q, key, locked);
+    applyQaFx({ screen: $("pq"), answers: $("pAnswers"), key: "q" + key, live: true, reveal: false, st, scope: "play", phone: true });
     $("pLock").textContent = locked ? "Locked in! Waiting for the others…" : (type === "tv_picture" ? (q.art ? "Look at the picture, then tap your answer" : "Look at the picture, then tap your answer") : type === "odd_one_out" ? "Tap the odd one out" : "Tap your answer — quicker correct answers score more");
     return;
   }
@@ -268,7 +314,7 @@ function renderQ() {
 }
 
 
-const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk" };
+const CAT_BY_ROUND = { sport: "sport", music: "music", film: "film", science: "science", pub: "pub", gk: "gk", history: "history" };
 function applyCategory(el, q) {
   const cat = q && CAT_BY_ROUND[q.round] ? CAT_BY_ROUND[q.round] : "gk";
   if (el) el.dataset.category = cat;
@@ -493,8 +539,23 @@ $("lockBtn").onclick = () => {
   if (type === "put_in_order" && draft.order.length === 4) sock.send({ t: "answer", order: draft.order, lock: true });
 };
 function bindAnswers(box, type) {
-  box.querySelectorAll(".ans").forEach(b => b.onclick = () => { A.unlock(); A.lockIn(); sock.send({ t: type, choice: Number(b.dataset.i) }); });
+  box.querySelectorAll(".ans").forEach(b => b.onclick = () => submitAnswer(type, Number(b.dataset.i)));
 }
+// One answer submission path for the 4 buttons and the Safe Tumbler centre-slot ✓ tick.
+function submitAnswer(type, choice) { A.unlock(); A.lockIn(); sock.send({ t: type, choice }); }
+
+let pTumbler = null, tTumbler = null;
+function ensureTumblers() {
+  if (!pTumbler) pTumbler = createTumbler({ after: $("pAnswers"), id: "pTumbler", knock: springKnock, onSubmit: submitAnswer });
+  if (!tTumbler) tTumbler = createTumbler({ after: $("tAnswers"), id: "tTumbler", knock: springKnock, onSubmit: submitAnswer });
+}
+function syncTumblerQ(q, key, locked) {
+  ensureTumblers();
+  const usable = q.type !== "odd_one_out" && Array.isArray(q.options) && q.options.length === 4;
+  pTumbler.update({ active: usable, answersEl: $("pAnswers"), q, key: "q" + key, locked, picked: locked && you ? you.choice : null, type: "answer" });
+}
+mountFxSetting(document.getElementById("settings"));
+mountAnswerStyleSetting(document.getElementById("settings"), () => { qKey = ""; tKey = ""; if (st && joined) render(); });
 
 function lbHTML(board, mePid, limit = 10) {
   const top = board.slice(0, limit);
@@ -593,6 +654,7 @@ function renderTie() {
   $("tHead").textContent = "QUICK-FIRE TIE-BREAKER";
   const buzzBtn = $("buzzBtn");
   buzzBtn.classList.add("hidden"); $("tText").classList.add("hidden"); $("tAnswers").classList.add("hidden");
+  if (tTumbler) tTumbler.update({ active: false, answersEl: $("tAnswers") });
   if (st.phase === "tiebreak" && !buzzed) {
     if (eligible) { $("tSub").textContent = "You're level at the top! First to buzz answers."; buzzBtn.classList.remove("hidden"); $("tNote").textContent = ""; }
     else { $("tSub").textContent = "Level at the top! " + tie.contenders.map(p => p.name).join(" vs ") + " are racing to buzz."; $("tNote").textContent = "Watch live — first to buzz answers."; }
@@ -604,6 +666,9 @@ function renderTie() {
       const key = "t" + tie.round + q.text;
       if (key !== tKey) { $("tAnswers").innerHTML = answersHTML(q); tKey = key; bindAnswers($("tAnswers"), "tieAnswer"); }
       paintAnswers($("tAnswers"), q, { picked: you.tieChoice });
+      ensureTumblers();
+      tTumbler.update({ active: true, answersEl: $("tAnswers"), q, key, locked: you.tieChoice != null, picked: you.tieChoice, type: "tieAnswer" });
+      applyQaFx({ screen: $("pt"), answers: $("tAnswers"), key, live: true, reveal: false, st, tie: true, scope: "play", phone: true });
       $("tNote").textContent = "";
     } else {
       $("tSub").textContent = tie.buzzedName + " buzzed first!";
@@ -617,6 +682,8 @@ function renderTie() {
       $("tText").classList.remove("hidden"); $("tAnswers").classList.remove("hidden"); $("tText").textContent = q.text;
       if ($("tAnswers").dataset.rv !== q.text + tie.round) { $("tAnswers").innerHTML = answersHTML(q, { disabled: true }); $("tAnswers").dataset.rv = q.text + tie.round; }
       paintAnswers($("tAnswers"), q, { reveal: true, wrongPick: last && !last.correct ? last.choice : null });
+      ensureTumblers();
+      tTumbler.update({ active: true, answersEl: $("tAnswers"), q, key: "t" + tie.round + q.text, locked: true, reveal: true, picked: you && you.tieChoice != null ? you.tieChoice : (last ? last.choice : null), wrongPick: last && !last.correct ? last.choice : null, type: "tieAnswer" });
     }
     $("tNote").textContent = q ? "Answer: " + ["A", "B", "C", "D"][q.answer] + " · " + q.options[q.answer] : "";
   }
@@ -636,10 +703,68 @@ function renderWinner() {
 $("againBtn").onclick = () => sock.send({ t: "lobby" });
 $("soloStart").onclick = () => { A.unlock(); sock.send({ t: "start" }); };
 
+// Fairground laps (26 Dec 2026): wrong answer = buzzer / clown horn alternating; right answer = pub clap + grumble.
+// Fires once per revealed question, as soon as this phone's own result (you.last) has arrived.
+let revealSoundKey = "";
+function revealResultSound() {
+  if (!st || st.phase !== "reveal" || !you || !you.last) return;
+  const key = st.code + "|" + (st.q ? st.q.index : "") + "|" + (st.startedAt || "");
+  if (key === revealSoundKey) return;
+  revealSoundKey = key;
+  (you.last.correct ? A.clapGrumble : A.wrongAnswerLap)();
+}
+
 function onPhase(prev, ph) {
+  if (st && st.solo) syncStudioBeds(prev, ph);
+  else A.stopStudioBeds({ hit: true });
   if (ph === "tiebreak") A.buzzOpen();
-  if (ph === "reveal" && you && you.last) (you.last.correct ? A.correct : A.wrong)();
-  if (ph === "finished") A.fanfare();
+  // Fairground laps (26 Dec 2026): wrong answer = buzzer / clown horn alternating; right answer = pub clap + grumble.
+  // (reveal result sound is handled by revealResultSound() — the server sends "state" before "you", so you.last isn't here yet)
+  // Between rounds / new game bell on the phone only in solo play (with a TV in the room, the TV rings it once).
+  if (ph === "question" && st && st.solo && (prev === "lobby" || prev === "reveal") && !A.isLightsDownMoment(st)) A.betweenRoundsBell();
+  if (st && st.solo && ph === "reveal" && prev === "question" && A.isLightsDownMoment({ phase: "question", q: st.q })) A.bigRevealHit(0.78);
+  if (st && st.solo && ph === "tiebreakReveal") A.bigRevealHit(0.78);
+  if (ph === "finished") {
+    if (st && st.solo) {
+      A.bigRevealHit(0.58);
+      setTimeout(() => { if (st && st.phase === "finished") A.championWin(); }, 480);
+    } else A.championWin();
+    celebrateChampion("#wChamp");
+  }
+  if (ph !== "finished") stopWinLights();
+}
+
+
+// Lights Down studio tension on solo /play only (a room with a TV hears these from the TV).
+let studioHold = "";
+function studioKey() {
+  if (!st) return "";
+  if (String(st.phase).startsWith("tiebreak")) return "tie|" + (st.startedAt || "") + "|" + ((st.tie && st.tie.round) || 0);
+  return "q|" + (st.startedAt || "") + "|" + (st.q ? st.q.index : "");
+}
+function syncStudioBeds(prev, phase) {
+  const live = phase === "question" || phase === "tiebreak";
+  if (!live) {
+    A.stopStudioBeds({ hit: phase === "lobby" });
+    studioHold = "";
+    return;
+  }
+  if (st && st.paused) return;
+  if ((phase === "question" && A.isLightsDownMoment(st)) || phase === "tiebreak") {
+    const key = studioKey();
+    if (studioHold !== key) { studioHold = key; A.lightsDownDrop(); }
+    A.startTensionPulse();
+  } else {
+    A.stopTensionPulse();
+    studioHold = "";
+  }
+}
+function studioCountdown(rem) {
+  if (!st || !st.solo) return;
+  if (st.paused) { A.stopCountdownSlice(); return; }
+  if (st.phase !== "question" && st.phase !== "tiebreak") return;
+  const len = A.countdownLengthFor(st);
+  if (rem <= len && rem > 0.04) A.countdownSlice(len, studioKey());
 }
 
 function loop() {
@@ -660,11 +785,16 @@ function loop() {
     $("tBar").style.width = Math.max(0, Math.min(100, rem / total * 100)) + "%";
     $("tTimer").classList.toggle("urgent", rem <= 6 && rem > 0);
     if (st.tie && st.tie.buzzedPid && you && you.tieBuzzed) tickCheck(rem);
+    else if (st.solo) studioCountdown(rem);
   }
+  if (st.solo && st.paused && (st.phase === "question" || st.phase === "tiebreak")) A.stopStudioBeds();
+  else if (st.solo && !st.paused && (st.phase === "question" || st.phase === "tiebreak") && A.isLightsDownMoment(st)) A.startTensionPulse();
 }
 function tickCheck(rem) {
-  if (st.paused) return;
+  if (st.paused) { if (st.solo) A.stopCountdownSlice(); return; }
+  studioCountdown(rem);
   const s = Math.ceil(rem);
+  if (st.solo && s <= A.countdownLengthFor(st)) return;
   if (s <= 6 && s >= 1 && s !== lastTickSec) { lastTickSec = s; A.tick(s); }
 }
 requestAnimationFrame(loop);
@@ -835,3 +965,19 @@ initQuizBandit({ getState: () => st, getYou: () => you, send: (m) => sock.send(m
 }
 if (isOwnerPhone()) onOwnerUnlocked();
 
+
+// ---------- 1-tap Pub Room House Bots (solo / phone host only, lobby only) (JS47) ----------
+const playPub = wirePubBots({ bar: $("playPubBar"), owner: $("playPubOwner"), send: (m) => sock.send(m) });
+const playBanter = makeBanterLayer($("pr"), "phone-banter");
+function syncPubPlay() {
+  if (!st) return;
+  const hostLobby = !!(you && you.isHost) && st.phase === "lobby";
+  playPub.sync(st, { visible: hostLobby });
+  $("playPubOwner").classList.toggle("hidden", !(you && you.isHost));
+  const list = $("playPubList");
+  if (list) {
+    const pubs = hostLobby ? st.players.filter(p => p.isPub) : [];
+    list.innerHTML = pubs.map(p => '<span class="pubchip">' + avatarHTML(p, 30) + esc(p.name) + "</span>").join("");
+  }
+  playBanter.update(st, st.phase === "reveal" || st.phase === "tiebreakReveal" || st.phase === "finished");
+}

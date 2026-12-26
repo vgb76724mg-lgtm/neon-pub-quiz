@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Neon Pub Quiz — TV</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/tv.css"><link rel="stylesheet" href="/css/bandit.css"></head>
+<title>Neon Pub Quiz — TV</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/tv.css"><link rel="stylesheet" href="/css/bandit.css"><link rel="stylesheet" href="/css/pubbots.css"><link rel="stylesheet" href="/css/winlights.css?v=fg2"><link rel="stylesheet" href="/css/studio.css?v=fg3"><link rel="stylesheet" href="/css/qaFx.css?v=fg4">
+<link rel="stylesheet" href="/css/qaFx.css?v=fg4"></head>
 <body class="tv">
 <header class="topbar">
   <div class="brand neon-mag">NEON PUB QUIZ<small class="neon-cyan" id="brandSub" style="text-shadow:none;color:#9ff9ff">ARCADES ON ACID · FREE PLAY</small></div>
@@ -28,7 +29,7 @@
       <div class="lobby-meta"><span class="badge" id="lobbyQs">20 QUESTIONS</span> <span class="badge" id="lobbySecs">20 SECONDS EACH</span></div>
       <div class="rounds" id="lobbyRounds"></div>
       <div class="plist" id="lobbyPlayers"></div>
-      <div class="lobby-actions"><button id="startBtn" class="btn primary big">▶ START QUIZ</button><span class="note" id="lobbyHint">Waiting for players… host can fill house players from 🎛️</span></div>
+      <div class="lobby-actions"><button id="startBtn" class="btn primary big">▶ START QUIZ</button><span class="note" id="lobbyHint">Waiting for players… host can fill house players from 🎛️</span><div class="pubbar" id="tvPubBar" data-testid="pub-bar"><button type="button" class="btn amber pubfill" data-pub="fill" data-testid="pub-fill">🍻 + Fill Room with Pub Bots</button><button type="button" class="btn pubone" data-pub="add" data-testid="pub-add">+1 Bot</button><button type="button" class="btn pubclear" data-pub="clear" data-testid="pub-clear">Clear Bots</button><span class="pubcount note" data-testid="pub-count"></span></div></div>
     </div>
   </section>
 
@@ -94,6 +95,14 @@
     <div class="row"><button class="btn amber" id="hpTie">⚡ Test Tie-Breaker</button></div>
     <div class="row"><label>Asked questions <b id="askedN">0</b> / <b id="bankN">30</b></label><button class="btn small" id="hpResetAsked">↺ Reset asked questions</button></div>
   </div>
+    <div class="pubowner" id="tvPubOwner" data-testid="pub-owner">
+      <div class="row pubowner-locked"><label>🍻 Pub Bots owner dials</label><input class="pin pubpin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Owner PIN for Pub Bots"><button type="button" class="btn small pubpin-go" data-testid="pub-pin-unlock">Unlock</button><span class="err pubpin-bad"></span></div>
+      <div class="pubowner-open hidden" data-testid="pub-owner-open">
+        <div class="row"><label>Pub Bot count</label><span class="seg" data-testid="pub-cap"><button type="button" data-pubcap="1">1</button><button type="button" data-pubcap="2">2</button><button type="button" data-pubcap="3">3</button><button type="button" data-pubcap="4">4</button><button type="button" data-pubcap="5">5</button><button type="button" data-pubcap="6">6</button></span></div>
+        <div class="row"><label>Difficulty</label><span class="seg" data-testid="pub-difficulty"><button type="button" data-pubdiff="easy">Easy</button><button type="button" data-pubdiff="regular">Pub Regular</button><button type="button" data-pubdiff="brainbox">Brainbox</button></span></div>
+        <div class="row"><label>Pub banter bubbles</label><input type="checkbox" class="pubbanter-tog" data-testid="pub-banter" style="width:26px;height:26px"></div>
+      </div>
+    </div>
   <p class="note">Owner dials sit behind the PIN. Fun points only · no cash.</p>
 </aside>
 
@@ -106,5 +115,5 @@
   <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Done</button></div>
 </div></div>
 <div class="credit">JS47</div>
-<script type="module" src="/js/tv.js"></script>
+<script type="module" src="/js/tv.js?v=fg4"></script>
 </body></html>

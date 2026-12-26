@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Neon Pub Quiz — Play</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/play.css"><link rel="stylesheet" href="/css/bandit.css"></head>
-<body class="phone">
+<title>Neon Pub Quiz — Play</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/play.css"><link rel="stylesheet" href="/css/bandit.css"><link rel="stylesheet" href="/css/pubbots.css"><link rel="stylesheet" href="/css/winlights.css?v=fg2"><link rel="stylesheet" href="/css/studio.css?v=fg3"><link rel="stylesheet" href="/css/qaFx.css?v=fg4">
+<link rel="stylesheet" href="/css/qaFx.css?v=fg4"></head>
+<body class="phone"><label id="hapLbl" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;overflow:hidden;pointer-events:none"><input id="hapSw" type="checkbox" switch tabindex="-1"></label>
 <header class="topbar">
   <div class="brand neon-mag">NEON<br>PUB QUIZ</div>
   <div class="spacer"></div>
@@ -47,6 +48,8 @@
     <p class="big neon-amber" id="waitHint">Watch the TV — the quiz starts soon</p>
     <button id="switchBtn" class="switchlink" type="button">Switch player</button>
     <button id="soloStart" class="btn primary wide hidden">▶ START GAME</button>
+    <div class="pubbar hidden" id="playPubBar" data-testid="pub-bar"><button type="button" class="btn amber pubfill" data-pub="fill" data-testid="pub-fill">🍻 + Fill Room with Pub Bots</button><button type="button" class="btn pubone" data-pub="add" data-testid="pub-add">+1 Bot</button><button type="button" class="btn pubclear" data-pub="clear" data-testid="pub-clear">Clear Bots</button><span class="pubcount note" data-testid="pub-count"></span></div>
+    <div class="publist" id="playPubList"></div>
   </section>
 
   <!-- QUESTION -->
@@ -115,6 +118,14 @@
       <div class="row"><button class="btn small amber" id="hTie">⚡ Test Tie-Breaker</button></div>
       <div class="row"><label>Asked <b id="hAskedN">0</b>/<b id="hBankN">30</b></label><button class="btn small" id="hResetAsked">↺ Reset asked questions</button></div>
     </div>
+    <div class="pubowner" id="playPubOwner" data-testid="pub-owner">
+      <div class="row pubowner-locked"><label>🍻 Pub Bots owner dials</label><input class="pin pubpin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN" aria-label="Owner PIN for Pub Bots"><button type="button" class="btn small pubpin-go" data-testid="pub-pin-unlock">Unlock</button><span class="err pubpin-bad"></span></div>
+      <div class="pubowner-open hidden" data-testid="pub-owner-open">
+        <div class="row"><label>Pub Bot count</label><span class="seg" data-testid="pub-cap"><button type="button" data-pubcap="1">1</button><button type="button" data-pubcap="2">2</button><button type="button" data-pubcap="3">3</button><button type="button" data-pubcap="4">4</button><button type="button" data-pubcap="5">5</button><button type="button" data-pubcap="6">6</button></span></div>
+        <div class="row"><label>Difficulty</label><span class="seg" data-testid="pub-difficulty"><button type="button" data-pubdiff="easy">Easy</button><button type="button" data-pubdiff="regular">Pub Regular</button><button type="button" data-pubdiff="brainbox">Brainbox</button></span></div>
+        <div class="row"><label>Pub banter bubbles</label><input type="checkbox" class="pubbanter-tog" data-testid="pub-banter" style="width:26px;height:26px"></div>
+      </div>
+    </div>
   </div>
   <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Done</button></div>
 </div></div>
@@ -128,5 +139,5 @@
 </aside>
 <div class="credit">JS47</div>
 <script src="/aoa-bandit/aoaBanditCore.js"></script>
-<script type="module" src="/js/play.js"></script>
+<script type="module" src="/js/play.js?v=fg4"></script>
 </body></html>

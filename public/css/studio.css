@@ -1,0 +1,201 @@
+/* Neon Pub Quiz — plush hi-tech TV studio makeover (26 Dec 2026, JS47). 100% original look.
+   Loaded last so it only restyles surfaces: obsidian & midnight-velvet backdrop with overhead studio spotlights,
+   brushed-gold + electric cyan/magenta hairline rims, frosted-glass cards, broadcast question banner and
+   bevelled tactile A/B/C/D answer lozenges. No layout, sizing or IDs changed. */
+
+:root {
+  --st-gold: #e9c46a; --st-gold-hi: #fff1c2; --st-gold-lo: #8a6420;
+  --st-glass: rgba(22, 14, 44, .62);
+  --st-rim-gold: linear-gradient(135deg, #fff1c2 0%, #e9c46a 22%, #8a6420 48%, #f6dc92 70%, #b8862f 100%);
+}
+
+/* ---------- Plush obsidian & midnight-velvet studio backdrop with overhead spotlight beams ---------- */
+html { background: #05030b; }
+body {
+  background-color: #06040d;
+  background-image:
+    conic-gradient(from 200deg at 18% -8%, transparent 0deg, rgba(255,241,194,.10) 8deg, rgba(255,241,194,.02) 16deg, transparent 22deg),
+    conic-gradient(from 150deg at 82% -8%, transparent 0deg, rgba(45,243,255,.10) 9deg, rgba(45,243,255,.02) 17deg, transparent 24deg),
+    conic-gradient(from 172deg at 50% -12%, transparent 0deg, rgba(255,63,209,.09) 10deg, rgba(255,63,209,.02) 20deg, transparent 28deg),
+    radial-gradient(ellipse 70% 42% at 50% -6%, rgba(255,236,190,.16), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 8% 100%, rgba(88, 28, 135, .38), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 94% 100%, rgba(20, 60, 120, .34), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 55%, #1a0f33 0%, #0d0820 48%, #05030b 100%);
+  background-attachment: fixed;
+  background-attachment: fixed;
+}
+/* studio floor sheen + vignette folded into the body background (no overlay element, so nothing can cover pop-ups) */
+body {
+  background-image:
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%),
+    conic-gradient(from 200deg at 18% -8%, transparent 0deg, rgba(255,241,194,.10) 8deg, rgba(255,241,194,.02) 16deg, transparent 22deg),
+    conic-gradient(from 150deg at 82% -8%, transparent 0deg, rgba(45,243,255,.10) 9deg, rgba(45,243,255,.02) 17deg, transparent 24deg),
+    conic-gradient(from 172deg at 50% -12%, transparent 0deg, rgba(255,63,209,.09) 10deg, rgba(255,63,209,.02) 20deg, transparent 28deg),
+    radial-gradient(ellipse 70% 42% at 50% -6%, rgba(255,236,190,.16), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 8% 100%, rgba(88, 28, 135, .38), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 94% 100%, rgba(20, 60, 120, .34), transparent 70%),
+    radial-gradient(ellipse 90% 70% at 50% 55%, #1a0f33 0%, #0d0820 48%, #05030b 100%);
+  background-attachment: fixed;
+}
+
+/* ---------- Top bar: brushed dark glass with a gold hairline ---------- */
+.topbar {
+  background: linear-gradient(180deg, rgba(30,20,56,.78), rgba(10,6,22,.72));
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom: 1px solid rgba(233,196,106,.45);
+  box-shadow: 0 1px 0 rgba(255,241,194,.12) inset, 0 10px 28px rgba(0,0,0,.45);
+}
+.iconbtn {
+  border: 1px solid rgba(233,196,106,.7);
+  background: linear-gradient(180deg, rgba(58,42,96,.9), rgba(18,10,36,.95));
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 -2px 0 rgba(0,0,0,.45) inset, 0 4px 12px rgba(0,0,0,.45), 0 0 10px rgba(233,196,106,.25);
+}
+.pill {
+  border: 1px solid rgba(168, 92, 196, .7);
+  color: #fff;
+  background: linear-gradient(180deg, #2a1038 0%, #16081f 55%, #0c0414 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 0 10px rgba(88, 28, 110, .45);
+}
+
+/* ---------- Frosted-glass cards with metallic hairline rims ---------- */
+.tube, .lobby-left, .hostpanel, .sheet .card, .statspanel {
+  background: linear-gradient(160deg, rgba(40,28,74,.66), rgba(14,8,30,.72));
+  -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.14) inset,
+    0 0 0 1px rgba(233,196,106,.28),
+    0 14px 34px rgba(0,0,0,.55),
+    0 0 26px rgba(45,243,255,.18);
+}
+.tube-mag, .qtext.tube-mag { box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 0 0 1px rgba(233,196,106,.35), 0 14px 34px rgba(0,0,0,.55), 0 0 28px rgba(255,63,209,.28); }
+.tube-amber { box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 0 0 1px rgba(233,196,106,.45), 0 14px 34px rgba(0,0,0,.55), 0 0 26px rgba(255,194,61,.25); }
+.pcard {
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border: 1px solid rgba(233,196,106,.35);
+  box-shadow: 0 1px 0 rgba(255,255,255,.1) inset, 0 6px 14px rgba(0,0,0,.35);
+}
+.badge { border-width: 1px; color: #fff; background: linear-gradient(180deg, #261033, #12061c 70%, #0a0412); box-shadow: 0 1px 0 rgba(255,255,255,.14) inset, 0 0 10px rgba(88, 28, 110, .4); }
+
+/* ---------- Broadcast-grade question banner ---------- */
+.qtext, .pqtext {
+  position: relative;
+  color: #fffaf0;
+  text-shadow: 0 2px 0 rgba(0,0,0,.55), 0 0 18px rgba(255,63,209,.35);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0) 38%),
+    linear-gradient(160deg, rgba(52,30,92,.88), rgba(18,10,40,.92) 60%, rgba(10,6,24,.95));
+  border: 2px solid transparent;
+  border-radius: 22px;
+  background-clip: padding-box;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.qtext::before, .pqtext::before {
+  /* brushed-gold hairline rim */
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: var(--st-rim-gold);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .9;
+}
+.qtext { box-shadow: 0 2px 0 rgba(255,255,255,.12) inset, 0 -10px 30px rgba(0,0,0,.35) inset, 0 18px 40px rgba(0,0,0,.55), 0 0 34px rgba(255,63,209,.22); }
+.pqtext {
+  border-radius: 18px; padding: 12px 12px;
+  box-shadow: 0 2px 0 rgba(255,255,255,.12) inset, 0 10px 24px rgba(0,0,0,.5), 0 0 22px rgba(255,63,209,.2);
+}
+
+/* ---------- Tactile bevelled A/B/C/D answer lozenges ---------- */
+.ans {
+  border-width: 2px;
+  border-radius: 999px;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 42%, rgba(0,0,0,.28) 100%),
+    linear-gradient(160deg, #1c0c2c 0%, #10061c 55%, #07030e 100%);
+  box-shadow:
+    0 2px 0 rgba(255,255,255,.22) inset,
+    0 -4px 0 rgba(0,0,0,.45) inset,
+    0 6px 0 rgba(0,0,0,.55),
+    0 12px 22px rgba(0,0,0,.5);
+  transition: transform .08s ease, box-shadow .12s ease, filter .12s ease;
+}
+.ans .ltr {
+  border-width: 2px;
+  background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), rgba(0,0,0,.35));
+  box-shadow: 0 1px 0 rgba(255,255,255,.25) inset, 0 0 10px currentColor;
+  text-shadow: 0 0 8px currentColor;
+}
+.ans .txt { text-shadow: 0 1px 0 rgba(0,0,0,.6); }
+.ans.a { border-color: #ff5ad8; box-shadow: 0 2px 0 rgba(255,255,255,.22) inset, 0 -4px 0 rgba(0,0,0,.45) inset, 0 6px 0 #4a0d3c, 0 12px 22px rgba(0,0,0,.5), 0 0 16px rgba(255,63,209,.45); }
+.ans.b { border-color: #5cf6ff; box-shadow: 0 2px 0 rgba(255,255,255,.22) inset, 0 -4px 0 rgba(0,0,0,.45) inset, 0 6px 0 #073f48, 0 12px 22px rgba(0,0,0,.5), 0 0 16px rgba(45,243,255,.45); }
+.ans.c { border-color: #ffd166; box-shadow: 0 2px 0 rgba(255,255,255,.22) inset, 0 -4px 0 rgba(0,0,0,.45) inset, 0 6px 0 #4a3410, 0 12px 22px rgba(0,0,0,.5), 0 0 16px rgba(255,194,61,.45); }
+.ans.d { border-color: #93ff84; box-shadow: 0 2px 0 rgba(255,255,255,.22) inset, 0 -4px 0 rgba(0,0,0,.45) inset, 0 6px 0 #164a12, 0 12px 22px rgba(0,0,0,.5), 0 0 16px rgba(125,255,107,.4); }
+@media (hover: hover) {
+  .ans:not(:disabled):hover { filter: brightness(1.18) saturate(1.15); transform: translateY(-2px); }
+}
+.ans:not(:disabled):active { transform: translateY(4px) scale(.99); box-shadow: 0 2px 0 rgba(255,255,255,.18) inset, 0 -2px 0 rgba(0,0,0,.45) inset, 0 2px 0 rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.5); }
+.ans.picked {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.06) 45%, rgba(0,0,0,.12)),
+    linear-gradient(160deg, #2a1440, #14081f);
+  outline: 3px solid #fff6dc; outline-offset: 2px;
+  filter: brightness(1.15);
+}
+.ans.right {
+  background: linear-gradient(180deg, rgba(200,255,180,.35), rgba(125,255,107,.12) 50%, rgba(10,40,10,.4)), linear-gradient(160deg, #1f5a2a, #0c2a14);
+  border-color: #b6ff9e;
+  box-shadow: 0 2px 0 rgba(255,255,255,.3) inset, 0 -4px 0 rgba(0,0,0,.35) inset, 0 6px 0 #0a3010, 0 0 22px #7dff6b, 0 0 48px rgba(125,255,107,.6);
+}
+.ans.wrongpick { border-color: #ff7a8a; box-shadow: 0 2px 0 rgba(255,255,255,.2) inset, 0 -4px 0 rgba(0,0,0,.4) inset, 0 6px 0 #4a0a14, 0 0 18px var(--red); }
+.ans.dim { opacity: .42; filter: saturate(.45) brightness(.85); }
+/* odd-one-out cards stay card-shaped, just get the bevel */
+.oocards .ans { border-radius: 22px; }
+
+/* ---------- Crisp countdown bar ---------- */
+.bar {
+  height: 18px;
+  background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(255,255,255,.06));
+  border: 1px solid rgba(233,196,106,.55);
+  box-shadow: 0 2px 4px rgba(0,0,0,.6) inset, 0 1px 0 rgba(255,255,255,.08);
+}
+.bar > i {
+  background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 45%), linear-gradient(90deg, #2df3ff, #7a6bff 55%, #ff3fd1);
+  box-shadow: 0 0 12px rgba(45,243,255,.8);
+}
+.urgent .bar > i { background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 45%), linear-gradient(90deg, #ffc23d, #ff5a6e); box-shadow: 0 0 14px rgba(255,90,110,.85); }
+.timenum { text-shadow: 0 0 10px currentColor, 0 2px 0 rgba(0,0,0,.6); }
+
+/* ---------- Buttons: bevelled studio keys ---------- */
+.btn {
+  border-width: 2px;
+  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.02) 45%, rgba(0,0,0,.2)), linear-gradient(160deg, #26184a, #100a24);
+  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 -3px 0 rgba(0,0,0,.4) inset, 0 4px 0 rgba(0,0,0,.5), 0 8px 18px rgba(0,0,0,.45), 0 0 12px rgba(45,243,255,.35);
+}
+.btn:active { transform: translateY(3px); }
+
+/* phone landscape / short screens: keep lozenge bevel compact */
+@media (max-height: 480px) { .ans { border-radius: 18px; } }
+
+/* Keep each A/B/C/D lozenge's own neon colour + bevel (category accent still tints the frame, banner rim & round label). */
+#pq[data-category] .ans.a, #question[data-category] .ans.a, #pt[data-category] .ans.a { border-color: #ff5ad8; box-shadow: 0 2px 0 rgba(255,255,255,.22) inset, 0 -4px 0 rgba(0,0,0,.45) inset, 0 6px 0 #4a0d3c, 0 12px 22px rgba(0,0,0,.5), 0 0 16px rgba(255,63,209,.45); }
+#pq[data-category] .ans.b, #question[data-category] .ans.b, #pt[data-category] .ans.b { border-color: #5cf6ff; box-shadow: 0 2px 0 rgba(255,255,255,.22) inset, 0 -4px 0 rgba(0,0,0,.45) inset, 0 6px 0 #073f48, 0 12px 22px rgba(0,0,0,.5), 0 0 16px rgba(45,243,255,.45); }
+#pq[data-category] .ans.c, #question[data-category] .ans.c, #pt[data-category] .ans.c { border-color: #ffd166; box-shadow: 0 2px 0 rgba(255,255,255,.22) inset, 0 -4px 0 rgba(0,0,0,.45) inset, 0 6px 0 #4a3410, 0 12px 22px rgba(0,0,0,.5), 0 0 16px rgba(255,194,61,.45); }
+#pq[data-category] .ans.d, #question[data-category] .ans.d, #pt[data-category] .ans.d { border-color: #93ff84; box-shadow: 0 2px 0 rgba(255,255,255,.22) inset, 0 -4px 0 rgba(0,0,0,.45) inset, 0 6px 0 #164a12, 0 12px 22px rgba(0,0,0,.5), 0 0 16px rgba(125,255,107,.4); }
+#pq[data-category] .ans.right, #question[data-category] .ans.right, #pr .ans.right { border-color: #b6ff9e; box-shadow: 0 2px 0 rgba(255,255,255,.3) inset, 0 -4px 0 rgba(0,0,0,.35) inset, 0 6px 0 #0a3010, 0 0 22px #7dff6b, 0 0 48px rgba(125,255,107,.6); }
+#pq[data-category] .ans.wrongpick, #question[data-category] .ans.wrongpick { border-color: #ff7a8a; }
+
+
+/* Crowns & Chronicles (history) — regal gold + crimson accent, matching the other category frames. */
+body[data-category="history"], [data-category="history"] { --cat-accent: #e4b84a; }
+#question[data-category="history"], #pq[data-category="history"], #pr[data-category="history"] {
+  box-shadow: inset 0 0 0 4px #d4a437, inset 0 0 0 7px #8e1b32, inset 0 0 46px rgba(142, 27, 50, .38);
+}
+#question[data-category="history"] #qRound,
+#pq[data-category="history"] #pRound {
+  color: #f3d27a;
+  text-shadow: 0 0 10px #8e1b32, 0 0 18px rgba(228, 184, 74, .75);
+}
+#question[data-category="history"] .qtext,
+#pq[data-category="history"] .pqtext {
+  border-color: #e4b84a;
+  box-shadow: 0 0 16px rgba(228, 184, 74, .55), 0 0 28px rgba(142, 27, 50, .35);
+}

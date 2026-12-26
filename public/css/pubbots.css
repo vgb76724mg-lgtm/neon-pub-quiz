@@ -1,0 +1,86 @@
+
+/* 1-tap Pub Room House Bots (JS47) */
+.pubbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pubbar.hidden, .pubowner .hidden { display: none !important; }
+.pubbar .btn { white-space: nowrap; }
+.pubbar .btn:disabled { opacity: .45; cursor: default; }
+.pubbar .pubcount { font-weight: 800; color: #ffc23d; }
+/* keep the lobby actions one row tall so player cards never get squashed */
+.tv .lobby-actions .pubbar { margin-left: auto; flex-wrap: nowrap; gap: 8px; }
+.tv .lobby-actions .pubbar .btn { font-size: 16px; padding: 9px 11px; }
+.tv .lobby-actions .note { font-size: 15px; }
+.tv .lobby-actions .pubbar .pubcount { display: none; }
+.pubowner { border-top: 1px dashed rgba(255,255,255,.18); margin-top: 8px; padding-top: 8px; }
+.pubowner .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+.pubowner .seg button.on { outline: 3px solid #ffc23d; }
+.phone .pubbar { justify-content: center; margin: 12px 0 4px; }
+.phone .pubbar .btn { font-size: 16px; padding: 10px 12px; }
+.phone .pubbar .pubfill { width: 100%; }
+/* banter bubbles */
+.pubbanter { position: fixed; z-index: 40; display: flex; flex-direction: column; gap: 6px; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.pubbanter.on { opacity: 1; }
+/* TV: banter sits in its own slim row between the question header and the question text (never over answers) */
+.pubbanter.tv-banter { position: static; flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: 8px; max-width: 100%; display: none; flex: 1 1 auto; min-width: 0; order: 0; }
+#question .qhead .spacer { display: none; }
+#question .qhead #qAnswered { margin-left: auto; }
+.pubbanter.tv-banter.on { display: flex; opacity: 1; }
+.tv .pubbanter.tv-banter .pubbubble { font-size: 14px; padding: 1px 8px 1px 2px; border-width: 2px; white-space: nowrap; }
+.tv .pubbanter.tv-banter .pubbubble .av { width: 22px !important; height: 22px !important; }
+.topline { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.topchip { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; font-size: 18px; }
+.topchip .av { border-radius: 50%; }
+.topchip b { color: #ffc23d; }
+/* phone: banter flows under the reveal leaderboard, never on top of it */
+.pubbanter.phone-banter { position: static; align-items: center; margin: 10px 0 4px; }
+.phone .pubbanter.phone-banter .pubbubble { padding: 3px 10px 3px 4px; }
+.pubbubble { display: flex; align-items: center; gap: 8px; background: #fff8dc; color: #2a1a08; border: 3px solid #ffc23d; border-radius: 18px; padding: 5px 12px 5px 6px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.45); max-width: 100%; }
+.pubbubble .av { border-radius: 50%; flex: none; }
+.tv .pubbubble { font-size: 19px; }
+.phone .pubbubble { font-size: 14px; }
+.pcard.pub .pn::after { content: " 🍻"; font-size: .8em; }
+
+.publist { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 6px; }
+.pubchip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 3px; border-radius: 999px; border: 1px solid rgba(255,194,61,.6); background: rgba(255,255,255,.06); font-weight: 800; font-size: 13px; }
+.pubchip .av { border-radius: 50%; }
+
+/* TV lobby: Pub Bot buttons get their own slim row under START, hint stays on one line */
+@media (min-width: 901px) {
+  .tv .lobby-actions { flex-wrap: wrap; row-gap: 6px; }
+  .tv .lobby-actions #lobbyHint { white-space: nowrap; }
+  .tv .lobby-actions .pubbar { flex: 1 0 100%; margin-left: 0; justify-content: flex-start; }
+  .tv .lobby-actions .pubbar .btn { font-size: 15px; padding: 6px 12px; }
+}
+
+@media (min-width: 901px) {
+  .tv .plist .pcard .av { width: 36px !important; height: 36px !important; }
+  .tv .plist .pcard { gap: 2px; padding: 2px; }
+  .tv .plist .pcard .pn { font-size: 14px; }
+}
+
+/* phone reveal: keep the banter bubbles on screen under the leaderboard */
+#pr:has(.phone-banter.on) .rextra.photo .scenebox.photo,
+#pr:has(.phone-banter.on) .rextra .scenebox.photo { max-height: 27dvh; }
+#pr:has(.phone-banter.on) .rextra .scenebox.photo.revealed { margin: 6px 0 12px; }
+#pr:has(.phone-banter.on) .rextra img, #pr:has(.phone-banter.on) .picstage img { max-height: 24dvh; }
+#pr:has(.phone-banter.on) { padding-top: 4px; }
+#pr:has(.phone-banter.on) .verdict { font-size: 30px; margin: 2px 0; }
+#pr:has(.phone-banter.on) .myrank { margin: 4px 0; padding: 6px 10px; }
+#pr:has(.phone-banter.on) .lb li { padding-top: 3px; padding-bottom: 3px; }
+.pubbanter.phone-banter { margin: 6px 0 2px; gap: 4px; }
+
+/* TV banter: its own line under the question header, above the question text */
+#question .qhead { flex-wrap: wrap; row-gap: 4px; }
+#question .qhead .tv-banter.on { flex: 1 0 100%; }
+
+#question:has(.tv-banter.on) .tvstage .side { justify-content: center; gap: 5px; max-height: 100%; }
+#question:has(.tv-banter.on) .tvstage .side h3 { font-size: 22px; margin: 0; line-height: 1.15; }
+#question:has(.tv-banter.on) .tvstage .side .note { display: none; }
+
+/* Ball / photo reveals are tall: shrink the photo a bit more while banter is up so the bubble stays on screen. */
+#pr:has(.phone-banter.on) .rextra .scenebox.photo,
+#pr:has(.phone-banter.on) .rextra.photo .scenebox.photo { max-height: 19dvh; }
+#pr:has(.phone-banter.on) .rextra .scenebox.photo img { max-height: 18dvh; }
+#pr:has(.phone-banter.on) .rextra .scenebox.photo.revealed { margin: 4px 0 6px; }
+
+/* Tall photo reveals only have room for one banter bubble. */
+#pr:has(.phone-banter.on):has(.rextra .scenebox.photo) .phone-banter .pubbubble:nth-child(n+2) { display: none; }
