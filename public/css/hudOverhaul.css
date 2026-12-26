@@ -20,7 +20,7 @@ body.tv, body.phone {
 
 /* ---------- Stage lighting rig (fixed, never catches taps) ---------- */
 #hudRig { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; opacity: 1; }
-body.tv > :not(#hudRig):not(.sheet):not(.hostpanel):not(.credit), body.phone > :not(#hudRig):not(.sheet):not(.statspanel):not(.credit) { position: relative; z-index: 1; }
+body.tv > :not(#hudRig):not(.sheet):not(.hostpanel):not(.credit):not(#aoaWelcome):not(.hintpill):not(.toast):not(.banditpop):not(.fgWinLights):not(.confetti), body.phone > :not(#hudRig):not(.sheet):not(.statspanel):not(.credit):not(#aoaWelcome):not(.hintpill):not(.toast):not(.banditpop):not(.fgWinLights):not(.pubbanter):not(.confetti) { position: relative; z-index: 1; }
 body.tv > header.topbar, body.phone > header.topbar { z-index: 3; }
 body.tv > .sheet, body.phone > .sheet { z-index: 50; }
 body.tv > .hostpanel { z-index: 40; }
@@ -326,4 +326,61 @@ body.phone > .credit, body.tv > .credit {
   text-shadow: 0 1px 0 #000;
   box-shadow: 0 0 18px rgba(255, 210, 63, .55), inset 0 0 0 2px rgba(255, 255, 255, .08);
   z-index: auto;
+}
+
+/* Phone reveal top clip + dead band (OLL-533, 26 Dec 2026, JS47).
+   The stacking rule above forces every direct body child to position:relative, which pulled the
+   first-time hint pill (and the welcome card, toast, bandit pop-up, win lights) into the body flex
+   column. The invisible hint pill then stole ~58px from #app, leaving a dead band under the category
+   frame, and made the page taller than the viewport so iPhone Safari could scroll the top bar and the
+   top of the RIGHT/WRONG banner off the top edge. Keep those overlays fixed, and lock the page itself. */
+body.phone > #aoaWelcome,
+body.phone > .hintpill,
+body.phone > .toast,
+body.phone > .banditpop,
+body.phone > .fgWinLights,
+body.phone > .pubbanter,
+body.phone > .confetti,
+body.tv > #aoaWelcome,
+body.tv > .hintpill,
+body.tv > .toast,
+body.tv > .banditpop,
+body.tv > .fgWinLights,
+body.tv > .confetti {
+  position: fixed;
+}
+body.phone > .hintpill { z-index: 60; }
+body.phone > #aoaWelcome { z-index: 9000; }
+body.phone > .toast { z-index: 80; }
+body.phone > .banditpop { z-index: 80; }
+
+html:has(body.phone) {
+  overflow: hidden;
+  height: 100%;
+  overscroll-behavior: none;
+}
+body.phone {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* Every phone stage starts at the top, clear of the notch, and the frame fills the space under the top bar. */
+body.phone .topbar {
+  padding-top: max(6px, env(safe-area-inset-top, 0px));
+}
+body.phone .pscreen {
+  justify-content: flex-start;
+  padding-top: max(14px, env(safe-area-inset-top, 0px));
+}
+body.phone #pr {
+  justify-content: flex-start;
+  padding-top: max(14px, env(safe-area-inset-top, 0px));
+}
+body.phone #breakPhone,
+body.phone .breakphone {
+  justify-content: safe center;
 }
