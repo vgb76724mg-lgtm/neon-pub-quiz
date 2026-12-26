@@ -1,4 +1,5 @@
 import { mountHud } from "./hudOverhaul.js?v=hud1";
+import { mountLandlordAddons, ensureBreakPhone, paintBreakClock, buzzerIconSVG } from "./landlordAddons.js?v=ll1";
 import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 // Neon Pub Quiz — phone player screen (join, solo, answer, buzzer tie-breaker, winner). Credit: JS47.
 import * as A from "./audio.js?v=fg3";
@@ -8,6 +9,8 @@ import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST }
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet, walletProfile } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 import { initQuizBandit, onQuizRender, onQuizJoined, onOwnerUnlocked } from "./quiz-bandit.js";
+import { mountSelfieControls, createWinnerRevealPainter, validSelfie } from "./finale.js?v=fin1";
+const winnerPainter = createWinnerRevealPainter({ root: "pf", canvas: "pfCanvas", caption: "pfCaption", kicker: "pfKicker", win: "pfWin", name: "pfName", score: "pfScore", confetti: "pfConfetti" });
 
 // ---- Short haptic "spring knock" (Gavin, 26 Dec 2026): crisp physical knock on answer taps / big action buttons.
 // iPhone: iOS 17.4+ Taptic Engine via the hidden <input type="checkbox" switch> label click (needs the tap gesture).
@@ -76,11 +79,12 @@ let room = (params.get("room") || "").toUpperCase();
 const soloWanted = params.get("solo") === "1";
 let st = null, you = null, offset = 0, pid = null, lastPhase = "", lastTickSec = null, joined = false;
 let avatar = lsGet("npq.avatar", null), selfie = null, soloCount = 20, hpin = "";
+let selfieCtl = null;
 const USED_KEY = "npq.usedQuestionIds";
 
 const sock = connect(onMsg, () => {
   // reconnect: rejoin with saved pid
-  if (joined && room && pid) sock.send(Object.assign({ t: "join", room, pid, name: $("nameIn").value, avatar, selfie }, ownerBits()));
+  if (joined && room && pid) sock.send(Object.assign({ t: "join", room, pid, name: $("nameIn").value, avatar: myAvatar(), selfie: mySelfie() }, ownerBits()));
 });
 
 // ---------- join screen ----------
@@ -104,10 +108,13 @@ function drawAvatars() {
   $("avatarPick").querySelectorAll("button").forEach(b => b.onclick = () => { avatar = b.dataset.av; lsSet("npq.avatar", avatar); drawAvatars(); });
 }
 drawAvatars();
+selfieCtl = mountSelfieControls({ sock, isJoined: () => joined, onChange: () => { if (avatar === "selfie" && !(selfieCtl && selfieCtl.get())) avatar = null; drawAvatars(); } });
+if (!selfieCtl.get() && validSelfie(selfie)) selfieCtl.set(selfie);
 document.querySelectorAll("#soloCount button").forEach(b => b.onclick = () => { soloCount = Number(b.dataset.qc); document.querySelectorAll("#soloCount button").forEach(x => x.classList.toggle("on", x === b)); });
 
 function myAvatar() { return avatar === "selfie" ? null : avatar; }
-function mySelfie() { return avatar === "selfie" ? selfie : null; }
+// Optional quick selfie (join screen + Settings) — sent with the player profile, kept on this phone only.
+function mySelfie() { const quick = selfieCtl && selfieCtl.get(); if (quick) return quick; return avatar === "selfie" ? selfie : null; }
 function myName() { return $("nameIn").value.trim().slice(0, 16); }
 const OWNER_KEY = "npq.owner.v1";
 function isOwnerPhone() { return lsGet(OWNER_KEY, false) === true; }
@@ -210,6 +217,7 @@ function onMsg(m) {
   if (m.t === "pinNeeded" && m.for === "pubSettings") { playPub.pinBad(); return; }
   if (m.t === "unlocked" || m.t === "settingsSaved") { onOwnerUnlocked(); $("hOwner").classList.remove("hidden"); return; }
   if (m.t === "askedReset") { lsSet(USED_KEY, []); toast("Asked questions reset"); return; }
+  if (m.t === "freshStirDone") { toast(m.msg || "🔀 Fresh Stir — fresh mix ready"); return; }
   if (m.t === "you") { you = m;  if (st) render(); return; }
   if (m.t !== "state") return;
   offset = m.serverNow - Date.now();
@@ -218,7 +226,19 @@ function onMsg(m) {
   render();
 }
 
-function show(id) { ["join", "wait", "pq", "pr", "pt", "pw"].forEach(s => $(s).classList.toggle("hidden", s !== id)); }
+function show(id) { ["join", "wait", "pq", "pr", "pt", "pw", "pf", "breakPhone"].forEach(s => $(s).classList.toggle("hidden", s !== id)); if (id !== "pf") winnerPainter.stop(); }
+
+function paintDeckBadge() {
+  const el = $("waitDeck");
+  const d = st && st.deck;
+  const mode = d && d.mode === "weekly_set" ? "weekly_set" : "fresh_venue";
+  if (el) {
+    el.textContent = (mode === "weekly_set" ? "📅 This Week's Set" : "🔀 Fresh Venue Deck") + (d && d.week ? " · " + d.week : "");
+    el.dataset.mode = mode;
+    el.classList.toggle("hidden", !(joined && st));
+  }
+  document.querySelectorAll("[data-hdeck]").forEach(b => b.classList.toggle("on", b.dataset.hdeck === mode));
+}
 
 function paintVenuePill() {
   const pill = $("waitVenue"); if (!pill) return;
@@ -231,6 +251,7 @@ function paintVenuePill() {
 function render() {
   if (!joined || !st) return;
   paintVenuePill();
+  paintDeckBadge();
   const ph = st.phase;
   if (ph === "lobby") {
     show("wait");
@@ -243,8 +264,14 @@ function render() {
     show("pq"); renderQ();
   } else if (ph === "reveal") {
     show("pr"); renderReveal();
-  } else if (ph.startsWith("tiebreak")) {
+  } else if (ph.startsWith("tiebreak") || ph === "bonus" || ph === "bonusReveal") {
     show("pt"); renderTie();
+  } else if (ph === "winner_reveal") {
+    show("pf"); winnerPainter.paint(st, offset);
+  } else if (ph === "finished" && st.brk) {
+    show("breakPhone");
+    paintBreakClock(document, st, offset);
+    const be = document.querySelector("#breakPhone [data-break-end]"); if (be) be.classList.toggle("hidden", !(you && you.isHost));
   } else if (ph === "finished") {
     show("pw"); renderWinner();
   }
@@ -255,6 +282,8 @@ function render() {
   $("hostTools").classList.toggle("hidden", !(you && you.isHost));
   if (st) { $("hAskedN").textContent = st.askedCount ?? 0; $("hBankN").textContent = st.bankSize ?? 30; $("hPause").textContent = st.paused ? "▶ Resume" : "⏸ Pause"; document.querySelectorAll("[data-hqc]").forEach(b => b.classList.toggle("on", Number(b.dataset.hqc) === st.settings.questionCount)); }
   if (st && st.settings.revealSeconds && $("hRev") && document.activeElement !== $("hRev")) { $("hRev").value = st.settings.revealSeconds; $("hRevV").textContent = st.settings.revealSeconds; }
+  if (st && $("hPixWin")) $("hPixWin").checked = st.settings.pixelatedWinnerReveal !== false;
+  if (st && $("hBuzzTie")) $("hBuzzTie").checked = st.settings.buzzerTieBreaker !== false;
   syncPubPlay();
 }
 
@@ -705,14 +734,40 @@ function renderTie() {
   const eligible = you && you.tieEligible;
   const buzzed = tie.buzzedPid;
   const iBuzzed = you && you.tieBuzzed;
-  $("tHead").textContent = "QUICK-FIRE TIE-BREAKER";
+  const buzzerMode = tie.mode === "buzzer";
+  $("pt").classList.toggle("buzzerMode", buzzerMode);
+  const bonus = !!tie.bonus;
+  const bTag = bonus ? " · Q" + tie.bonusIndex + "/" + tie.bonusTotal : "";
+  $("tHead").textContent = bonus ? "⚡ BUZZER BONUS" + bTag : buzzerMode ? "⚡ FINGERS ON BUZZERS — TIE-BREAKER!!" : "QUICK-FIRE TIE-BREAKER";
+  const armed = buzzerMode && tie.stage === "armed";
+  const falseStart = !!(you && you.tieFalseStart);
   const buzzBtn = $("buzzBtn");
+  buzzBtn.classList.toggle("armed", armed);
+  buzzBtn.classList.toggle("locked", falseStart);
+  buzzBtn.classList.toggle("live", buzzerMode && !armed && !falseStart);
+  const buzzLabel = !buzzerMode ? "BUZZ<br>IN!" : armed ? "FINGERS<br>ON<br>BUZZERS…" : falseStart ? "FALSE<br>START!" : "BUZZ<br>NOW!!";
+  buzzBtn.innerHTML = buzzerIconSVG("buzz-art") + '<span class="buzz-label">' + buzzLabel + "</span>";
   buzzBtn.classList.add("hidden"); $("tText").classList.add("hidden"); $("tAnswers").classList.add("hidden");
   if (tTumbler) tTumbler.update({ active: false, answersEl: $("tAnswers") });
-  if (st.phase === "tiebreak" && !buzzed) {
-    if (eligible) { $("tSub").textContent = "You're level at the top! First to buzz answers."; buzzBtn.classList.remove("hidden"); $("tNote").textContent = ""; }
-    else { $("tSub").textContent = "Level at the top! " + tie.contenders.map(p => p.name).join(" vs ") + " are racing to buzz."; $("tNote").textContent = "Watch live — first to buzz answers."; }
-  } else if (st.phase === "tiebreak" && buzzed) {
+  if ((st.phase === "tiebreak" || st.phase === "bonus") && !buzzed) {
+    if (eligible) {
+      buzzBtn.classList.remove("hidden");
+      if (!buzzerMode) { $("tSub").textContent = bonus ? "Buzzer Bonus! First to buzz answers for +" + tie.bonusPoints + "." : "You're level at the top! First to buzz answers."; $("tNote").textContent = ""; }
+      else {
+        if (q) { $("tText").classList.remove("hidden"); $("tText").textContent = q.text; }
+        $("tSub").textContent = armed ? "FINGERS ON BUZZERS..." : "⚡ BUZZ NOW!!";
+        $("tNote").innerHTML = falseStart ? '<div class="falsestart">🚨 FALSE START! Too early — locked out for a moment!</div>' : (armed ? "Hold your finger… don't jump the gun!" : "First to buzz gets to answer!");
+      }
+    }
+    else if (!buzzerMode) { $("tSub").textContent = "Level at the top! " + tie.contenders.map(p => p.name).join(" vs ") + " are racing to buzz."; $("tNote").textContent = "Watch live — first to buzz answers."; }
+    else {
+      if (q) { $("tText").classList.remove("hidden"); $("tText").textContent = q.text; }
+      const alive = tie.contenders.filter(p => !(tie.out || []).includes(p.name));
+      $("tSub").textContent = armed ? "FINGERS ON BUZZERS..." : "⚡ BUZZ NOW!!";
+      $("tNote").textContent = "🍿 Sit back and watch — " + alive.map(p => p.name).join(" vs ") + " in the showdown!" + ((tie.falseStartNames || []).length ? " 🚨 False start: " + tie.falseStartNames.join(", ") : "");
+    }
+  } else if ((st.phase === "tiebreak" || st.phase === "bonus") && buzzed) {
+    if (buzzerMode && !iBuzzed) $("tHead").textContent = "⚡ " + tie.buzzedName + " BUZZED IN FIRST!";
     if (iBuzzed) {
       $("tSub").textContent = "You buzzed first! Pick your answer:";
       $("tText").classList.remove("hidden"); $("tAnswers").classList.remove("hidden");
@@ -729,9 +784,13 @@ function renderTie() {
       $("tText").classList.remove("hidden"); $("tText").textContent = q.text;
       $("tNote").textContent = "Waiting for " + tie.buzzedName + "'s answer…";
     }
-  } else if (st.phase === "tiebreakReveal") {
+  } else if ((st.phase === "tiebreakReveal" || st.phase === "bonusReveal")) {
     const last = tie.history[tie.history.length - 1];
-    $("tSub").textContent = last ? (last.correct ? last.name + " got it right!" : last.name + (last.choice < 0 ? " ran out of time" : " got it wrong") + " — back to the buzzers!") : "";
+    if (bonus && last && last.correct) { $("tHead").textContent = "⚡ +" + tie.bonusPoints + " BONUS POINTS!!"; $("tSub").textContent = last.name + " got it right!"; }
+    else if (bonus && last && last.nobody) { $("tSub").textContent = "No buzzes this time — here's the answer!"; }
+    else if (buzzerMode && last && last.correct) { $("tHead").textContent = "🥇 TIE-BREAKER WINNER!!"; $("tSub").textContent = last.name + " got it right!"; }
+    else if (buzzerMode && last) $("tSub").textContent = (last.choice < 0 ? "TIME'S UP" : "WRONG") + " — PASSING TO RIVALS!";
+    else $("tSub").textContent = last ? (last.correct ? last.name + " got it right!" : last.name + (last.choice < 0 ? " ran out of time" : " got it wrong") + " — back to the buzzers!") : "";
     if (q) {
       $("tText").classList.remove("hidden"); $("tAnswers").classList.remove("hidden"); $("tText").textContent = q.text;
       if ($("tAnswers").dataset.rv !== q.text + tie.round) { $("tAnswers").innerHTML = answersHTML(q, { disabled: true }); $("tAnswers").dataset.rv = q.text + tie.round; }
@@ -834,7 +893,7 @@ function loop() {
     tickCheck(rem);
   } else if (st.phase === "tiebreak") {
     const rem = remaining(st, offset) / 1000 / scale;
-    const total = st.tie && st.tie.buzzedPid ? 12 : 15;
+    const total = st.tie && st.tie.buzzedPid ? (st.tie.mode === "buzzer" ? 8 : 12) : (st.tie && st.tie.mode === "buzzer" ? 17.5 : 15);
     $("tSecs").textContent = Math.ceil(rem);
     $("tBar").style.width = Math.max(0, Math.min(100, rem / total * 100)) + "%";
     $("tTimer").classList.toggle("urgent", rem <= 6 && rem > 0);
@@ -861,11 +920,15 @@ document.querySelectorAll("[data-hqc]").forEach(b => b.onclick = () => sock.send
 $("hSecs").onchange = () => sock.send({ t: "settings", seconds: Number($("hSecs").value), pin: hpin });
 $("hSecs").oninput = () => { $("hSecsV").textContent = $("hSecs").value; };
 $("hRev").onchange = () => sock.send({ t: "settings", revealSeconds: Number($("hRev").value), pin: hpin });
+if ($("hPixWin")) $("hPixWin").onchange = () => sock.send({ t: "settings", pixelatedWinnerReveal: $("hPixWin").checked, pin: hpin });
+if ($("hBuzzTie")) $("hBuzzTie").onchange = () => sock.send({ t: "settings", buzzerTieBreaker: $("hBuzzTie").checked, pin: hpin });
 $("hRev").oninput = () => { $("hRevV").textContent = $("hRev").value; };
 $("hAdd").onclick = () => sock.send({ t: "bots", add: 10, pin: hpin });
 $("hFill").onclick = () => sock.send({ t: "bots", fill: true, pin: hpin });
 $("hTie").onclick = () => sock.send({ t: "testTie", pin: hpin });
 $("hResetAsked").onclick = () => sock.send({ t: "resetAsked", pin: hpin });
+document.querySelectorAll("[data-hdeck]").forEach(b => b.onclick = () => sock.send({ t: "settings", questionDeckMode: b.dataset.hdeck, pin: hpin }));
+if ($("hFreshStir")) $("hFreshStir").onclick = () => sock.send({ t: "freshStir", pin: hpin });
 
 
 // ---------- Play / Stats tabs + ghosted stats slide-over (all players; host actions if you.isHost). Credit: JS47 ----------
@@ -1035,7 +1098,7 @@ function syncPubPlay() {
     const pubs = hostLobby ? st.players.filter(p => p.isPub) : [];
     list.innerHTML = pubs.map(p => '<span class="pubchip">' + avatarHTML(p, 30) + esc(p.name) + "</span>").join("");
   }
-  playBanter.update(st, st.phase === "reveal" || st.phase === "tiebreakReveal" || st.phase === "finished");
+  playBanter.update(st, st.phase === "reveal" || (st.phase === "tiebreakReveal" || st.phase === "bonusReveal") || st.phase === "finished");
 }
 
 
@@ -1060,4 +1123,47 @@ function syncPubPlay() {
   const prevRenderHud = render;
   render = function () { prevRenderHud(); window.__hudOffset = offset; try { hud.update(st, you); } catch (e) { console.warn("hud", e); } };
   window.__hud = hud;
+}
+
+// ---------- Landlord post-quiz add-ons (phone) ----------
+{
+  ensureBreakPhone($("app"));
+  const bp = document.querySelector("#breakPhone [data-break-end]");
+  if (bp) bp.onclick = () => sock.send({ t: "breakEnd" });
+  const slot = document.createElement("div"); slot.id = "phoneLandlordSlot";
+  $("pw").appendChild(slot);
+  const ctl = mountLandlordAddons(slot, { scope: "phone", send: (m) => sock.send(m), getState: () => st, getOffset: () => offset });
+  window.__llPhone = ctl;
+  const spot = document.createElement("div"); spot.id = "phoneSpotlight"; spot.className = "phonespot hidden";
+  $("pw").insertBefore(spot, $("pw").firstChild.nextSibling);
+  const prevRenderLL = render;
+  render = function () {
+    prevRenderLL();
+    if (!st) return;
+    const host = !!(you && you.isHost);
+    slot.classList.toggle("hidden", !(host && st.phase === "finished" && !st.brk));
+    ctl.update(st);
+    if (st.spotlight && st.phase === "finished") {
+      if (spot.dataset.seq !== String(st.spotlight.seq)) { spot.innerHTML = '<div class="ps-kicker">📸 WINNER SPOTLIGHT</div><img alt="Winner spotlight picture" src="' + st.spotlight.image + '">'; spot.dataset.seq = String(st.spotlight.seq); }
+      spot.classList.remove("hidden");
+    } else spot.classList.add("hidden");
+  };
+  setInterval(() => { if (st && st.brk) paintBreakClock(document, st, offset); }, 250);
+}
+
+// ---------- Screen Wake Lock keep-awake: phones + pub TV never dim mid-quiz. Credit: JS47 ----------
+{
+  let wakeLock = null, wantWake = false;
+  const requestWake = async () => {
+    try {
+      if (!wantWake || !("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+      if (wakeLock && !wakeLock.released) return;
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener?.("release", () => { wakeLock = null; });
+    } catch { /* unsupported / denied: ignore silently */ }
+  };
+  const onFirstTap = () => { wantWake = true; requestWake(); };
+  document.addEventListener("pointerdown", onFirstTap, { passive: true });
+  document.addEventListener("touchend", onFirstTap, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") requestWake(); });
 }

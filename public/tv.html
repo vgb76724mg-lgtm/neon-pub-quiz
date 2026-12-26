@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Neon Pub Quiz — TV</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/tv.css"><link rel="stylesheet" href="/css/bandit.css"><link rel="stylesheet" href="/css/pubbots.css"><link rel="stylesheet" href="/css/winlights.css?v=fg2"><link rel="stylesheet" href="/css/studio.css?v=fg9"><link rel="stylesheet" href="/css/qaFx.css?v=fg4">
-<link rel="stylesheet" href="/css/qaFx.css?v=fg4"><link rel="stylesheet" href="/css/paceClarity.css?v=pc1"><link rel="stylesheet" href="/css/hudOverhaul.css?v=hud3"></head>
+<link rel="stylesheet" href="/css/qaFx.css?v=fg4"><link rel="stylesheet" href="/css/paceClarity.css?v=pc1"><link rel="stylesheet" href="/css/hudOverhaul.css?v=hud3"><link rel="stylesheet" href="/css/finale.css?v=fin1"><link rel="stylesheet" href="/css/landlordAddons.css?v=ll1"></head>
 <body class="tv">
 <header class="topbar">
   <div class="brand neon-mag">NEON PUB QUIZ<small class="neon-cyan" id="brandSub" style="text-shadow:none;color:#9ff9ff">ARCADES ON ACID · FREE PLAY</small></div>
@@ -11,6 +11,7 @@
   <button id="spk" class="iconbtn" type="button">🔊</button>
   <button id="gear" class="iconbtn" type="button" aria-label="Settings">⚙️</button>
   <button id="hostBtn" class="iconbtn" type="button" aria-label="Host controls">🎛️</button>
+  <button id="fsBtn" class="iconbtn hidden" type="button" aria-label="Fullscreen" title="Fullscreen" data-testid="fullscreen-toggle">⛶</button>
 </header>
 
 <main id="stage">
@@ -25,6 +26,7 @@
     </div>
     <div class="lobby-right">
       <div class="venue-badge neon-amber hidden" id="lobbyVenue"></div>
+      <div class="deck-badge" id="lobbyDeck" data-testid="deck-badge">🔀 Fresh Venue Deck</div>
       <h1 class="neon-mag title" id="lobbyTitle">TONIGHT'S QUIZ</h1>
       <div class="lobby-meta"><span class="badge" id="lobbyQs">20 QUESTIONS</span> <span class="badge" id="lobbySecs">20 SECONDS EACH</span></div>
       <div class="rounds" id="lobbyRounds"></div>
@@ -59,11 +61,21 @@
   <section id="tie" class="screen tiescreen hidden">
     <div class="tie-title neon-amber" id="tieTitle">QUICK-FIRE BUZZER TIE-BREAKER</div>
     <div class="tie-sub" id="tieSub"></div>
+    <div class="buzzcall hidden" id="tieBuzzCall"></div>
     <div class="contenders" id="tieContenders"></div>
     <div class="qtext tube-mag hidden" id="tieQ"></div>
     <div class="answers tvans hidden" id="tieAnswers"></div>
     <div class="timerwrap" id="tieTimer"><div class="timenum neon-cyan" id="tieSecs"></div><div class="bar"><i id="tieBar"></i></div></div>
     <div class="tie-result hidden" id="tieResult"></div>
+  </section>
+
+  <!-- FINALE: pixelated winner reveal -->
+  <section id="finale" class="screen finale hidden" aria-live="polite">
+    <div class="fin-confetti hidden" id="finConfetti"></div>
+    <div class="fin-kicker" id="finKicker">❓ BONUS PICTURE ROUND — WHAT'S THIS?!</div>
+    <div class="fin-frame"><canvas id="finCanvas" width="480" height="480"></canvas></div>
+    <div class="fin-caption" id="finCaption">❓ WHAT'S THIS?!</div>
+    <div class="fin-win hidden" id="finWin"><div class="fw-title">🥇 WINNER!!</div><div class="fw-name" id="finName"></div><div class="fw-score" id="finScore"></div></div>
   </section>
 
   <!-- WINNER -->
@@ -91,9 +103,12 @@
     <div class="row"><label>Questions</label><span class="seg" id="qcSeg"><button data-qc="10">10</button><button data-qc="20">20</button><button data-qc="30">30</button></span></div>
     <div class="row"><label for="secRange">Seconds per question <b id="secVal">24</b></label><input id="secRange" type="range" min="10" max="30" step="1"></div>
     <div class="row"><label for="revRange">Reveal hold <b id="revVal">8</b> s <small class="note">(+2 s with a Did you know?)</small></label><input id="revRange" type="range" min="3" max="10" step="1" value="8" data-testid="reveal-hold"></div>
+    <div class="row"><label for="pixWinTog">Pixelated Winner Reveal</label><input id="pixWinTog" type="checkbox" data-testid="pixel-winner" style="width:26px;height:26px"></div>
+    <div class="row"><label for="buzzTieTog">Fingers on Buzzers Tie-Breaker</label><input id="buzzTieTog" type="checkbox" data-testid="buzzer-tie" style="width:26px;height:26px"></div>
     <div class="row"><label for="speedTog">Speed bonus</label><input id="speedTog" type="checkbox" style="width:26px;height:26px"></div>
     <div class="row"><label>House players</label><button class="btn small" id="hpAdd10">+10</button><button class="btn small" id="hpFill">Fill to 30</button><button class="btn small" id="hpClear">Clear house</button></div>
     <div class="row"><button class="btn amber" id="hpTie">⚡ Test Tie-Breaker</button></div>
+    <div class="row deckrow"><label>Question deck</label><span class="seg" id="deckSeg" data-testid="deck-mode"><button type="button" data-deck="weekly_set">📅 This Week's Set</button><button type="button" data-deck="fresh_venue">🔀 Fresh Venue Deck</button></span><button class="btn small" id="hpFreshStir" type="button" data-testid="fresh-stir">🔀 Fresh Stir</button></div>
     <div class="row"><label>Asked questions <b id="askedN">0</b> / <b id="bankN">30</b></label><button class="btn small" id="hpResetAsked">↺ Reset asked questions</button></div>
   </div>
     <div class="pubowner" id="tvPubOwner" data-testid="pub-owner">

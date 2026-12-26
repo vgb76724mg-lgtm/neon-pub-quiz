@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Neon Pub Quiz — Play</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/neon.css"><link rel="stylesheet" href="/css/play.css"><link rel="stylesheet" href="/css/bandit.css"><link rel="stylesheet" href="/css/pubbots.css"><link rel="stylesheet" href="/css/winlights.css?v=fg2"><link rel="stylesheet" href="/css/studio.css?v=fg9"><link rel="stylesheet" href="/css/qaFx.css?v=fg6">
-<link rel="stylesheet" href="/css/qaFx.css?v=fg6"><link rel="stylesheet" href="/css/paceClarity.css?v=pc1"><link rel="stylesheet" href="/css/hudOverhaul.css?v=hud3"></head>
+<link rel="stylesheet" href="/css/qaFx.css?v=fg6"><link rel="stylesheet" href="/css/paceClarity.css?v=pc1"><link rel="stylesheet" href="/css/hudOverhaul.css?v=hud3"><link rel="stylesheet" href="/css/finale.css?v=fin1"><link rel="stylesheet" href="/css/landlordAddons.css?v=ll1"></head>
 <body class="phone"><label id="hapLbl" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:.01;overflow:hidden;pointer-events:none"><input id="hapSw" type="checkbox" switch tabindex="-1"></label>
 <header class="topbar">
   <div class="brand neon-mag">NEON<br>PUB QUIZ</div>
@@ -25,6 +25,13 @@
     <div id="nameHint" class="note hidden"></div>
     <div class="lbl">Pick your look</div>
     <div id="avatarPick" class="avpick"></div>
+    <div class="selfiebox" id="selfieJoinBox">
+      <span class="selfiePrev hidden"></span>
+      <button type="button" class="btn small selfieAdd">📸 Add quick selfie (optional)</button>
+      <button type="button" class="btn small selfieClear hidden">✖ Clear selfie</button>
+      <input type="file" class="selfieFile hidden" accept="image/*" capture="user" aria-label="Add quick selfie (optional)">
+      <span class="selfieMsg"></span>
+    </div>
     <div id="roomRow">
       <label class="lbl" for="codeIn">Room code (shown on the TV)</label>
       <input id="codeIn" type="text" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase;letter-spacing:8px;text-align:center">
@@ -41,6 +48,7 @@
   <!-- LOBBY WAIT -->
   <section id="wait" class="pscreen center hidden">
     <div id="waitVenue" class="waitvenue hidden"></div>
+    <div id="waitDeck" class="deck-badge" data-testid="deck-badge">🔀 Fresh Venue Deck</div>
     <div id="waitAv"></div>
     <h1 class="neon-cyan ptitle" id="waitName"></h1>
     <p class="big">You're in! 🎉</p>
@@ -92,6 +100,15 @@
     <div class="timerwrap" id="tTimer"><div class="timenum neon-cyan" id="tSecs"></div><div class="bar"><i id="tBar"></i></div></div>
   </section>
 
+  <!-- FINALE: pixelated winner reveal -->
+  <section id="pf" class="pscreen finale hidden" aria-live="polite">
+    <div class="fin-confetti hidden" id="pfConfetti"></div>
+    <div class="fin-kicker" id="pfKicker">❓ BONUS PICTURE ROUND — WHAT'S THIS?!</div>
+    <div class="fin-frame"><canvas id="pfCanvas" width="480" height="480"></canvas></div>
+    <div class="fin-caption" id="pfCaption">❓ WHAT'S THIS?!</div>
+    <div class="fin-win hidden" id="pfWin"><div class="fw-title">🥇 WINNER!!</div><div class="fw-name" id="pfName"></div><div class="fw-score" id="pfScore"></div></div>
+  </section>
+
   <!-- WINNER -->
   <section id="pw" class="pscreen hidden">
     <div class="center win-h neon-amber">🏆 WINNER 🏆</div>
@@ -106,7 +123,14 @@
   <h2 class="neon-cyan">Settings</h2>
   <div class="row"><label for="volMaster">Sound volume</label><input id="volMaster" type="range" min="0" max="100"></div>
   <div class="row"><label for="volTick">Tick volume</label><input id="volTick" type="range" min="0" max="100"></div>
-  <div class="row"><label for="reduceMotion">Reduce motion</label><input id="reduceMotion" type="checkbox" style="width:28px;height:28px"></div>
+    <div class="row"><label for="reduceMotion">Reduce motion</label><input id="reduceMotion" type="checkbox" style="width:28px;height:28px"></div>
+  <div class="selfiebox" id="selfieSettingsBox">
+    <span class="selfiePrev hidden"></span>
+    <button type="button" class="btn small selfieAdd">📸 Add quick selfie (optional)</button>
+    <button type="button" class="btn small selfieClear hidden">✖ Clear selfie</button>
+    <input type="file" class="selfieFile hidden" accept="image/*" capture="user" aria-label="Add quick selfie (optional)">
+    <span class="selfieMsg"></span>
+  </div>
   <div class="row"><label>Screen fit</label><span class="seg"><button data-fit="compact">Compact</button><button data-fit="normal">Normal</button><button data-fit="large">Large</button></span></div>
   <div id="hostTools" class="hidden">
     <hr style="border-color:rgba(255,255,255,.15)">
@@ -116,9 +140,12 @@
     <div id="hOwner" class="hidden">
       <div class="row"><label>Questions</label><span class="seg"><button data-hqc="10">10</button><button data-hqc="20">20</button><button data-hqc="30">30</button></span></div>
       <div class="row"><label for="hSecs">Seconds <b id="hSecsV">24</b></label><input id="hSecs" type="range" min="10" max="30"></div>
+      <div class="row"><label for="hPixWin">Pixelated Winner Reveal</label><input id="hPixWin" type="checkbox" data-testid="pixel-winner" style="width:26px;height:26px"></div>
+      <div class="row"><label for="hBuzzTie">Fingers on Buzzers Tie-Breaker</label><input id="hBuzzTie" type="checkbox" data-testid="buzzer-tie" style="width:26px;height:26px"></div>
       <div class="row"><label for="hRev">Reveal hold <b id="hRevV">8</b> s</label><input id="hRev" type="range" min="3" max="10" step="1" value="6" data-testid="reveal-hold"></div>
       <div class="row"><button class="btn small" id="hAdd">+10 house players</button><button class="btn small" id="hFill">Fill to 30</button></div>
       <div class="row"><button class="btn small amber" id="hTie">⚡ Test Tie-Breaker</button></div>
+      <div class="row deckrow"><label>Question deck</label><span class="seg" id="hDeckSeg" data-testid="deck-mode"><button type="button" data-hdeck="weekly_set">📅 This Week's Set</button><button type="button" data-hdeck="fresh_venue">🔀 Fresh Venue Deck</button></span><button class="btn small" id="hFreshStir" type="button" data-testid="fresh-stir">🔀 Fresh Stir</button></div>
       <div class="row"><label>Asked <b id="hAskedN">0</b>/<b id="hBankN">30</b></label><button class="btn small" id="hResetAsked">↺ Reset asked questions</button></div>
     </div>
     <div class="pubowner" id="playPubOwner" data-testid="pub-owner">

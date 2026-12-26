@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="buzzer-ico" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="bzDome" cx="38%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#ff9aa6"/><stop offset=".28" stop-color="#ff3b52"/><stop offset=".7" stop-color="#d3122f"/><stop offset="1" stop-color="#7a0618"/>
+    </radialGradient>
+    <linearGradient id="bzChrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f7fb"/><stop offset=".35" stop-color="#aeb8c6"/><stop offset=".6" stop-color="#5d6675"/><stop offset="1" stop-color="#232833"/>
+    </linearGradient>
+    <linearGradient id="bzRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6b7382"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".55" stop-color="#9aa3b1"/><stop offset=".8" stop-color="#e9edf3"/><stop offset="1" stop-color="#4d5563"/>
+    </linearGradient>
+    <linearGradient id="bzGlove" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f3f8"/><stop offset="1" stop-color="#c9cfdd"/>
+    </linearGradient>
+    <radialGradient id="bzGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff3fd1" stop-opacity=".55"/><stop offset="1" stop-color="#ff3fd1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="44" cy="60" rx="42" ry="32" fill="url(#bzGlow)"/>
+  <!-- chrome base -->
+  <ellipse cx="42" cy="80" rx="36" ry="9" fill="#0d0f14"/>
+  <path d="M6 66 L6 79 Q6 88 42 88 Q78 88 78 79 L78 66 Z" fill="url(#bzChrome)" stroke="#15181f" stroke-width="1.6"/>
+  <ellipse cx="42" cy="66" rx="36" ry="9.5" fill="url(#bzRim)" stroke="#15181f" stroke-width="1.6"/>
+  <ellipse cx="42" cy="66" rx="30" ry="7" fill="#2a2f3a"/>
+  <!-- glossy red dome -->
+  <path d="M13 64 C13 40 25 30 42 30 C59 30 71 40 71 64 C71 69 58 72 42 72 C26 72 13 69 13 64 Z" fill="url(#bzDome)" stroke="#4a0310" stroke-width="2"/>
+  <ellipse cx="30" cy="43" rx="10" ry="5" transform="rotate(-26 30 43)" fill="#ffffff" opacity=".6"/>
+  <path d="M18 60 C20 50 24 44 28 41" stroke="#ffb3bc" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".6"/>
+  <!-- neon impact sparks -->
+  <g stroke="#fff36b" stroke-width="3.2" stroke-linecap="round">
+    <path d="M12 30 L5 22"/><path d="M21 20 L18 10"/><path d="M33 15 L32 5"/>
+    <path d="M8 44 L1 44"/>
+  </g>
+  <g fill="#2df3ff"><path d="M26 7 l1.6 3.6 3.6 1.6 -3.6 1.6 -1.6 3.6 -1.6 -3.6 -3.6 -1.6 3.6 -1.6z"/></g>
+  <g fill="#ff5cf0"><path d="M12 15 l1.4 3.1 3.1 1.4 -3.1 1.4 -1.4 3.1 -1.4 -3.1 -3.1 -1.4 3.1 -1.4z"/></g>
+  <g stroke="#fff36b" stroke-width="2.6" stroke-linecap="round"><path d="M36 50 L31 55"/><path d="M52 51 L56 57"/></g>
+  <!-- cartoon white-gloved hand slamming down: bold ink outline -->
+  <g stroke="#14121c" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="url(#bzGlove)">
+    <!-- cuff -->
+    <path d="M66 -2 L92 -2 L94 12 Q80 17 64 13 Z"/>
+    <!-- back of hand / wrist -->
+    <path d="M65 11 Q80 15 93 10 L95 24 Q95 36 86 40 L70 42 Q60 42 58 33 L60 20 Z"/>
+    <!-- curled fingers on the outer side -->
+    <path d="M84 22 Q95 21 95 29 Q95 36 85 36 Z"/>
+    <path d="M82 34 Q93 34 91 41 Q89 46 80 44 Z"/>
+    <!-- thumb folded across the front -->
+    <path d="M62 30 Q72 26 82 31 Q84 37 76 39 Q66 40 61 36 Z"/>
+    <!-- chunky index finger pointing straight down, pressing the dome -->
+    <path d="M60 24 L52 44 Q49 51 42 48 Q36 45 39 38 L47 20 Q50 14 56 17 Q62 19 60 24 Z"/>
+  </g>
+  <!-- glove seam lines -->
+  <g stroke="#9aa2b5" stroke-width="1.4" stroke-linecap="round" fill="none">
+    <path d="M67 6 Q79 9 91 5"/>
+    <path d="M86 29 L93 28"/><path d="M84 40 L90 39"/>
+    <path d="M50 24 L44 38"/>
+  </g>
+  <!-- cuff band highlight -->
+  <path d="M66 1 L91 1" stroke="#ff3fd1" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+</svg>

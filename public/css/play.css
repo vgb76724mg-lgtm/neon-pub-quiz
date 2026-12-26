@@ -242,3 +242,20 @@ body.reduce .nudge-glow { animation: none; box-shadow: 0 0 0 4px #ffc23d, 0 0 18
 .picstage.revealpic img.punimg { max-height: min(28dvh, 230px); }
 @media (max-height: 700px) { .picstage img.punimg { max-height: min(32dvh, 220px); } }
 @media (orientation: landscape) and (max-height: 520px) { .picstage img.punimg { max-height: min(46dvh, 200px); } }
+
+/* Per-venue weekly question deck badge (JS47) */
+.deck-badge { align-self: center; flex: none; max-width: 100%; box-sizing: border-box; padding: 4px 12px; border-radius: 999px; border: 2px solid rgba(0,240,255,.55); background: rgba(0,240,255,.08); color: #b8fbff; font-weight: 800; font-size: 13px; line-height: 1.2; white-space: nowrap; }
+.deck-badge[data-mode="weekly_set"] { border-color: rgba(255,194,61,.7); background: rgba(255,194,61,.1); color: #ffd98a; }
+.deck-badge.hidden { display: none; }
+.deckrow { flex-wrap: wrap; gap: 6px; }
+
+/* Phone buzzer: glowing red pub-quiz dome buzzer with finger-press graphic (JS47) */
+.buzz { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; border-radius: 50%; border: 10px solid transparent; background: radial-gradient(circle at 42% 32%, #3a1020, #1a0710 70%, #0b0408) padding-box, linear-gradient(160deg, #ffffff, #8d97a6 40%, #3a4150 70%, #dfe4ea) border-box; box-shadow: 0 0 22px #ffd23f, 0 0 70px rgba(255,50,80,.85), inset 0 -10px 24px rgba(0,0,0,.6); }
+.buzz .buzz-art { width: 74%; height: auto; margin-top: -2%; filter: drop-shadow(0 0 10px rgba(255,70,100,.9)); pointer-events: none; }
+.buzz .buzz-label { display: block; font-size: .62em; line-height: .95; margin-top: -4%; pointer-events: none; text-shadow: 0 0 10px #fff, 0 2px 0 #5a0820; }
+.buzz.armed .buzz-art { filter: saturate(.6) brightness(.85); }
+
+/* Phone buzzer sizing fix: keep the dome + gloved hand inside the screen, label visible (JS47) */
+.phone #pt.buzzerMode .buzz, .phone #pt .buzz { flex: none; width: min(78vw, 320px); height: min(78vw, 320px); max-height: 46vh; max-width: 46vh; aspect-ratio: 1; overflow: visible; position: relative; }
+.phone #pt .buzz .buzz-art { width: 78%; height: 78%; margin: 0; }
+.phone #pt .buzz .buzz-label { position: absolute; left: 0; right: 0; bottom: 7%; font-size: 30px; margin: 0; text-align: center; }

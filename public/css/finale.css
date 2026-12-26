@@ -1,0 +1,67 @@
+/* Neon Pub Quiz — finale modes: selfie controls, pixelated winner reveal, fingers-on-buzzers tie-breaker. Credit: JS47 */
+.selfiebox { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+.selfiebox .selfieAdd { font-size: 14px; padding: 8px 12px; min-height: 40px; }
+.selfiebox .selfieClear { font-size: 13px; padding: 8px 10px; min-height: 40px; }
+.selfiePrev { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid #ffd23f; flex: 0 0 auto; }
+.selfiePrev img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.selfieMsg { font-size: 12px; color: #ffb3c7; }
+
+/* ---- pixelated winner reveal ---- */
+.finale { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.fin-kicker { font-weight: 900; letter-spacing: .04em; color: #ffd23f; text-shadow: 0 0 14px rgba(255,210,63,.6); }
+.fin-frame { position: relative; border-radius: 18px; padding: 8px; background: #07041a; border: 4px solid #ff3fd1; box-shadow: 0 0 26px rgba(255,63,209,.55), 0 0 60px rgba(45,243,255,.25); }
+.fin-frame canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; border-radius: 10px; }
+.fin-caption { font-weight: 900; color: #fff; }
+.fin-win { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.fin-win .fw-title { font-weight: 900; color: #ffd23f; text-shadow: 0 0 18px #ffb300, 0 0 40px rgba(255,179,0,.6); line-height: 1; }
+.fin-win .fw-name { font-weight: 900; color: #ff7be0; }
+.fin-win .fw-score { font-weight: 800; color: #9ff9ff; }
+.finale.revealed .fin-frame { border-color: #ffd23f; box-shadow: 0 0 30px #ffd23f, 0 0 90px rgba(255,179,0,.7); }
+body:not(.reduce) .finale.revealed .fin-frame { animation: finpop .6s ease-out; }
+@keyframes finpop { 0% { transform: scale(.85); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.fin-confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.fin-confetti i { position: absolute; top: -20px; width: 10px; height: 16px; opacity: .9; animation: finfall 2.6s linear infinite; }
+@keyframes finfall { to { transform: translateY(760px) rotate(540deg); } }
+body.reduce .fin-confetti { display: none; }
+
+.tv .finale { height: 100%; position: relative; }
+.tv .fin-kicker { font-size: 46px; }
+.tv .fin-frame { width: 380px; height: 380px; }
+.tv .fin-caption { font-size: 40px; min-height: 48px; }
+.tv .fin-win .fw-title { font-size: 84px; }
+.tv .fin-win .fw-name { font-size: 52px; }
+.tv .fin-win .fw-score { font-size: 30px; }
+.tv .finale.revealed { flex-direction: row; gap: 60px; }
+.tv .finale.revealed .fin-kicker, .tv .finale.revealed .fin-caption { display: none; }
+
+.phone .finale { min-height: calc(100dvh - 90px); position: relative; }
+.phone .fin-kicker { font-size: 21px; line-height: 1.15; max-width: 100%; padding: 0 10px; box-sizing: border-box; overflow-wrap: anywhere; }
+.phone .finale { width: 100%; box-sizing: border-box; padding: 0 6px; }
+.phone .fin-frame { width: min(72vw, 300px); height: min(72vw, 300px); }
+.phone .fin-caption { font-size: 24px; min-height: 30px; }
+.phone .fin-win .fw-title { font-size: 46px; }
+.phone .fin-win .fw-name { font-size: 32px; }
+.phone .fin-win .fw-score { font-size: 20px; }
+
+/* ---- fingers on buzzers ---- */
+.phone #pt.buzzerMode .buzz { width: min(84vw, 350px); min-height: 0; font-size: 54px; border-color: #ffd23f; }
+.phone #pt.buzzerMode .buzz.armed { filter: saturate(.55) brightness(.8); animation: none; }
+.phone #pt.buzzerMode .buzz.locked { filter: grayscale(.8) brightness(.6); animation: none; }
+.phone #pt.buzzerMode .buzz.live { box-shadow: 0 0 26px #ffd23f, 0 0 80px rgba(255,60,90,.95), inset 0 0 30px rgba(255,255,255,.3); }
+.phone .falsestart { font-weight: 900; font-size: 22px; color: #fff; background: #b3123a; border: 3px solid #ffd23f; border-radius: 14px; padding: 8px 12px; }
+body:not(.reduce) .phone .falsestart { animation: fshake .35s linear 2; }
+@keyframes fshake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.phone #pt.buzzerMode .tie-h { font-size: 26px; line-height: 1.1; }
+.phone #pt.buzzerMode .pqtext { font-size: 20px; }
+.buzzstage { font-weight: 900; }
+.tv .tiescreen.buzzerMode .tie-title { font-size: 58px; }
+.tv .tiescreen.buzzerMode .tie-sub { font-size: 30px; }
+.tv .buzzcall { font-size: 64px; font-weight: 900; color: #fff; padding: 6px 30px; border-radius: 22px; background: radial-gradient(circle at 40% 35%, #ff5a6e, #b3123a 75%); border: 5px solid #ffd23f; box-shadow: 0 0 30px #ffd23f, 0 0 70px rgba(255,60,90,.8); }
+.tv .buzzcall.armed { background: #1a1238; color: #ffd23f; box-shadow: 0 0 18px rgba(255,210,63,.5); }
+body:not(.reduce) .tv .buzzcall.live { animation: buzzpulse .6s ease-in-out infinite alternate; }
+.tv .buzzcall.hidden { display: none; }
+
+/* TV Fingers-on-Buzzers callout with dome buzzer + finger icon (JS47) */
+.tv .buzzcall { display: inline-flex; align-items: center; gap: 14px; }
+.tv .buzzcall .tv-buzzer-ico { width: 110px; height: 110px; margin: -14px 0; filter: drop-shadow(0 0 10px rgba(255,220,120,.8)); }
+.tv .buzzcall.armed .tv-buzzer-ico { filter: saturate(.7) brightness(.9); }

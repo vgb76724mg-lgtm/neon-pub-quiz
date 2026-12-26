@@ -510,3 +510,8 @@ body.tv .toast { pointer-events: none; }
 @media (min-width: 961px) and (min-height: 541px) {
   #question.punq > .tvans .ans.right::after { position: static; transform: none; margin-left: auto; flex: none; font-size: 18px; padding: 4px 10px; border-width: 2px; }
 }
+
+/* Per-venue weekly question deck badge (JS47) */
+.deck-badge { display: inline-block; align-self: center; margin: 6px 0 2px; padding: 4px 14px; border-radius: 999px; border: 2px solid rgba(0,240,255,.55); background: rgba(0,240,255,.08); color: #b8fbff; font-weight: 800; font-size: 18px; letter-spacing: 1px; white-space: nowrap; }
+.deck-badge[data-mode="weekly_set"] { border-color: rgba(255,194,61,.7); background: rgba(255,194,61,.1); color: #ffd98a; }
+.deckrow { flex-wrap: wrap; gap: 8px; }

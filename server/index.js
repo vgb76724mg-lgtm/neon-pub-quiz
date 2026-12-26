@@ -9,6 +9,7 @@ import { WebSocketServer } from "ws";
 import { qrSvgPath } from "../shared/qr.js";
 import { speedStatic, keepMediaCache } from "./speedStatic.js";
 import { createChampionStore } from "./champion.js";
+import { createVenueDeckStore, weeklySetSeed, seededRandom, DECK_MODES, DECK_MODE_LABEL, venueKey } from "./venueDeck.js";
 import {
   loadPack, loadGamePack, pickQuestions, withShuffledOptions, shuffle, normaliseChoice, rankPlayers, leadersTied,
   normaliseResponse, scoreQuestion, botResponse, qType, isChoiceType, CHOICE_TYPES, TYPE_LABEL,
@@ -30,6 +31,19 @@ export const REVEAL_HOLD_MIN = 3;
 export const REVEAL_HOLD_MAX = 10;
 export const REVEAL_NUGGET_EXTRA = 2;
 export const OWNER_PIN = process.env.QUIZ_OWNER_PIN || "4444";
+export const SELFIE_MAX_CHARS = 45 * 1024;
+// Finale timings (unscaled ms)
+export const WINNER_REVEAL_MS = 9500;      // ~6.5 s pixel sharpening + ~3 s "WINNER!!" hold, then the podium
+export const BUZZ_ARM_MS = 2500;           // "FINGERS ON BUZZERS..." before "BUZZ NOW!!"
+export const FALSE_START_LOCK_MS = 2500;   // early buzz locks that player out for this buzz attempt
+// Landlord post-quiz add-ons
+export const BONUS_POINTS = 100;            // Buzzer Bonus: fun points for the first correct buzz-in answer
+export const BONUS_COUNTS = [5, 10];
+export const BONUS_REVEAL_MS = 4500;
+export const BREAK_MINUTES = [5, 10, 15];
+export const BREAK_SPECIALS_DEFAULT = "Pint & crisp deals at the bar — ask the landlord!";
+export const BREAK_SPECIALS_MAX = 90;
+export const SPOTLIGHT_STYLES = ["original", "ink", "pop", "genius"];
 const PACK = loadGamePack();
 const ROUND_BY_ID = Object.fromEntries(PACK.rounds.map(r => [r.id, r]));
 
@@ -73,11 +87,15 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
 export function createQuizServer(opts = {}) {
   const timeScale = Number(opts.timeScale ?? process.env.QUIZ_TIME_SCALE ?? 1) || 1;
+  const breakScale = Number(opts.breakScale ?? 1) || 1; // tests only: shrink Refreshment Break countdowns
   const app = express();
   const rooms = new Map();
   // WANTED: PUB CHAMPION weekly board + Stage Lighting (persisted to JSON unless disabled, e.g. in tests).
   const champFile = opts.championFile !== undefined ? opts.championFile : (process.env.QUIZ_CHAMPION_FILE || (process.env.NODE_TEST_CONTEXT ? null : path.join(ROOT, "data", "pub_champion.json")));
   const champions = createChampionStore({ file: champFile });
+  // Per-venue weekly question deck (persisted to data/venue_decks.json unless disabled, e.g. in tests).
+  const deckFile = opts.venueDeckFile !== undefined ? opts.venueDeckFile : (process.env.QUIZ_VENUE_DECK_FILE || (process.env.NODE_TEST_CONTEXT ? null : path.join(ROOT, "data", "venue_decks.json")));
+  const decks = createVenueDeckStore({ file: deckFile, now: opts.now });
   const broadcastAll = () => { for (const r of rooms.values()) broadcast(r); };
   app.use(speedStatic([path.join(ROOT, "public")]));
   app.use("/shared", express.static(path.join(ROOT, "shared")));
@@ -137,12 +155,16 @@ export function createQuizServer(opts = {}) {
   function makeRoom() {
     const room = {
       code: newCode(), hosts: new Set(), players: new Map(), createdAt: Date.now(),
-      settings: { questionCount: 20, seconds: 24, speedBonus: true, botsAnswer: true, revealSeconds: REVEAL_HOLD_DEFAULT, ...BONUS_DEFAULTS },
+      settings: { questionCount: 20, seconds: 24, speedBonus: true, botsAnswer: true, revealSeconds: REVEAL_HOLD_DEFAULT, pixelatedWinnerReveal: true, buzzerTieBreaker: true, ...BONUS_DEFAULTS },
       phase: "lobby", questions: [], qIndex: -1, timer: null, botTimers: [],
       phaseEndsAt: 0, phaseStartedAt: 0, paused: false, pausedLeft: 0, tick: 0,
       tie: null, winner: null, lastResult: null, solo: false, gameNo: 0,
       usedQuestionIds: new Set(), recycledLast: false,
       venueName: "",
+      // Landlord post-quiz add-ons (room memory only)
+      brk: null, breakSpecials: BREAK_SPECIALS_DEFAULT, breakTimer: null,
+      spotlight: null, spotlightSeq: 0,
+      finalTieWinner: null, bonusRuns: 0,
       // 1-tap Pub Room House Bots (owner dials behind PIN 4444)
       pub: cleanPubSettings({}), pubBag: makePubBag(), pubBanter: [], pubBanterSeq: 0,
     };
@@ -166,10 +188,13 @@ export function createQuizServer(opts = {}) {
     const t = String(n || "").replace(/[<>]/g, "").trim().slice(0, 16);
     return !t || /^you$/i.test(t) ? "" : t;
   }
+  // Quick selfie (optional): data:image JPEG/PNG/WebP only, whole data URL capped at 45 KB. Kept in room memory only, never written to disk.
   function cleanSelfie(s) {
     if (typeof s !== "string") return null;
-    if (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s)) return null;
-    return s.length <= 24000 ? s : null;
+    if (s.length > SELFIE_MAX_CHARS) return null;
+    const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(s);
+    if (!m || m[2].length < 16) return null;
+    return s;
   }
   function cleanAvatar(a) {
     const s = String(a || "");
@@ -199,14 +224,15 @@ export function createQuizServer(opts = {}) {
     const ranked = rankPlayers([...room.players.values()].map(p => ({ pid: p.pid, score: p.score, correct: p.correct, totalMs: p.totalMs, joinedAt: p.joinedAt })));
     return ranked.map(r => ({ ...publicPlayer(room.players.get(r.pid)), rank: r.rank }));
   }
+  function isTiePhase(room) { return room.phase === "tiebreak" || room.phase === "tiebreakReveal" || room.phase === "bonus" || room.phase === "bonusReveal"; }
   function currentQ(room) {
-    if (room.phase === "tiebreak" || room.phase === "tiebreakReveal") return room.tie && room.tie.question;
+    if (isTiePhase(room)) return room.tie && room.tie.question;
     return room.questions[room.qIndex] || null;
   }
   function publicState(room) {
     const q = currentQ(room);
-    const inQ = room.phase === "question" || room.phase === "tiebreak";
-    const reveal = room.phase === "reveal" || room.phase === "tiebreakReveal";
+    const inQ = room.phase === "question" || room.phase === "tiebreak" || room.phase === "bonus";
+    const reveal = room.phase === "reveal" || room.phase === "tiebreakReveal" || room.phase === "bonusReveal";
     const st = {
       t: "state", code: room.code, phase: room.phase, solo: room.solo, paused: room.paused,
       venueName: room.venueName || "",
@@ -224,15 +250,17 @@ export function createQuizServer(opts = {}) {
       }),
       rounds: PACK.rounds,
       usedQuestionIds: [...room.usedQuestionIds], askedCount: room.usedQuestionIds.size, bankSize: PACK.questions.length, recycledLast: room.recycledLast,
+      deck: decks.snapshot(room.venueName),
     };
     if (q && (inQ || reveal || room.phase === "tiebreakWait")) {
-      const isTie = room.phase.startsWith("tiebreak");
+      const isTie = isTiePhase(room);
+      const isBonus = room.phase === "bonus" || room.phase === "bonusReveal";
       const type = isTie ? "mcq" : qType(q);
       st.q = {
         index: isTie ? room.tie.round : room.qIndex, total: room.questions.length,
         number: isTie ? null : room.qIndex + 1,
-        roundName: isTie ? "Quick-Fire Tie-Breaker" : q.roundName, topic: isTie ? "Tie-breaker" : q.topic, round: q.round,
-        type, typeLabel: isTie ? "Quick-Fire Tie-Breaker" : TYPE_LABEL[type],
+        roundName: isBonus ? "Buzzer Bonus" : isTie ? "Quick-Fire Tie-Breaker" : q.roundName, topic: isBonus ? "Bonus" : isTie ? "Tie-breaker" : q.topic, round: q.round,
+        type, typeLabel: isBonus ? "⚡ Buzzer Bonus" : isTie ? "Quick-Fire Tie-Breaker" : TYPE_LABEL[type],
         text: q.q, seconds: isTie ? room.tie.answerSeconds : room.settings.seconds,
         answered: isTie ? 0 : [...room.players.values()].filter(p => p.answer && p.answer.q === room.qIndex && p.answer.locked).length,
         responded: isTie ? 0 : [...room.players.values()].filter(p => p.answer && p.answer.q === room.qIndex && hasResponse(q, p.answer)).length,
@@ -265,17 +293,40 @@ export function createQuizServer(opts = {}) {
         if (!isTie && type === "put_in_order") st.q.correctItems = [0, 1, 2, 3].map(k => q.items[q.itemKeys.indexOf(k)]);
       }
     }
-    if (room.phase === "reveal" || room.phase === "leaderboard" || room.phase === "finished" || room.phase.startsWith("tiebreak")) st.board = board(room);
+    if (room.phase === "reveal" || room.phase === "leaderboard" || room.phase === "finished" || isTiePhase(room)) st.board = board(room);
     if (room.phase === "reveal") st.results = room.lastResult;
     if (room.pub.banter && room.pubBanter.length && ["reveal", "tiebreakReveal", "finished"].includes(room.phase)) st.pubBanter = room.pubBanter;
-    if (room.tie && room.phase.startsWith("tiebreak")) {
+    if (room.tie && isTiePhase(room)) {
+      const now = Date.now();
       st.tie = {
         round: room.tie.round, contenders: room.tie.contenders.map(pid => publicPlayer(room.players.get(pid))).filter(Boolean),
         buzzedPid: room.tie.buzzedPid, buzzedName: room.tie.buzzedPid && room.players.get(room.tie.buzzedPid) ? room.players.get(room.tie.buzzedPid).name : null,
         stage: room.tie.stage, history: room.tie.history, forced: room.tie.forced, out: room.tie.out.map(pid => room.players.get(pid)?.name).filter(Boolean),
+        mode: room.tie.mode || "classic",
+        buzzOpensAt: room.tie.mode === "buzzer" ? room.tie.buzzOpensAt || 0 : 0,
+        armed: room.tie.mode === "buzzer" && room.tie.stage === "armed",
+        falseStartNames: room.tie.mode === "buzzer" ? Object.entries(room.tie.falseStarts || {}).filter(([, until]) => until > now).map(([pid]) => room.players.get(pid)?.name).filter(Boolean) : [],
+        falseStartSeq: room.tie.falseStartSeq || 0,
+        lastFalseStartName: room.tie.lastFalseStartName || null,
+        passed: !!room.tie.passed,
+        aliveCount: room.tie.contenders.filter(pid => !room.tie.out.includes(pid)).length,
+        bonus: !!room.tie.bonus,
+        bonusTotal: room.tie.bonus ? room.tie.bonusTotal : 0,
+        bonusIndex: room.tie.bonus ? room.tie.round : 0,
+        bonusPoints: room.tie.bonus ? BONUS_POINTS : 0,
+        bonusScored: room.tie.bonus ? room.tie.bonusScored || [] : [],
       };
     }
+    if (room.phase === "winner_reveal" && room.revealWinner) {
+      st.revealWinner = room.revealWinner;
+      st.board = board(room);
+    }
     if (room.phase === "finished" && room.winner) st.winner = Object.assign({}, room.winner, { bonusAward: bonusAwardFor(room) });
+    // Landlord post-quiz add-ons
+    st.brk = room.brk ? { minutes: room.brk.minutes, endsAt: room.brk.endsAt, startedAt: room.brk.startedAt } : null;
+    st.breakSpecials = room.breakSpecials;
+    st.spotlight = room.spotlight;
+    st.bonusRuns = room.bonusRuns || 0;
     st.gameNo = room.gameNo;
     return st;
   }
@@ -291,10 +342,13 @@ export function createQuizServer(opts = {}) {
     };
     if (ans && (room.phase === "reveal" || room.phase === "leaderboard" || room.phase === "finished")) y.last = { choice: Number.isInteger(ans.choice) ? ans.choice : null, value: ans.value, correct: ans.correct, points: ans.points, speed: ans.speed, streakBonus: ans.streakBonus, dist: ans.dist, diff: ans.diff, hits: ans.hits, closest: ans.closest, exact: ans.exact };
     if (!ans && room.phase === "reveal") y.last = { choice: null, correct: false, points: 0 };
-    if (room.tie) {
+    if (room.tie && isTiePhase(room)) {
       y.tieEligible = room.tie.contenders.includes(p.pid) && !room.tie.out.includes(p.pid);
       y.tieBuzzed = room.tie.buzzedPid === p.pid;
       y.tieChoice = room.tie.answers[p.pid] ?? null;
+      const fs = room.tie.falseStarts && room.tie.falseStarts[p.pid];
+      y.tieFalseStart = !!(room.tie.mode === "buzzer" && fs && fs > Date.now() && room.phase === "tiebreak" && !room.tie.buzzedPid);
+      y.tieOut = room.tie.out.includes(p.pid);
     }
     return y;
   }
@@ -387,11 +441,24 @@ export function createQuizServer(opts = {}) {
     clearTimers(room);
     if (QUESTION_COUNTS.includes(Number(count))) room.settings.questionCount = Number(count);
     room.gameNo++;
-    const picked = pickQuestions(PACK, room.settings.questionCount, Math.random, [...room.usedQuestionIds]);
+    const mode = decks.mode(room.venueName);
+    let picked;
+    if (mode === "weekly_set") {
+      // Same fixed set + order for every game this ISO week with this question count.
+      const rnd = seededRandom(weeklySetSeed(decks.week(), room.settings.questionCount));
+      picked = pickQuestions(PACK, room.settings.questionCount, rnd, []);
+      room.usedQuestionIds = new Set(picked.map(q => q.id));
+    } else {
+      // Fresh Venue Deck: the venue's own used list for this week (shared across its rooms and nights).
+      const venueUsed = decks.used(room.venueName);
+      picked = pickQuestions(PACK, room.settings.questionCount, Math.random, venueUsed);
+      decks.setUsed(room.venueName, picked.freshUsed);
+      room.usedQuestionIds = new Set(picked.freshUsed);
+    }
     room.questions = picked;
     room.recycledLast = !!picked.recycled;
-    room.usedQuestionIds = new Set(picked.freshUsed);
-    room.qIndex = -1; room.tie = null; room.winner = null; room.paused = false; room.lastResult = null;
+    room.qIndex = -1; room.tie = null; room.winner = null; room.revealWinner = null; room.paused = false; room.lastResult = null;
+    clearAddons(room);
     resetScores(room);
     nextQuestion(room);
     return true;
@@ -518,14 +585,30 @@ export function createQuizServer(opts = {}) {
     clearTimers(room);
     const tied = leadersTied([...room.players.values()]);
     if (tied.length >= 2) return startTiebreak(room, tied.map(p => p.pid), false);
+    if (room.settings.pixelatedWinnerReveal && room.players.size >= 1) return startWinnerReveal(room, null);
     finish(room, null);
+  }
+
+  /** Clear winner: build the final board, then show the pixelated "WHAT'S THIS?!" fake-out before the podium. */
+  function startWinnerReveal(room, tieWinnerPid) {
+    clearTimers(room);
+    room.paused = false;
+    computeFinal(room, tieWinnerPid);
+    if (!room.winner) return finish(room, tieWinnerPid, true);
+    const w = room.winner;
+    room.revealWinner = { pid: w.pid, name: w.name, avatar: w.avatar, selfie: w.selfie || null, score: w.score, isHouse: w.isHouse, byTiebreak: w.byTiebreak, sharpenMs: 6500, totalMs: WINNER_REVEAL_MS };
+    room.pendingTieWinner = tieWinnerPid || null;
+    room.phase = "winner_reveal";
+    schedule(room, WINNER_REVEAL_MS, () => finish(room, room.pendingTieWinner, true));
+    broadcast(room);
   }
 
   function startTiebreak(room, pids, forced) {
     clearTimers(room);
     room.paused = false;
     const bag = shuffle(PACK.tiebreakers);
-    room.tie = { contenders: pids.slice(), out: [], round: 0, buzzedPid: null, question: null, bag, history: [], answers: {}, forced, answerSeconds: 12, buzzSeconds: 15 };
+    const buzzer = room.settings.buzzerTieBreaker !== false;
+    room.tie = { contenders: pids.slice(), out: [], round: 0, buzzedPid: null, question: null, bag, history: [], answers: {}, forced, answerSeconds: buzzer ? 8 : 12, buzzSeconds: 15, mode: buzzer ? "buzzer" : "classic", falseStarts: {}, falseStartSeq: 0, lastFalseStartName: null, passed: false };
     tiebreakBuzz(room);
   }
 
@@ -542,22 +625,32 @@ export function createQuizServer(opts = {}) {
     clearTimers(room);
     const tie = room.tie;
     tie.round++;
-    tie.buzzedPid = null; tie.answers = {};
+    tie.buzzedPid = null; tie.answers = {}; tie.falseStarts = {}; tie.passed = false;
     const src = tie.bag[(tie.round - 1) % tie.bag.length];
     tie.question = withShuffledOptions(src, ROUND_BY_ID[src.round] || { name: "Tie-breaker", topic: "Tie-breaker" });
     room.phase = "tiebreak";
-    tie.stage = "buzz";
-    schedule(room, tie.buzzSeconds * 1000, () => {
+    const arm = tie.mode === "buzzer" ? BUZZ_ARM_MS : 0;
+    tie.stage = arm ? "armed" : "buzz";
+    tie.buzzOpensAt = Date.now() + arm * timeScale;
+    if (arm) {
+      const t = setTimeout(() => {
+        if (room.phase !== "tiebreak" || tie.stage !== "armed" || room.paused) return;
+        tie.stage = "buzz";
+        broadcast(room);
+      }, arm * timeScale);
+      room.botTimers.push(t);
+    }
+    schedule(room, arm + tie.buzzSeconds * 1000, () => {
       // Nobody buzzed: the contender who answered fastest across the quiz gets first shot.
       if (room.phase !== "tiebreak" || tie.buzzedPid) return;
       const alive = tie.contenders.filter(pid => !tie.out.includes(pid));
       const pick = alive.map(pid => room.players.get(pid)).sort((a, b) => a.totalMs - b.totalMs)[0];
-      if (pick) onBuzz(room, pick);
+      if (pick) { if (tie.falseStarts) delete tie.falseStarts[pick.pid]; onBuzz(room, pick); }
     });
     for (const pid of tie.contenders.filter(x => !tie.out.includes(x))) {
       const b = room.players.get(pid);
       if (!b || !b.isHouse) continue;
-      const t = setTimeout(() => { if (room.phase === "tiebreak" && !tie.buzzedPid && !room.paused) onBuzz(room, b); }, (900 + Math.random() * 3500) * timeScale);
+      const t = setTimeout(() => { if (room.phase === "tiebreak" && !tie.buzzedPid && !room.paused) onBuzz(room, b); }, (arm + 900 + Math.random() * 3500) * timeScale);
       room.botTimers.push(t);
     }
     broadcast(room);
@@ -567,6 +660,20 @@ export function createQuizServer(opts = {}) {
     const tie = room.tie;
     if (room.phase !== "tiebreak" || room.paused || !tie || tie.buzzedPid) return false;
     if (!tie.contenders.includes(p.pid) || tie.out.includes(p.pid)) return false;
+    if (tie.mode === "buzzer") {
+      if (tie.stage === "armed" && Date.now() < tie.buzzOpensAt) {
+        // FALSE START: jumped the gun before "BUZZ NOW!!" — locked out for this buzz attempt.
+        tie.falseStarts[p.pid] = Date.now() + FALSE_START_LOCK_MS * timeScale;
+        tie.falseStartSeq = (tie.falseStartSeq || 0) + 1;
+        tie.lastFalseStartName = p.name;
+        broadcast(room);
+        const t = setTimeout(() => { if (room.phase === "tiebreak" && !tie.buzzedPid) broadcast(room); }, FALSE_START_LOCK_MS * timeScale + 30);
+        room.botTimers.push(t);
+        return false;
+      }
+      if (tie.falseStarts[p.pid] && tie.falseStarts[p.pid] > Date.now()) return false;
+      tie.stage = "answer";
+    }
     tie.buzzedPid = p.pid;
     tie.stage = "answer";
     tie.buzzedAt = Date.now();
@@ -598,7 +705,7 @@ export function createQuizServer(opts = {}) {
     room.phase = "tiebreakReveal";
     tie.lastCorrect = correct;
     if (correct) { p.score += SCORE.tiebreakWin; tie.winnerPid = p.pid; }
-    else tie.out.push(p.pid);
+    else { tie.out.push(p.pid); tie.passed = true; }
     schedule(room, 5000, () => afterTieReveal(room));
     broadcast(room);
     return true;
@@ -607,20 +714,19 @@ export function createQuizServer(opts = {}) {
   function afterTieReveal(room) {
     if (room.phase !== "tiebreakReveal") return;
     const tie = room.tie;
-    if (tie.winnerPid) return finish(room, tie.winnerPid);
+    const done = (pid) => (room.settings.pixelatedWinnerReveal ? startWinnerReveal(room, pid) : finish(room, pid));
+    if (tie.winnerPid) return done(tie.winnerPid);
     const alive = tie.contenders.filter(pid => !tie.out.includes(pid));
-    if (alive.length === 1) return finish(room, alive[0]);
+    if (alive.length === 1) return done(alive[0]);
     if (alive.length === 0) { tie.out = []; } // everyone missed: all contenders get another go
     if (tie.round >= 8) { // safety: decide on quiz stats
       const best = rankPlayers(alive.map(pid => room.players.get(pid)).map(p => ({ pid: p.pid, score: p.score, correct: p.correct, totalMs: p.totalMs, joinedAt: p.joinedAt })))[0];
-      return finish(room, best.pid);
+      return done(best.pid);
     }
     tiebreakBuzz(room);
   }
 
-  function finish(room, tieWinnerPid) {
-    clearTimers(room);
-    room.paused = false;
+  function computeFinal(room, tieWinnerPid) {
     let b = board(room);
     if (tieWinnerPid) {
       // Tie-break winner takes the top spot outright.
@@ -633,6 +739,14 @@ export function createQuizServer(opts = {}) {
       pid: top.pid, name: top.name, avatar: top.avatar, selfie: top.selfie, score: top.score, isHouse: top.isHouse,
       byTiebreak: !!tieWinnerPid, podium: b.slice(0, 3), board: b, tieHistory: room.tie ? room.tie.history : [],
     } : null;
+  }
+
+  function finish(room, tieWinnerPid, keepFinal = false) {
+    clearTimers(room);
+    room.paused = false;
+    if (!keepFinal || !room.winner) computeFinal(room, tieWinnerPid);
+    room.finalTieWinner = tieWinnerPid || null;
+    room.revealWinner = null;
     room.phase = "finished";
     // Weekly Pub Champion board: TV-room games with real phone players only.
     if (!room.solo && room.finalBoard && champions.recordGame(room.finalBoard)) { broadcastAll(); return; }
@@ -647,15 +761,208 @@ export function createQuizServer(opts = {}) {
     return computeBonusAward(b, room.settings, seed);
   }
 
+  // ---------- Landlord post-quiz add-ons ----------
+  function cleanSpecials(v) {
+    if (typeof v !== 'string') return BREAK_SPECIALS_DEFAULT;
+    const t = v.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029\u2060\uFEFF<>]/g, ' ').replace(/\s+/g, ' ').trim();
+    return Array.from(t).slice(0, BREAK_SPECIALS_MAX).join('').trim();
+  }
+  function clearAddons(room) {
+    clearTimeout(room.breakTimer); room.breakTimer = null;
+    room.brk = null; room.spotlight = null; room.finalTieWinner = null;
+  }
+  function startBreak(room, mins) {
+    clearTimeout(room.breakTimer);
+    const now = Date.now();
+    room.brk = { minutes: mins, startedAt: now, endsAt: now + mins * 60000 * breakScale };
+    room.breakTimer = setTimeout(() => { room.breakTimer = null; if (room.brk) { room.brk = null; broadcast(room); } }, mins * 60000 * breakScale + 20);
+    broadcast(room);
+  }
+  function endBreak(room, notify) {
+    clearTimeout(room.breakTimer); room.breakTimer = null;
+    const had = !!room.brk;
+    room.brk = null;
+    if (notify || had) broadcast(room);
+  }
+
+  function bonusPool(room) {
+    const mcq = PACK.questions.filter(q => qType(q) === 'mcq' && Array.isArray(q.options) && q.options.length === 4);
+    const fresh = mcq.filter(q => !room.usedQuestionIds.has(q.id));
+    const tb = PACK.tiebreakers.filter(q => Array.isArray(q.options) && q.options.length === 4);
+    return shuffle(fresh.length >= 10 ? fresh : mcq).concat(shuffle(tb));
+  }
+  function startBonus(room, n) {
+    clearTimers(room);
+    room.paused = false;
+    room.bonusRuns = (room.bonusRuns || 0) + 1;
+    room.tie = { bonus: true, bonusTotal: n, bonusScored: [], contenders: [...room.players.keys()], out: [], round: 0, buzzedPid: null, question: null, bag: bonusPool(room), history: [], answers: {}, forced: false, answerSeconds: 8, buzzSeconds: 12, mode: 'buzzer', falseStarts: {}, falseStartSeq: 0, lastFalseStartName: null, passed: false, reopen: false };
+    bonusQuestion(room);
+  }
+  function armBonus(room, arm) {
+    const tie = room.tie;
+    tie.stage = 'armed';
+    tie.buzzOpensAt = Date.now() + arm * timeScale;
+    const t = setTimeout(() => {
+      if (room.phase !== 'bonus' || tie.stage !== 'armed' || room.paused) return;
+      tie.stage = 'buzz';
+      broadcast(room);
+    }, arm * timeScale);
+    room.botTimers.push(t);
+    schedule(room, arm + tie.buzzSeconds * 1000, () => bonusTimeout(room));
+    for (const b of room.players.values()) {
+      if (!b.isHouse || tie.out.includes(b.pid)) continue;
+      const bt = setTimeout(() => { if (room.phase === 'bonus' && !tie.buzzedPid && !room.paused && !tie.out.includes(b.pid)) bonusBuzz(room, b); }, (arm + 1200 + Math.random() * 4000) * timeScale);
+      room.botTimers.push(bt);
+    }
+  }
+  function bonusQuestion(room) {
+    clearTimers(room);
+    const tie = room.tie;
+    tie.round++;
+    tie.out = []; tie.buzzedPid = null; tie.answers = {}; tie.falseStarts = {}; tie.passed = false; tie.lastCorrect = null; tie.reopen = false;
+    const src = tie.bag[(tie.round - 1) % tie.bag.length];
+    tie.question = withShuffledOptions(src, ROUND_BY_ID[src.round] || { name: 'Buzzer Bonus', topic: 'Bonus' });
+    if (src.id) room.usedQuestionIds.add(src.id);
+    room.phase = 'bonus';
+    armBonus(room, BUZZ_ARM_MS);
+    broadcast(room);
+  }
+  function bonusTimeout(room) {
+    const tie = room.tie;
+    if (room.phase !== 'bonus' || !tie) return;
+    if (tie.buzzedPid) { const b = room.players.get(tie.buzzedPid); if (b) bonusAnswer(room, b, -1); return; }
+    // Nobody buzzed: reveal the answer, no points, next bonus question.
+    clearTimers(room);
+    tie.history.push({ round: tie.round, pid: null, name: '', choice: -1, correct: false, answer: tie.question.answer, nobody: true });
+    tie.lastCorrect = false;
+    tie.reopen = false;
+    room.phase = 'bonusReveal';
+    schedule(room, BONUS_REVEAL_MS, () => afterBonusReveal(room));
+    broadcast(room);
+  }
+  function bonusSkip(room) {
+    const tie = room.tie;
+    if (room.phase !== 'bonus' || !tie) return;
+    if (tie.buzzedPid) { const b = room.players.get(tie.buzzedPid); if (b) return bonusAnswer(room, b, -1); }
+    bonusTimeout(room);
+  }
+  function bonusBuzz(room, p) {
+    const tie = room.tie;
+    if (room.phase !== 'bonus' || room.paused || !tie || tie.buzzedPid) return false;
+    if (tie.out.includes(p.pid)) return false;
+    if (tie.stage === 'armed' && Date.now() < tie.buzzOpensAt) {
+      tie.falseStarts[p.pid] = Date.now() + FALSE_START_LOCK_MS * timeScale;
+      tie.falseStartSeq = (tie.falseStartSeq || 0) + 1;
+      tie.lastFalseStartName = p.name;
+      broadcast(room);
+      const t = setTimeout(() => { if (room.phase === 'bonus' && !tie.buzzedPid) broadcast(room); }, FALSE_START_LOCK_MS * timeScale + 30);
+      room.botTimers.push(t);
+      return false;
+    }
+    if (tie.falseStarts[p.pid] && tie.falseStarts[p.pid] > Date.now()) return false;
+    tie.buzzedPid = p.pid;
+    tie.stage = 'answer';
+    tie.buzzedAt = Date.now();
+    clearTimers(room);
+    schedule(room, tie.answerSeconds * 1000, () => bonusAnswer(room, p, -1));
+    if (p.isHouse) {
+      const t = setTimeout(() => {
+        if (room.phase !== 'bonus' || tie.buzzedPid !== p.pid) return;
+        const q = tie.question;
+        let c = q.answer;
+        const skill = p.pubKey ? Math.max(0.5, pubRegular(p.pubKey).accuracy) : Math.max(0.6, p.skill);
+        if (Math.random() > skill) { const w = [0, 1, 2, 3].filter(i => i !== q.answer); c = w[Math.floor(Math.random() * w.length)]; }
+        bonusAnswer(room, p, c);
+      }, (1800 + Math.random() * 3000) * timeScale);
+      room.botTimers.push(t);
+    }
+    broadcast(room);
+    return true;
+  }
+  function bonusAnswer(room, p, choice) {
+    const tie = room.tie;
+    if (room.phase !== 'bonus' || !tie || tie.buzzedPid !== p.pid) return false;
+    const c = normaliseChoice(choice);
+    clearTimers(room);
+    const correct = c >= 0 && c === tie.question.answer;
+    tie.answers[p.pid] = c;
+    tie.history.push({ round: tie.round, pid: p.pid, name: p.name, choice: c, correct, answer: tie.question.answer, points: correct ? BONUS_POINTS : 0 });
+    tie.reopen = false;
+    if (correct) {
+      p.score += BONUS_POINTS;
+      tie.bonusScored.push({ pid: p.pid, name: p.name, points: BONUS_POINTS, round: tie.round });
+      tie.lastCorrect = true;
+      room.phase = 'bonusReveal';
+      schedule(room, BONUS_REVEAL_MS, () => afterBonusReveal(room));
+      broadcast(room);
+      return true;
+    }
+    // Wrong / time-up: locked out of this question; the rest of the pub buzzes again.
+    tie.out.push(p.pid);
+    tie.passed = true;
+    tie.lastCorrect = false;
+    const alive = tie.contenders.filter(pid => !tie.out.includes(pid) && room.players.has(pid));
+    room.phase = 'bonusReveal';
+    if (alive.length) {
+      tie.reopen = true;
+      schedule(room, 2600, () => {
+        if (room.phase !== 'bonusReveal' || !tie.reopen) return;
+        tie.reopen = false;
+        bonusReopen(room);
+      });
+    } else {
+      schedule(room, BONUS_REVEAL_MS, () => afterBonusReveal(room));
+    }
+    broadcast(room);
+    return true;
+  }
+  function bonusReopen(room) {
+    clearTimers(room);
+    const tie = room.tie;
+    tie.buzzedPid = null; tie.answers = {}; tie.falseStarts = {}; tie.passed = true;
+    room.phase = 'bonus';
+    armBonus(room, Math.round(BUZZ_ARM_MS * 0.6));
+    broadcast(room);
+  }
+  function afterBonusReveal(room) {
+    if (room.phase !== 'bonusReveal') return;
+    if (room.tie.reopen) { room.tie.reopen = false; return bonusReopen(room); }
+    if (room.tie.round >= room.tie.bonusTotal) return endBonus(room);
+    bonusQuestion(room);
+  }
+  function endBonus(room) {
+    clearTimers(room);
+    room.paused = false;
+    // Re-rank the podium with the bonus points. A tie-break winner keeps top spot only while still level at the top.
+    let b = board(room);
+    const tw = room.finalTieWinner && b.find(x => x.pid === room.finalTieWinner);
+    if (tw && b[0] && tw.score === b[0].score) b = [tw, ...b.filter(x => x.pid !== tw.pid)].map((x, i) => ({ ...x, rank: i + 1 }));
+    else if (tw && b[0] && tw.score !== b[0].score) room.finalTieWinner = null;
+    room.finalBoard = b;
+    const top = b[0] || null;
+    if (top) {
+      room.winner = {
+        pid: top.pid, name: top.name, avatar: top.avatar, selfie: top.selfie, score: top.score, isHouse: top.isHouse,
+        byTiebreak: !!(tw && tw.pid === top.pid && room.finalTieWinner), podium: b.slice(0, 3), board: b, tieHistory: room.winner ? room.winner.tieHistory : [],
+        bonusPlayed: room.bonusRuns,
+      };
+    }
+    if (room.spotlight && top && room.spotlight.pid && room.spotlight.pid !== top.pid) room.spotlight = null;
+    room.tie = null;
+    room.revealWinner = null;
+    room.phase = 'finished';
+    broadcast(room);
+  }
   function backToLobby(room) {
     clearTimers(room);
-    room.phase = "lobby"; room.qIndex = -1; room.questions = []; room.tie = null; room.winner = null; room.paused = false;
+    room.phase = "lobby"; room.qIndex = -1; room.questions = []; room.tie = null; room.winner = null; room.revealWinner = null; room.paused = false;
+    clearAddons(room);
     resetScores(room);
     broadcast(room);
   }
 
   function pause(room) {
-    if (room.paused || !["question", "reveal", "tiebreak", "tiebreakReveal"].includes(room.phase)) return;
+    if (room.paused || !["question", "reveal", "tiebreak", "tiebreakReveal", "bonus", "bonusReveal", "winner_reveal"].includes(room.phase)) return;
     room.pausedLeft = Math.max(0, room.phaseEndsAt - Date.now());
     room.pausedElapsed = Date.now() - room.phaseStartedAt;
     clearTimeout(room.timer); room.timer = null;
@@ -675,8 +982,18 @@ export function createQuizServer(opts = {}) {
       : ph === "reveal" ? () => afterReveal(room)
       : ph === "tiebreakReveal" ? () => afterTieReveal(room)
       : ph === "tiebreak" ? () => tiebreakTimeout(room)
+      : ph === "bonus" ? () => bonusTimeout(room)
+      : ph === "bonusReveal" ? () => afterBonusReveal(room)
+      : ph === "winner_reveal" ? () => finish(room, room.pendingTieWinner, true)
       : () => {};
     room.timer = setTimeout(() => { room.timer = null; fn(); }, left);
+    if ((ph === "tiebreak" || ph === "bonus") && room.tie && room.tie.mode === "buzzer" && room.tie.stage === "armed") {
+      const bonusArm = ph === "bonus";
+      const leftArm = room.tie.buzzOpensAt - Date.now();
+      const tie = room.tie;
+      const t = setTimeout(() => { if (room.phase === (bonusArm ? "bonus" : "tiebreak") && tie.stage === "armed" && !room.paused) { tie.stage = "buzz"; broadcast(room); } }, Math.max(0, leftArm));
+      room.botTimers.push(t);
+    }
     if (ph === "question" && room.settings.botsAnswer) {
       const limit = room.settings.seconds * 1000;
       for (const b of oldHouses(room)) {
@@ -698,6 +1015,9 @@ export function createQuizServer(opts = {}) {
     if (room.phase === "question") revealQuestion(room);
     else if (room.phase === "reveal") afterReveal(room);
     else if (room.phase === "tiebreakReveal") afterTieReveal(room);
+    else if (room.phase === "winner_reveal") finish(room, room.pendingTieWinner, true);
+    else if (room.phase === "bonusReveal") afterBonusReveal(room);
+    else if (room.phase === "bonus") bonusSkip(room);
   }
 
   function applySettings(room, m) {
@@ -705,9 +1025,18 @@ export function createQuizServer(opts = {}) {
     if (m.seconds !== undefined && Number.isFinite(Number(m.seconds))) room.settings.seconds = clamp(Math.round(Number(m.seconds)), 10, 30);
     if (typeof m.speedBonus === "boolean") room.settings.speedBonus = m.speedBonus;
     if (typeof m.botsAnswer === "boolean") room.settings.botsAnswer = m.botsAnswer;
+    if (typeof m.pixelatedWinnerReveal === "boolean") room.settings.pixelatedWinnerReveal = m.pixelatedWinnerReveal;
+    if (typeof m.buzzerTieBreaker === "boolean") room.settings.buzzerTieBreaker = m.buzzerTieBreaker;
     if (m.revealSeconds !== undefined && Number.isFinite(Number(m.revealSeconds))) room.settings.revealSeconds = clamp(Math.round(Number(m.revealSeconds)), REVEAL_HOLD_MIN, REVEAL_HOLD_MAX);
     retimeReveal(room);
     Object.assign(room.settings, cleanBonusSettings(m)); // Bonus Bandit owner dials
+    if (DECK_MODES.includes(m.questionDeckMode)) decks.setMode(room.venueName, m.questionDeckMode);
+  }
+
+  // Deck mode belongs to the venue: when the venue name changes, other rooms follow that venue's saved mode via state.
+  function broadcastVenuePeers(room) {
+    const key = venueKey(room.venueName);
+    for (const r of rooms.values()) if (r !== room && venueKey(r.venueName) === key) broadcast(r);
   }
 
   function isController(ws) {
@@ -747,6 +1076,7 @@ export function createQuizServer(opts = {}) {
       if (m.code !== undefined && m.code !== null && String(m.code).toUpperCase().trim() !== vr.code) return send(ws, { t: "error", code: "wrong_room", msg: "Room code does not match" });
       vr.venueName = cleanVenueName(m.venueName);
       broadcast(vr);
+      broadcastVenuePeers(vr);
       send(ws, { t: "venueSaved", venueName: vr.venueName });
       return;
     }
@@ -850,8 +1180,14 @@ export function createQuizServer(opts = {}) {
     if (m.t === "unlock" && !isController(ws)) { if (String(m.pin || "") === OWNER_PIN) ws.ownerOk = true; send(ws, { t: ws.ownerOk ? "unlocked" : "pinBad" }); return; }
 
     if (p && (m.t === "answer")) { recordResponse(room, p, m); return; }
-    if (p && m.t === "buzz") { onBuzz(room, p); return; }
-    if (p && m.t === "tieAnswer") { tiebreakAnswer(room, p, m.choice); return; }
+    if (p && m.t === "buzz") { if (room.phase === "bonus") bonusBuzz(room, p); else onBuzz(room, p); return; }
+    if (p && m.t === "tieAnswer") { if (room.phase === "bonus") bonusAnswer(room, p, m.choice); else tiebreakAnswer(room, p, m.choice); return; }
+    // Optional quick selfie: add / replace / clear anytime (room memory only).
+    if (p && m.t === "selfie") {
+      p.selfie = m.selfie === null || m.selfie === "" ? null : cleanSelfie(m.selfie);
+      send(ws, { t: "selfieSaved", ok: m.selfie === null || m.selfie === "" || !!p.selfie, selfie: p.selfie });
+      broadcast(room); return;
+    }
     if (p && m.t === "rename") {
       if (reservedBlocked(cleanName(m.name), m)) return send(ws, { t: "error", code: "reserved_name", msg: RESERVED_NAME_MSG });
       if (cleanName(m.name)) p.name = cleanName(m.name);
@@ -859,8 +1195,60 @@ export function createQuizServer(opts = {}) {
       broadcast(room); return;
     }
 
+    // ---------- Landlord post-quiz add-ons (host / landlord only, podium only) ----------
+    if (["buzzerBonus", "breakStart", "breakEnd", "breakSpecials", "spotlight", "spotlightClear"].includes(m.t)) {
+      if (!isController(ws)) return send(ws, { t: "error", code: "not_host", msg: "Only the host can use the landlord add-ons" });
+      if (m.t === "breakSpecials") {
+        if (String(m.pin || "") !== OWNER_PIN && !ws.ownerOk) return send(ws, { t: "pinNeeded", for: m.t });
+        room.breakSpecials = cleanSpecials(m.text);
+        broadcast(room); send(ws, { t: "breakSpecialsSaved", text: room.breakSpecials });
+        return;
+      }
+      if (room.phase !== "finished") return send(ws, { t: "addonLocked", msg: "Landlord add-ons are for the podium screen" });
+      if (m.t === "buzzerBonus") {
+        const n = Number(m.count);
+        if (!BONUS_COUNTS.includes(n)) return send(ws, { t: "error", code: "bad_count", msg: "Buzzer Bonus is 5 or 10 questions" });
+        if (room.players.size < 1) return;
+        endBreak(room, false);
+        startBonus(room, n);
+        return;
+      }
+      if (m.t === "breakStart") {
+        const mins = Number(m.minutes);
+        if (!BREAK_MINUTES.includes(mins)) return send(ws, { t: "error", code: "bad_minutes", msg: "Refreshment Break is 5, 10 or 15 minutes" });
+        startBreak(room, mins);
+        return;
+      }
+      if (m.t === "breakEnd") { endBreak(room, true); return; }
+      if (m.t === "spotlight") {
+        const img = cleanSelfie(m.image);
+        if (!img) return send(ws, { t: "spotlightSaved", ok: false, msg: "Picture too big or not a JPEG/PNG" });
+        const style = SPOTLIGHT_STYLES.includes(m.style) ? m.style : "original";
+        const w = room.winner || {};
+        room.spotlightSeq++;
+        room.spotlight = { image: img, style, name: w.name || "", pid: w.pid || null, seq: room.spotlightSeq };
+        broadcast(room); send(ws, { t: "spotlightSaved", ok: true });
+        return;
+      }
+      if (m.t === "spotlightClear") { room.spotlight = null; broadcast(room); return; }
+    }
     if (!isController(ws)) return;
     // Owner controls: PIN checked once per socket, then remembered.
+    // Fresh Stir: Owner PIN checked on the server every time (a remembered unlock is not enough).
+    if (m.t === "freshStir") {
+      if (String(m.pin || "") !== OWNER_PIN) return send(ws, { t: "pinNeeded", for: m.t });
+      ws.ownerOk = true;
+      const res = decks.stir(room.venueName);
+      if (decks.mode(room.venueName) === "fresh_venue") { room.usedQuestionIds = new Set(); room.recycledLast = false; }
+      const key = venueKey(room.venueName);
+      for (const r of rooms.values()) if (venueKey(r.venueName) === key) {
+        if (r !== room && decks.mode(r.venueName) === "fresh_venue") { r.usedQuestionIds = new Set(); r.recycledLast = false; }
+        broadcast(r);
+      }
+      const label = room.venueName ? room.venueName : "this venue";
+      send(ws, { t: "freshStirDone", venueName: room.venueName || "", week: res.week, stir: res.stir, msg: "🔀 Fresh Stir — " + label + " starts a fresh mix for " + res.week });
+      return;
+    }
     const needsPin = ["settings", "bots", "testTie", "clearHouse", "resetAsked"];
     if (needsPin.includes(m.t) && !ws.ownerOk) {
       if (String(m.pin || "") !== OWNER_PIN) return send(ws, { t: "pinNeeded", for: m.t });
@@ -871,7 +1259,7 @@ export function createQuizServer(opts = {}) {
     switch (m.t) {
       case "unlock": send(ws, { t: ws.ownerOk ? "unlocked" : "pinBad" }); break;
       case "start": if (room.phase === "lobby" || room.phase === "finished") startGame(room, m.questionCount); break;
-      case "settings": applySettings(room, m); broadcast(room); send(ws, { t: "settingsSaved", settings: room.settings }); break;
+      case "settings": applySettings(room, m); broadcast(room); broadcastVenuePeers(room); send(ws, { t: "settingsSaved", settings: room.settings, deck: decks.snapshot(room.venueName) }); break;
       case "bots": {
         if (room.phase !== "lobby" && room.phase !== "finished") break;
         if (m.fill) addHouse(room, MAX_PLAYERS - room.players.size);
@@ -892,7 +1280,7 @@ export function createQuizServer(opts = {}) {
         break;
       }
       case "lobby": backToLobby(room); break;
-      case "resetAsked": room.usedQuestionIds = new Set(); room.recycledLast = false; broadcast(room); send(ws, { t: "askedReset" }); break;
+      case "resetAsked": room.usedQuestionIds = new Set(); room.recycledLast = false; if (decks.mode(room.venueName) === "fresh_venue") decks.setUsed(room.venueName, []); broadcast(room); send(ws, { t: "askedReset" }); break;
       case "syncUsed": mergeUsed(room, m.usedQuestionIds); broadcast(room); break;
       case "end": if (room.phase !== "lobby") finish(room, null); break;
     }
@@ -900,8 +1288,8 @@ export function createQuizServer(opts = {}) {
 
   const hb = setInterval(() => { for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; ws.ping(); } }, 30000);
   // Drop rooms idle for 6 hours.
-  const gc = setInterval(() => { const now = Date.now(); for (const r of rooms.values()) if (!r.hosts.size && ![...r.players.values()].some(p => p.sockets.size) && now - r.createdAt > 6 * 3600e3) { clearTimers(r); rooms.delete(r.code); } }, 600e3);
-  server.on("close", () => { clearInterval(hb); clearInterval(gc); for (const r of rooms.values()) clearTimers(r); });
+  const gc = setInterval(() => { const now = Date.now(); for (const r of rooms.values()) if (!r.hosts.size && ![...r.players.values()].some(p => p.sockets.size) && now - r.createdAt > 6 * 3600e3) { clearTimers(r); clearTimeout(r.breakTimer); rooms.delete(r.code); } }, 600e3);
+  server.on("close", () => { clearInterval(hb); clearInterval(gc); for (const r of rooms.values()) { clearTimers(r); clearTimeout(r.breakTimer); } });
   server.__quizRooms = rooms; server.__wss = wss;
   return { app, server, wss, rooms };
 }

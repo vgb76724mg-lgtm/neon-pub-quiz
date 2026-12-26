@@ -7,6 +7,9 @@ import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLig
 import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST } from "./pubAtmosphere.js?v=pa1";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
+import { createWinnerRevealPainter } from "./finale.js?v=fin1";
+import { mountLandlordAddons, ensureBreakTV, paintBreakClock, startShowcaseRotation, stopShowcaseRotation, paintSpotlightTV, clearSpotlightClass, buzzerIconSVG } from "./landlordAddons.js?v=ll1";
+const winnerPainter = createWinnerRevealPainter({ root: "finale", canvas: "finCanvas", caption: "finCaption", kicker: "finKicker", win: "finWin", name: "finName", score: "finScore", confetti: "finConfetti" });
 
 const PIN_COLS = ["#ff3fd1", "#2df3ff", "#ffc23d", "#7dff6b", "#ff8a3d", "#b388ff", "#ff5a6e", "#ffffff"];
 function photoPinsHTML(pins) {
@@ -96,7 +99,11 @@ function onMsg(m) {
   if (m.t === "unlocked") { ownerOk = true; $("ownerBox").classList.remove("hidden"); $("pinBox").classList.add("hidden"); return; }
   if (m.t === "settingsSaved") { ownerOk = true; $("ownerBox").classList.remove("hidden"); $("pinBox").classList.add("hidden"); return; }
   if (m.t === "venueSaved") { paintVenue(m.venueName); return; }
+  if (m.t === "breakSpecialsSaved") { if (window.__llTV) window.__llTV.specialsMsg("Saved ✓"); return; }
+  if (m.t === "pinNeeded" && m.for === "breakSpecials") { if (window.__llTV) window.__llTV.specialsMsg("Enter the owner PIN 4444 to change specials"); return; }
+  if (m.t === "spotlightSaved") { toast(m.ok ? "Winner pic is on the TV" : (m.msg || "Couldn't show that pic")); return; }
   if (m.t === "askedReset") { lsSet(USED_KEY, []); toast("Asked questions reset — the full bank is back"); return; }
+  if (m.t === "freshStirDone") { toast(m.msg || "🔀 Fresh Stir — fresh mix ready"); return; }
   if (m.t !== "state") return;
   offset = m.serverNow - Date.now();
   st = m;
@@ -104,7 +111,7 @@ function onMsg(m) {
   render();
 }
 
-function show(id) { ["lobby", "question", "boardSec", "tie", "winner"].forEach(s => $(s).classList.toggle("hidden", s !== id)); }
+function show(id) { ["lobby", "question", "boardSec", "tie", "winner", "finale", "breakTV"].forEach(s => $(s).classList.toggle("hidden", s !== id)); if (id !== "finale") winnerPainter.stop(); if (id !== "breakTV") stopShowcaseRotation(); }
 
 function roundsHTML(rounds) { return rounds.map(r => "<span>" + esc(r.name) + " · " + esc(r.topic) + "</span>").join(""); }
 
@@ -123,9 +130,15 @@ function render() {
   } else if (phase === "question" || phase === "reveal") {
     show("question");
     renderQuestion();
-  } else if (phase.startsWith("tiebreak")) {
+  } else if (phase.startsWith("tiebreak") || phase === "bonus" || phase === "bonusReveal") {
     show("tie");
     renderTie();
+  } else if (phase === "winner_reveal") {
+    show("finale");
+    winnerPainter.paint(st, offset);
+  } else if (phase === "finished" && st.brk) {
+    show("breakTV");
+    paintBreakClock(document, st, offset); startShowcaseRotation(document);
   } else if (phase === "finished") {
     show("winner");
     renderWinner();
@@ -233,14 +246,27 @@ function renderQuestion() {
 function renderTie() {
   const tie = st.tie, q = st.q;
   const buzzed = tie && tie.buzzedPid;
-  $("tieTitle").textContent = "QUICK-FIRE BUZZER TIE-BREAKER";
-  if (st.phase === "tiebreak" && !buzzed) $("tieSub").textContent = "Level at the top! Tied players: BUZZ IN on your phone — first to buzz answers.";
-  else if (st.phase === "tiebreak" && buzzed) $("tieSub").textContent = tie.buzzedName + " buzzed first! Answering now…";
+  const buzzerMode = !!tie && tie.mode === "buzzer";
+  const armed = buzzerMode && tie.stage === "armed";
+  $("tie").classList.toggle("buzzerMode", buzzerMode);
+  const call = $("tieBuzzCall");
+  call.classList.add("hidden");
+  const bonus = !!tie && !!tie.bonus;
+  const bTag = bonus ? " · Q" + tie.bonusIndex + "/" + tie.bonusTotal : "";
+  $("tieTitle").textContent = bonus ? "⚡ BUZZER BONUS — FINGERS ON BUZZERS!!" + bTag : buzzerMode ? "⚡ FINGERS ON BUZZERS — TIE-BREAKER!!" : "QUICK-FIRE BUZZER TIE-BREAKER";
+  if ((st.phase === "tiebreak" || st.phase === "bonus") && !buzzed && !buzzerMode) $("tieSub").textContent = "Level at the top! Tied players: BUZZ IN on your phone — first to buzz answers.";
+  else if ((st.phase === "tiebreak" || st.phase === "bonus") && !buzzed) {
+    $("tieSub").textContent = (tie.falseStartNames || []).length ? "🚨 False start: " + tie.falseStartNames.join(", ") + " — locked out for a moment!" : (bonus ? "Buzzer Bonus! Everyone: fingers on buzzers on your phones — first correct answer wins +" + tie.bonusPoints + "!" : "Level at the top! Tied players: fingers on buzzers on your phones…");
+    call.classList.remove("hidden");
+    call.classList.toggle("armed", armed); call.classList.toggle("live", !armed);
+    call.innerHTML = buzzerIconSVG("tv-buzzer-ico") + "<span>" + (armed ? "FINGERS ON BUZZERS..." : "BUZZ NOW!!") + "</span>";
+  }
+  else if ((st.phase === "tiebreak" || st.phase === "bonus") && buzzed) $("tieSub").textContent = buzzerMode ? "⚡ " + tie.buzzedName + " BUZZED IN FIRST! Answering now…" : tie.buzzedName + " buzzed first! Answering now…";
   else $("tieSub").textContent = "";
   const outNames = new Set((tie && tie.out) || []);
   $("tieContenders").classList.toggle("many", !!tie && tie.contenders.length > 8);
   $("tieContenders").innerHTML = (tie ? tie.contenders : []).map(p => '<div class="cont' + (buzzed === p.pid ? " buzzed" : "") + (outNames.has(p.name) ? " out" : "") + '">' + avatarHTML(p, tie.contenders.length > 8 ? 40 : 70) + "<div>" + esc(p.name) + "</div><div style=\"font-size:16px;color:#9ff9ff\">" + p.score + " pts</div></div>").join("");
-  const showQ = !!buzzed || st.phase === "tiebreakReveal";
+  const showQ = !!buzzed || st.phase === "tiebreakReveal" || (buzzerMode && st.phase === "tiebreak");
   $("tieQ").classList.toggle("hidden", !showQ);
   $("tieAnswers").classList.toggle("hidden", !showQ);
   if (q && showQ) {
@@ -254,7 +280,11 @@ function renderTie() {
   if (st.phase === "tiebreakReveal") {
     const last = tie.history[tie.history.length - 1];
     res.classList.remove("hidden");
-    res.innerHTML = last ? (last.correct ? '<span class="neon-cyan">' + esc(last.name) + " got it right!</span>" : '<span style="color:#ff5a6e">' + esc(last.name) + (last.choice < 0 ? " ran out of time" : " got it wrong") + " — back to the buzzers!</span>") : "";
+    if (bonus && last && last.correct) res.innerHTML = '<span class="neon-amber">⚡ +' + tie.bonusPoints + " BONUS POINTS!! " + esc(last.name) + '</span>';
+    else if (bonus && last && last.nobody) res.innerHTML = '<span style="color:#ff5a6e">No buzzes — here\'s the answer!</span>';
+    else if (buzzerMode && last && last.correct) res.innerHTML = '<span class="neon-amber">🥇 TIE-BREAKER WINNER!! ' + esc(last.name) + '</span>';
+    else if (buzzerMode && last) res.innerHTML = '<span style="color:#ff5a6e">' + esc(last.name) + " — " + (last.choice < 0 ? "TIME'S UP" : "WRONG") + " — PASSING TO RIVALS!</span>";
+    else res.innerHTML = last ? (last.correct ? '<span class="neon-cyan">' + esc(last.name) + " got it right!</span>" : '<span style="color:#ff5a6e">' + esc(last.name) + (last.choice < 0 ? " ran out of time" : " got it wrong") + " — back to the buzzers!</span>") : "";
   } else res.classList.add("hidden");
 }
 
@@ -374,7 +404,7 @@ function loop() {
     tickCheck(rem);
   } else if (st.phase === "tiebreak") {
     const rem = remaining(st, offset) / 1000 / scale;
-    const total = st.tie && st.tie.buzzedPid ? 12 : 15;
+    const total = st.tie && st.tie.buzzedPid ? (st.tie.mode === "buzzer" ? 8 : 12) : (st.tie && st.tie.mode === "buzzer" ? 17.5 : 15);
     $("tieSecs").textContent = Math.ceil(rem);
     $("tieBar").style.width = Math.max(0, Math.min(100, rem / total * 100)) + "%";
     $("tieTimer").classList.toggle("urgent", rem <= 6 && rem > 0);
@@ -414,17 +444,32 @@ $("secRange").oninput = () => { $("secVal").textContent = $("secRange").value; }
 $("revRange").onchange = () => owner({ t: "settings", revealSeconds: Number($("revRange").value) });
 $("revRange").oninput = () => { $("revVal").textContent = $("revRange").value; };
 $("speedTog").onchange = () => owner({ t: "settings", speedBonus: $("speedTog").checked });
+if ($("pixWinTog")) $("pixWinTog").onchange = () => owner({ t: "settings", pixelatedWinnerReveal: $("pixWinTog").checked });
+if ($("buzzTieTog")) $("buzzTieTog").onchange = () => owner({ t: "settings", buzzerTieBreaker: $("buzzTieTog").checked });
 $("hpAdd10").onclick = () => owner({ t: "bots", add: 10 });
 $("hpFill").onclick = () => owner({ t: "bots", fill: true });
 $("hpClear").onclick = () => owner({ t: "bots", clear: true });
 $("hpTie").onclick = () => owner({ t: "testTie" });
 $("hpResetAsked").onclick = () => owner({ t: "resetAsked" });
+document.querySelectorAll("[data-deck]").forEach(b => b.onclick = () => owner({ t: "settings", questionDeckMode: b.dataset.deck }));
+$("hpFreshStir").onclick = () => owner({ t: "freshStir" });
+function deckLabel(d) { return d && d.mode === "weekly_set" ? "📅 This Week's Set" : "🔀 Fresh Venue Deck"; }
+function paintDeckBadge() {
+  const el = $("lobbyDeck"); if (!el) return;
+  const d = st && st.deck;
+  el.textContent = deckLabel(d) + (d && d.week ? " · " + d.week : "");
+  el.dataset.mode = d ? d.mode : "fresh_venue";
+  document.querySelectorAll("[data-deck]").forEach(b => b.classList.toggle("on", b.dataset.deck === (d ? d.mode : "fresh_venue")));
+}
 
 function syncHost() {
   if (!st) return;
+  paintDeckBadge();
   document.querySelectorAll("[data-qc]").forEach(b => b.classList.toggle("on", Number(b.dataset.qc) === st.settings.questionCount));
   if (document.activeElement !== $("secRange")) { $("secRange").value = st.settings.seconds; $("secVal").textContent = st.settings.seconds; }
   $("speedTog").checked = !!st.settings.speedBonus;
+  if ($("pixWinTog")) $("pixWinTog").checked = st.settings.pixelatedWinnerReveal !== false;
+  if ($("buzzTieTog")) $("buzzTieTog").checked = st.settings.buzzerTieBreaker !== false;
   if ($("revRange") && document.activeElement !== $("revRange") && st.settings.revealSeconds) { $("revRange").value = st.settings.revealSeconds; $("revVal").textContent = st.settings.revealSeconds; }
   $("hpPause").textContent = st.paused ? "▶ Resume" : "⏸ Pause";
   $("hpStart").textContent = st.phase === "finished" ? "↩ Back to lobby" : "▶ Start";
@@ -464,4 +509,60 @@ function syncPubTv() {
   const prevRenderHud = render;
   render = function () { prevRenderHud(); window.__hudOffset = offset; try { hud.update(st); } catch (e) { console.warn("hud", e); } };
   window.__hud = hud;
+}
+
+// ---------- Landlord post-quiz add-ons (TV) ----------
+{
+  ensureBreakTV($("stage"));
+  const slot = document.createElement("div"); slot.id = "tvLandlordSlot";
+  $("winner").appendChild(slot);
+  const ctl = mountLandlordAddons(slot, { scope: "tv", send: (m) => sock.send(m), getState: () => st, getOffset: () => offset });
+  window.__llTV = ctl;
+  const prevRenderLL = render;
+  render = function () {
+    prevRenderLL();
+    if (!st) return;
+    ctl.update(st);
+    if (st.phase === "finished" && !st.brk) { paintSpotlightTV($("winner"), st); if (!st.spotlight) clearSpotlightClass($("winner")); }
+    else clearSpotlightClass($("winner"));
+  };
+  setInterval(() => { if (st && st.brk) paintBreakClock(document, st, offset); }, 250);
+}
+
+// ---------- Screen Wake Lock keep-awake: phones + pub TV never dim mid-quiz. Credit: JS47 ----------
+{
+  let wakeLock = null, wantWake = false;
+  const requestWake = async () => {
+    try {
+      if (!wantWake || !("wakeLock" in navigator) || document.visibilityState !== "visible") return;
+      if (wakeLock && !wakeLock.released) return;
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener?.("release", () => { wakeLock = null; });
+    } catch { /* unsupported / denied: ignore silently */ }
+  };
+  const onFirstTap = () => { wantWake = true; requestWake(); };
+  document.addEventListener("pointerdown", onFirstTap, { passive: true });
+  document.addEventListener("touchend", onFirstTap, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") requestWake(); });
+}
+
+// ---------- 1-tap ⛶ Fullscreen toggle (top bar). Hidden when the browser can't do fullscreen. Credit: JS47 ----------
+{
+  const btn = $("fsBtn");
+  const el = document.documentElement;
+  const supported = !!(el.requestFullscreen || el.webkitRequestFullscreen);
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  if (btn && supported) {
+    btn.classList.remove("hidden");
+    const paint = () => { const on = !!fsEl(); btn.textContent = on ? "🗗" : "⛶"; btn.setAttribute("aria-label", on ? "Exit fullscreen" : "Fullscreen"); btn.title = on ? "Exit fullscreen" : "Fullscreen"; btn.classList.toggle("on", on); };
+    btn.onclick = () => {
+      try {
+        if (fsEl()) { const ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) Promise.resolve(ex.call(document)).catch(() => {}); }
+        else { const rq = el.requestFullscreen || el.webkitRequestFullscreen; if (rq) Promise.resolve(rq.call(el)).catch(() => {}); }
+      } catch { /* ignore */ }
+    };
+    document.addEventListener("fullscreenchange", paint);
+    document.addEventListener("webkitfullscreenchange", paint);
+    paint();
+  }
 }
