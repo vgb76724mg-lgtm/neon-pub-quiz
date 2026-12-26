@@ -278,6 +278,7 @@ function render() {
   if (ph !== lastPhase) { lastTickSec = null; onPhase(lastPhase, ph); }
   if (ph !== lastPhase && ph === "question" && joined) lightsDownKnock();
   lastPhase = ph;
+  aoaBedFor(st);
   revealResultSound();
   $("hostTools").classList.toggle("hidden", !(you && you.isHost));
   if (st) { $("hAskedN").textContent = st.askedCount ?? 0; $("hBankN").textContent = st.bankSize ?? 30; $("hPause").textContent = st.paused ? "▶ Resume" : "⏸ Pause"; document.querySelectorAll("[data-hqc]").forEach(b => b.classList.toggle("on", Number(b.dataset.hqc) === st.settings.questionCount)); }
@@ -827,7 +828,42 @@ function revealResultSound() {
   (you.last.correct ? A.clapGrumble : A.wrongAnswerLap)();
 }
 
+
+// ---- Shared bells / horns / crowd snippets + favourite original Perp Boy tune loop (26 Dec 2026, JS47) ----
+// Existing fairground laps untouched. Snippets sit low (0.22-0.34) and follow the Sound volume + mute; the tune loop
+// only runs in the lobby and Refreshment Break, ducked to ~0.18, and follows the same mute.
+const aoaSfxApi = () => (typeof window !== "undefined" ? window.AoaSfx || null : null);
+const aoaLevel = () => { try { return A.sound.muted ? 0 : Number(A.sound.master) || 0; } catch { return 0; } };
+let aoaBedWanted = false;
+function aoaStinger(fn) { const a = aoaSfxApi(); if (!a) return; try { a.configure({ level: aoaLevel }); fn(a); } catch {} }
+function aoaBedFor(state) {
+  const a = aoaSfxApi(); if (!a || !state) return;
+  const want = state.phase === "lobby" || (state.phase === "finished" && !!state.brk);
+  try {
+    a.configure({ level: aoaLevel });
+    if (want && !aoaBedWanted) { aoaBedWanted = true; a.bedStart({ gain: 0.18 }); }
+    else if (!want && aoaBedWanted) { aoaBedWanted = false; a.bedStop(); }
+  } catch {}
+}
+let aoaBonusArmed = true, aoaPodiumFlip = 0;
+function aoaPhaseCue(prev, phase, state) {
+  const tie = state && state.tie;
+  if (phase === "bonus") {
+    if (aoaBonusArmed || (tie && Number(tie.bonusIndex) === 1 && prev !== "bonusReveal")) {
+      aoaBonusArmed = false;
+      aoaStinger((a) => a.play("refWhistle", { gain: 0.30 }));
+    }
+  } else if (phase !== "bonusReveal") aoaBonusArmed = true;
+  if (phase === "finished" && !(state && state.brk)) {
+    aoaPodiumFlip++;
+    const pick = aoaPodiumFlip % 2 ? "airhorn" : "football";
+    setTimeout(() => { if (state && state.phase === "finished" && !state.brk) aoaStinger((a) => a.play(pick, { gain: 0.28 })); }, 3600);
+  }
+  aoaBedFor(state);
+}
+
 function onPhase(prev, ph) {
+  aoaPhaseCue(prev, ph, st);
   if (st && st.solo) syncStudioBeds(prev, ph);
   else A.stopStudioBeds({ hit: true });
   if (ph === "tiebreak") A.buzzOpen();
