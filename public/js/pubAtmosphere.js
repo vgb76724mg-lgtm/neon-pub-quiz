@@ -103,7 +103,7 @@ function midi(n) { return 440 * Math.pow(2, (n - 69) / 12); }
 function createEngine(opts) {
   const scope = opts.scope === "tv" ? "tv" : "play";
   const onManu = typeof opts.onManu === "function" ? opts.onManu : null;
-  let atmosBus = null, lapBus = null, manuBus = null, wiredCtx = null;
+  let atmosBus = null, lapBus = null, lapCurve = null, manuBus = null, wiredCtx = null;
   let noiseBuf = null;
   let mood = "off", phase = "", paused = false, secondsLeft = null;
   let bedNodes = null, clinkTimer = null, manuTimer = null, manuBreatherAt = 0;
@@ -113,6 +113,22 @@ function createEngine(opts) {
   const buffers = new Map();
   let doorPlayed = false, pendingDoor = false, manuPlaying = null;
 
+
+  function aoaMusicCurve(v) {
+    v = Number(v);
+    if (!isFinite(v)) return 0;
+    v = Math.max(0, Math.min(1, v));
+    if (v <= 0.35) return 0;
+    const t = (v - 0.35) / 0.65;
+    return t * t;
+  }
+  function syncLapCurve() {
+    if (!lapCurve) return;
+    let m = 0;
+    try { m = A.sound.muted ? 0 : Number(A.sound.master) || 0; } catch { m = 0; }
+    const scale = m > 0 ? aoaMusicCurve(m) / m : 0;
+    try { lapCurve.gain.value = Math.max(0, Math.min(1, scale)); } catch {}
+  }
   const graph = () => { try { return A.audioGraph(); } catch { return { ctx: null, master: null }; } };
   const silenced = () => { try { return !!A.sound.muted || !(Number(A.sound.master) > 0); } catch { return false; } };
 
@@ -121,8 +137,10 @@ function createEngine(opts) {
     if (!g.ctx || !g.master) return null;
     if (wiredCtx !== g.ctx) {
       wiredCtx = g.ctx;
-      atmosBus = g.ctx.createGain(); lapBus = g.ctx.createGain(); manuBus = g.ctx.createGain();
-      atmosBus.connect(g.master); lapBus.connect(g.master); manuBus.connect(g.master);
+      atmosBus = g.ctx.createGain(); lapBus = g.ctx.createGain(); lapCurve = g.ctx.createGain(); manuBus = g.ctx.createGain();
+      atmosBus.connect(g.master); lapBus.connect(lapCurve).connect(g.master); manuBus.connect(g.master);
+      lapCurve.gain.value = 1;
+      syncLapCurve();
       atmosBus.gain.value = 0; lapBus.gain.value = 0; manuBus.gain.value = 0.9;
       noiseBuf = null; bedNodes = null;
     }
@@ -380,6 +398,7 @@ function createEngine(opts) {
   // ---- mix ----
   function refresh() {
     const c = ready(); if (!c) return;
+    syncLapCurve();
     const atmosLvl = playerPrefs.atmosOn ? playerPrefs.atmosVol : 0;
     const lapLvl = playerPrefs.lapsOn ? playerPrefs.lapsVol : 0;
     if (mood === "breather") { startBed(); ramp(atmosBus.gain, 0.9 * atmosLvl, 1.6); }
@@ -427,6 +446,8 @@ function createEngine(opts) {
   const onTap = () => { setTimeout(() => { try { if (ready()) { preloadManu(); if (pendingDoor && mood === "breather") doorClunk(); refresh(); if (mood === "thinking" && !lap && playerPrefs.lapsOn) startLap(lapBag.next()); } } catch {} }, 30); };
   ["pointerdown", "touchend", "mousedown", "keydown"].forEach(ev => window.addEventListener(ev, onTap, true));
   document.addEventListener("visibilitychange", () => { if (!document.hidden) { try { refresh(); } catch {} } });
+  document.addEventListener("input", () => { try { syncLapCurve(); } catch {} }, true);
+  document.addEventListener("change", () => { try { syncLapCurve(); } catch {} }, true);
 
   return {
     scope, setPhase, refresh, doorClunk, playManu,
