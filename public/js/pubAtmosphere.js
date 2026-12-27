@@ -320,6 +320,11 @@ function createEngine(opts) {
     else { const step = P.hat === "16" ? 0.25 : 0.5; for (let b = 0; b < 4; b += step) drum(c, barStart + b * beat, "hat"); }
   }
   function startLap(id) {
+    // Interval-only music (Gavin, 27 Dec 2026): Thinking Laps are background tunes, so they no longer play during
+    // questions or reveals. Background tunes play only in the lobby / breathers (the rotating aoaSfx tune bed).
+    note({ lap: id, skipped: "interval-only music" });
+    return;
+    // eslint-disable-next-line no-unreachable
     const c = ready(); if (!c) return;
     stopLap(0.3);
     const def = THINKING_LAPS.find(l => l.id === id) || THINKING_LAPS[0];
@@ -405,7 +410,8 @@ function createEngine(opts) {
     else if (mood === "thinking") ramp(atmosBus.gain, 0.10 * atmosLvl, 1.2); // murmur stays faintly underneath
     else if (mood === "duck") ramp(atmosBus.gain, 0.05 * atmosLvl, 0.8);
     else ramp(atmosBus.gain, 0, 0.5);
-    if (mood === "thinking" && lap) {
+    if (lap) stopLap(0.4); // interval-only music: no thinking-lap tunes during questions / reveals
+    if (false && mood === "thinking" && lap) {
       const lift = secondsLeft != null && secondsLeft <= 5 && secondsLeft > 0 ? 1.35 : 1;
       ramp(lapBus.gain, 0.42 * lapLvl, 0.8);
       ramp(lap.lift.gain, lift, 1.0);

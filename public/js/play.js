@@ -835,10 +835,13 @@ function revealResultSound() {
 const aoaSfxApi = () => (typeof window !== "undefined" ? window.AoaSfx || null : null);
 const aoaLevel = () => { try { return A.sound.muted ? 0 : Number(A.sound.master) || 0; } catch { return 0; } };
 let aoaBedWanted = false;
+const AOA_MUSIC_INTERVALS = new Set(["lobby", "reveal", "leaderboard", "tiebreakReveal", "bonusReveal", "winner_reveal", "finished"]);
 function aoaStinger(fn) { const a = aoaSfxApi(); if (!a) return; try { a.configure({ level: aoaLevel }); fn(a); } catch {} }
 function aoaBedFor(state) {
   const a = aoaSfxApi(); if (!a || !state) return;
-  const want = state.phase === "lobby" || (state.phase === "finished" && !!state.brk);
+  // Interval-only music (Gavin, 27 Dec 2026): tunes only in the lobby, answer reveals / scoreboard between questions,
+  // tiebreak & bonus reveals, and the finished / Refreshment Break screens. Silent during questions, tiebreaks and bonus questions.
+  const want = AOA_MUSIC_INTERVALS.has(state.phase);
   try {
     a.configure({ level: aoaLevel });
     if (want && !aoaBedWanted) { aoaBedWanted = true; a.bedStart({ gain: 0.18 }); }
