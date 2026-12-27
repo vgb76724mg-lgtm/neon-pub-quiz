@@ -261,7 +261,7 @@ function createEngine(opts) {
   function doorKnock() {
     // subtle iPhone / Android haptic knock, only when sound is on and volume >= 50%
     try {
-      if (A.sound.muted || !(Number(A.sound.master) >= 0.5) || !playerPrefs.atmosOn) { note({ knock: "skipped-quiet" }); return; }
+      if (A.sound.muted || !(Number(A.sound.master) > 0.5) || !playerPrefs.atmosOn) { note({ knock: "skipped-quiet" }); return; }
       let v = false;
       try { if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") v = !!navigator.vibrate(45); } catch {}
       if (!v && scope === "play") { const lbl = document.getElementById("hapLbl"); if (lbl) lbl.click(); }

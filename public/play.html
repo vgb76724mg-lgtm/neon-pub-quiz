@@ -157,6 +157,8 @@
       </div>
     </div>
   </div>
+  <!-- Save to Contacts for returning players (27 Dec 2026, JS47): plain native link to the inline vCard, no JS, so iOS Safari opens the Create New Contact card. -->
+  <a class="setContact" id="setContactLink" href="/arcades-on-acid.vcf" data-testid="settings-save-contact" style="display:flex;align-items:center;justify-content:center;min-height:46px;margin:10px 0 4px;border-radius:14px;border:2px solid #ffd54f;background:rgba(255,255,255,.08);color:#fff;font-weight:900;font-size:17px;text-decoration:none;touch-action:manipulation">📇 Save to Contacts</a>
   <div class="row" style="justify-content:flex-end"><button class="btn" data-close>Done</button></div>
 </div></div>
 <aside id="statsPanel" class="statspanel hidden" aria-label="Stats">
@@ -171,5 +173,12 @@
 <script src="/aoa-bandit/aoaBanditCore.js"></script>
 <script src="/js/aoaWelcome.js?v=wel2"></script>
 <script src="/sfx/aoaSfx.js?v=sfx1"></script>
-<script type="module" src="/js/play.js?v=fg7"></script>
+<script type="module" src="/js/play.js?v=hap1"></script>
+<script src="/js/aoaContact.js?v=ctc3"></script>
+<script src="/js/aoaFriendPop.js?v=fp2"></script>
+<script src="/js/aoaSharedWallet.js?v=sw12"></script>
+
+<script src="/js/aoaStallNudge.js?v=stall1"></script>
+<script src="/js/aoaStallRollout.js?v=place6"></script>
+<script src="/js/aoaPauseBack.js?v=pause1"></script>
 </body></html>

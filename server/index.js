@@ -112,7 +112,7 @@ export function createQuizServer(opts = {}) {
     "N:;Arcades on Acid — Neon Pub Quiz;;;",
     "FN:Arcades on Acid — Neon Pub Quiz",
     "ORG:Arcades on Acid",
-    "URL:https://arcades-on-acid-hub.onrender.com/",
+    "URL:https://arcades-on-acid-hub.onrender.com/?game=quiz",
     "NOTE:Neon Pub Quiz & free pub arcade games — tap the link to pick your game! (JS47)",
     "END:VCARD",
     ""

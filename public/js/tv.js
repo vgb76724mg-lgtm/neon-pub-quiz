@@ -4,7 +4,7 @@ import { mountHud } from "./hudOverhaul.js?v=hud1";
 import * as A from "./audio.js?v=fg3";
 import { applyQaFx, mountFxSetting } from "./qaFx.js?v=fg4";
 import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLights.js?v=fg2";
-import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST } from "./pubAtmosphere.js?v=pa1";
+import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST } from "./pubAtmosphere.js?v=hap1";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 import { createWinnerRevealPainter } from "./finale.js?v=fin1";

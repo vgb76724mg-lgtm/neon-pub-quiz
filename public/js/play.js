@@ -5,7 +5,7 @@ import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 import * as A from "./audio.js?v=fg3";
 import { applyQaFx, mountFxSetting, mountAnswerStyleSetting, createTumbler, getAnswerStyle } from "./qaFx.js?v=fg6";
 import { celebrateChampion, stopWinLights, mountWinLightsToggle } from "./winLights.js?v=fg2";
-import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST } from "./pubAtmosphere.js?v=pa1";
+import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST } from "./pubAtmosphere.js?v=hap1";
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet, walletProfile } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 import { initQuizBandit, onQuizRender, onQuizJoined, onOwnerUnlocked } from "./quiz-bandit.js";
@@ -21,7 +21,8 @@ let hapLast = 0;
 // Gavin (26 Dec 2026): the spring knock turns down / off with the sound — skip it when sound is muted
 // or the Sound volume dial is below halfway (under 50%).
 export function springAllowed() {
-  try { return !A.sound.muted && Number(A.sound.master) >= 0.5; } catch { return true; }
+  try { // Silent at or below halfway (27 Dec 2026): strictly above 50%.
+  return !A.sound.muted && Number(A.sound.master) > 0.5; } catch { return true; }
 }
 export function springKnock() {
   if (!springAllowed()) { hapNote("skipped-quiet"); return; }
