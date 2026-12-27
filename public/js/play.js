@@ -836,17 +836,19 @@ function revealResultSound() {
 const aoaSfxApi = () => (typeof window !== "undefined" ? window.AoaSfx || null : null);
 const aoaLevel = () => { try { return A.sound.muted ? 0 : Number(A.sound.master) || 0; } catch { return 0; } };
 let aoaBedWanted = false;
+const AOA_QUIZ_MUSIC_ON = false; // central switch: quiz background music off (Gavin, 27 Dec 2026)
 const AOA_MUSIC_INTERVALS = new Set(["lobby", "reveal", "leaderboard", "tiebreakReveal", "bonusReveal", "winner_reveal", "finished"]);
 function aoaStinger(fn) { const a = aoaSfxApi(); if (!a) return; try { a.configure({ level: aoaLevel }); fn(a); } catch {} }
 function aoaBedFor(state) {
   const a = aoaSfxApi(); if (!a || !state) return;
   // Interval-only music (Gavin, 27 Dec 2026): tunes only in the lobby, answer reveals / scoreboard between questions,
   // tiebreak & bonus reveals, and the finished / Refreshment Break screens. Silent during questions, tiebreaks and bonus questions.
-  const want = AOA_MUSIC_INTERVALS.has(state.phase);
+  // Quiz music OFF completely (Gavin, 27 Dec 2026): no background tune bed in any phase. Set true to restore interval music.
+  const want = AOA_QUIZ_MUSIC_ON && AOA_MUSIC_INTERVALS.has(state.phase);
   try {
     a.configure({ level: aoaLevel });
     if (want && !aoaBedWanted) { aoaBedWanted = true; a.bedStart({ gain: 0.18 }); }
-    else if (!want && aoaBedWanted) { aoaBedWanted = false; a.bedStop(); }
+    else if (!want) { aoaBedWanted = false; a.bedStop(); }
   } catch {}
 }
 let aoaBonusArmed = true, aoaPodiumFlip = 0;
@@ -906,7 +908,7 @@ function syncStudioBeds(prev, phase) {
   if ((phase === "question" && A.isLightsDownMoment(st)) || phase === "tiebreak") {
     const key = studioKey();
     if (studioHold !== key) { studioHold = key; A.lightsDownDrop(); }
-    A.startTensionPulse();
+    if (AOA_QUIZ_MUSIC_ON) A.startTensionPulse(); else A.stopTensionPulse(); // tension loop is background music: off
   } else {
     A.stopTensionPulse();
     studioHold = "";
@@ -941,7 +943,7 @@ function loop() {
     else if (st.solo) studioCountdown(rem);
   }
   if (st.solo && st.paused && (st.phase === "question" || st.phase === "tiebreak")) A.stopStudioBeds();
-  else if (st.solo && !st.paused && (st.phase === "question" || st.phase === "tiebreak") && A.isLightsDownMoment(st)) A.startTensionPulse();
+  else if (st.solo && !st.paused && (st.phase === "question" || st.phase === "tiebreak") && A.isLightsDownMoment(st)) if (AOA_QUIZ_MUSIC_ON) A.startTensionPulse(); else A.stopTensionPulse(); // tension loop is background music: off
 }
 function tickCheck(rem) {
   if (st.paused) { if (st.solo) A.stopCountdownSlice(); return; }
