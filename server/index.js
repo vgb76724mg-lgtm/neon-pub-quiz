@@ -1,5 +1,6 @@
 // Arcades on Acid: Neon Pub Quiz — Node + Express + ws. LOCAL build (JS47). Free play only: fun points, no cash, no cash-out.
 import express from "express";
+import { mountTraffic } from "./aoaTrafficRelay.js"; // anonymous Players & Traffic relay (JS47)
 import http from "node:http";
 import os from "node:os";
 import fs from "node:fs";
@@ -126,6 +127,15 @@ export function createQuizServer(opts = {}) {
 
   app.get("/api/info", (_q, res) => res.set("Cache-Control", "no-store").json({ lan: lanAddresses(), game: "Neon Pub Quiz", credit: "JS47", maxPlayers: MAX_PLAYERS }));
   app.get("/api/avatars", (_q, res) => res.json({ cast: [...AVATAR_IDS], fun: FUN_AVATARS }));
+  // PLAYERS & TRAFFIC (JS47): light anonymous room snapshot; counts only, no names or wallet ids.
+  const pmSeen = new Map();
+  mountTraffic(app, "quiz", () => [...rooms.values()].map((room) => {
+    const k = pmSeen.get(room.code) || { finished: 0, st: "" };
+    if (room.phase === "finished" && k.st !== "finished") k.finished++;
+    k.st = room.phase; pmSeen.set(room.code, k);
+    const humans = [...room.players.values()].filter((p) => !p.isHouse && (!p.sockets || p.sockets.size > 0)).length;
+    return { code: room.code, players: humans, tvs: room.hosts.size, started: room.gameNo || 0, finished: k.finished, state: room.phase, venue: room.venueName || "" };
+  }));
   app.get("/api/pack", (_q, res) => res.json({ pack: PACK.pack, questions: PACK.questions.length, rounds: PACK.rounds, tiebreakers: PACK.tiebreakers.length }));
   app.get("/qr.svg", (req, res) => {
     const text = String(req.query.text || "").slice(0, 200);
