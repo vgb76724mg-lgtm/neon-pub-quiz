@@ -124,6 +124,13 @@ export function createQuizServer(opts = {}) {
     res.send(AOA_VCARD);
   });
 
+
+// Hello TV (item 10 fold-in, JS47): public list of room codes currently open, for the Hub "Live TV game on right now" shortcut.
+app.get("/api/live-tv", (_req, res) => {
+  let codes = [];
+  try { codes = [...rooms.keys()].map(String); } catch { codes = []; }
+  res.set("Cache-Control", "no-store").json({ rooms: codes });
+});
   app.get("/api/info", (_q, res) => res.set("Cache-Control", "no-store").json({ lan: lanAddresses(), game: "Neon Pub Quiz", credit: "JS47", maxPlayers: MAX_PLAYERS }));
   app.get("/api/avatars", (_q, res) => res.json({ cast: [...AVATAR_IDS], fun: FUN_AVATARS }));
   app.get("/api/pack", (_q, res) => res.json({ pack: PACK.pack, questions: PACK.questions.length, rounds: PACK.rounds, tiebreakers: PACK.tiebreakers.length }));

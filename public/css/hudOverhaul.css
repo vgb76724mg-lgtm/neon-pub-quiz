@@ -20,7 +20,7 @@ body.tv, body.phone {
 
 /* ---------- Stage lighting rig (fixed, never catches taps) ---------- */
 #hudRig { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; opacity: 1; }
-body.tv > :not(#hudRig):not(.sheet):not(.hostpanel):not(.credit):not(#aoaWelcome):not(.hintpill):not(.toast):not(.banditpop):not(.fgWinLights):not(.confetti), body.phone > :not(#hudRig):not(.sheet):not(.statspanel):not(.credit):not(#aoaWelcome):not(.hintpill):not(.toast):not(.banditpop):not(.fgWinLights):not(.pubbanter):not(.confetti) { position: relative; z-index: 1; }
+body.tv > :not(#hudRig):not(.sheet):not(.hostpanel):not(.credit):not(#aoaWelcome):not(.hintpill):not(.toast):not(.banditpop):not(.fgWinLights):not(.confetti), body.phone > :not(#hudRig):not(.sheet):not(.statspanel):not(.credit):not(#aoaWelcome):not(.hintpill):not(.toast):not(.banditpop):not(.fgWinLights):not(.pubbanter):not(.confetti):not(#aoaPutOnTv):not(#aoaHomeHint) { position: relative; z-index: 1; }
 body.tv > header.topbar, body.phone > header.topbar { z-index: 3; }
 body.tv > .sheet, body.phone > .sheet { z-index: 50; }
 body.tv > .hostpanel { z-index: 40; }
