@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
+import { installVenueWs } from "./aoaVenueSide.js";
 import { qrSvgPath } from "../shared/qr.js";
 import { speedStatic, keepMediaCache } from "./speedStatic.js";
 import { createChampionStore } from "./champion.js";
@@ -1298,6 +1299,7 @@ app.get("/api/live-tv", (_req, res) => {
   const gc = setInterval(() => { const now = Date.now(); for (const r of rooms.values()) if (!r.hosts.size && ![...r.players.values()].some(p => p.sockets.size) && now - r.createdAt > 6 * 3600e3) { clearTimers(r); clearTimeout(r.breakTimer); rooms.delete(r.code); } }, 600e3);
   server.on("close", () => { clearInterval(hb); clearInterval(gc); for (const r of rooms.values()) { clearTimers(r); clearTimeout(r.breakTimer); } });
   server.__quizRooms = rooms; server.__wss = wss;
+  installVenueWs(wss, app, "quiz");
   return { app, server, wss, rooms };
 }
 
