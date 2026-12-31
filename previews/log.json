@@ -1,0 +1,306 @@
+[
+ {
+  "glow": "bz-wait",
+  "states": [
+   "buzz armed bzWait :: FINGERS ONBUZZERS…",
+   "buzz armed bzWait :: FINGERS ONBUZZERS…",
+   "buzz armed bzWait :: FINGERS ONBUZZERS…"
+  ],
+  "t": "0.1",
+  "label": "bonus start (armed?)",
+  "phase": "bonus",
+  "tie": {
+   "stage": "armed",
+   "buzzed": null,
+   "out": [],
+   "idx": 1
+  },
+  "tv": "⚡ BUZZER ROUND · Q1/5 | Listen to the question… | FINGERS ON BUZZERS… | Chris | 200 pts | Paul | 300 pts | Nan | 300 pts | Which Lancashire town is famous for its black pudding?",
+  "phones": [
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | Question coming… fingers on buzzers | FINGERS ON | BUZZERS… | Which Lancashire town is famous for its black pudding? | Hold your finger… don't jump the gun!",
+    "buzz": "buzz armed bzWait",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "1"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | Question coming… fingers on buzzers | FINGERS ON | BUZZERS… | Which Lancashire town is famous for its black pudding? | Hold your finger… don't jump the gun!",
+    "buzz": "buzz armed bzWait",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "15"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | Question coming… fingers on buzzers | FINGERS ON | BUZZERS… | Which Lancashire town is famous for its black pudding? | Hold your finger… don't jump the gun!",
+    "buzz": "buzz armed bzWait",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "15"
+   }
+  ]
+ },
+ {
+  "glow": "bz-wait",
+  "states": [
+   "buzz armed bzWait :: FINGERS ONBUZZERS…",
+   "buzz armed bzWait :: FINGERS ONBUZZERS…",
+   "buzz armed locked bzWait bzLocked :: TOOEARLY!"
+  ],
+  "t": "1.5",
+  "label": "after Nan early buzz",
+  "phase": "bonus",
+  "tie": {
+   "stage": "armed",
+   "buzzed": null,
+   "out": [],
+   "idx": 1
+  },
+  "tv": "⚡ BUZZER ROUND · Q1/5 | Listen to the question… | FINGERS ON BUZZERS… | Chris | 200 pts | Paul | 300 pts | Nan | 300 pts | Which Lancashire town is famous for its black pudding?",
+  "phones": [
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | Question coming… fingers on buzzers | FINGERS ON | BUZZERS… | Which Lancashire town is famous for its black pudding? | Hold your finger… don't jump the gun!",
+    "buzz": "buzz armed bzWait",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "14"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | Question coming… fingers on buzzers | FINGERS ON | BUZZERS… | Which Lancashire town is famous for its black pudding? | Hold your finger… don't jump the gun!",
+    "buzz": "buzz armed bzWait",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "14"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | Question coming… fingers on buzzers | TOO | EARLY! | Which Lancashire town is famous for its black pudding? | Too early! Your buzzer is locked for 1 second.",
+    "buzz": "buzz armed locked bzWait bzLocked",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "14"
+   }
+  ]
+ },
+ {
+  "glow": "bz-live",
+  "states": [
+   "buzz live bzReady :: READYBUZZ!",
+   "buzz live bzReady :: READYBUZZ!",
+   "buzz live bzReady :: READYBUZZ!"
+  ],
+  "t": "2.5",
+  "label": "buzzers live",
+  "phase": "bonus",
+  "tie": {
+   "stage": "buzz",
+   "buzzed": null,
+   "out": [],
+   "idx": 1
+  },
+  "tv": "⚡ BUZZER ROUND · Q1/5 | First to buzz gets to answer! | BUZZERS LIVE — GO! | Chris | 200 pts | Paul | 300 pts | Nan | 300 pts | Which Lancashire town is famous for its black pudding?",
+  "phones": [
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | BUZZERS LIVE — GO! | READY | BUZZ! | Which Lancashire town is famous for its black pudding? | First to buzz gets to answer!",
+    "buzz": "buzz live bzReady",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "13"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | BUZZERS LIVE — GO! | READY | BUZZ! | Which Lancashire town is famous for its black pudding? | First to buzz gets to answer!",
+    "buzz": "buzz live bzReady",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "13"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | BUZZERS LIVE — GO! | READY | BUZZ! | Which Lancashire town is famous for its black pudding? | First to buzz gets to answer!",
+    "buzz": "buzz live bzReady",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "13"
+   }
+  ]
+ },
+ {
+  "glow": "bz-locked",
+  "states": [
+   "buzz live bzSlow :: TOOSLOW",
+   "buzz live hidden :: BUZZNOW!!",
+   "buzz live bzSlow :: TOOSLOW"
+  ],
+  "t": "4.1",
+  "label": "Paul buzzed",
+  "phase": "bonus",
+  "tie": {
+   "stage": "answer",
+   "buzzed": "Paul",
+   "out": [],
+   "idx": 1
+  },
+  "tv": "⚡ BUZZER ROUND · Q1/5 | ⚡ BUZZED IN FIRST | Paul | Your answer? | Which Lancashire town is famous for its black pudding? | A | Preston | B | Bolton | C | Bury | D | Wigan | 6",
+  "phones": [
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | 🔒 Paul buzzed first! | TOO | SLOW | Which Lancashire town is famous for its black pudding? | Too slow this time — see if they get it right… | 6",
+    "buzz": "buzz live bzSlow",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "6"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | YOU'RE IN! Pick your answer | Which Lancashire town is famous for its black pudding? | A | Preston | ? | B | Bolton | ? | C | Bury | ? | D | Wigan | ? | 6",
+    "buzz": "buzz live hidden",
+    "buzzBox": [
+     0,
+     0,
+     0
+    ],
+    "secs": "6"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | 🔒 Paul buzzed first! | TOO | SLOW | Which Lancashire town is famous for its black pudding? | Too slow this time — see if they get it right… | 6",
+    "buzz": "buzz live bzSlow",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "6"
+   }
+  ]
+ },
+ {
+  "glow": "bz-locked",
+  "states": [
+   "buzz live hidden :: BUZZNOW!!",
+   "buzz live hidden :: BUZZNOW!!",
+   "buzz live hidden :: BUZZNOW!!"
+  ],
+  "t": "6.6",
+  "label": "Paul answered option 0",
+  "phase": "bonusReveal",
+  "tie": {
+   "stage": "answer",
+   "buzzed": "Paul",
+   "out": [
+    "Paul"
+   ],
+   "idx": 1
+  },
+  "tv": "⚡ BUZZER ROUND · Q1/5 | Chris | 200 pts | Paul | 300 pts | Nan | 300 pts | Which Lancashire town is famous for its black pudding? | A | Preston | B | Bolton | C | Bury | D | Wigan | Paul — WRONG Buzzers open again!",
+  "phones": [
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | ✗ Paul — wrong | Which Lancashire town is famous for its black pudding? | A | Preston | B | Bolton | C | Bury | D | Wigan | Buzzers opening again for everyone else…",
+    "buzz": "buzz live hidden",
+    "buzzBox": [
+     0,
+     0,
+     0
+    ],
+    "secs": "4"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | ✗ Paul — wrong | Which Lancashire town is famous for its black pudding? | A | Preston | B | Bolton | C | Bury | D | Wigan | Buzzers opening again for everyone else…",
+    "buzz": "buzz live hidden",
+    "buzzBox": [
+     0,
+     0,
+     0
+    ],
+    "secs": "4"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | ✗ Paul — wrong | Which Lancashire town is famous for its black pudding? | A | Preston | B | Bolton | C | Bury | D | Wigan | Buzzers opening again for everyone else…",
+    "buzz": "buzz live hidden",
+    "buzzBox": [
+     0,
+     0,
+     0
+    ],
+    "secs": "4"
+   }
+  ]
+ },
+ {
+  "glow": "bz-live",
+  "states": [
+   "buzz live bzReady :: READYBUZZ!",
+   "buzz live hidden :: BUZZNOW!!",
+   "buzz live bzReady :: READYBUZZ!"
+  ],
+  "t": "8.7",
+  "label": "t+0",
+  "phase": "bonus",
+  "tie": {
+   "stage": "buzz",
+   "buzzed": null,
+   "out": [
+    "Paul"
+   ],
+   "idx": 1
+  },
+  "tv": "⚡ BUZZER ROUND · Q1/5 | Wrong answer — buzzers open again for everyone else! | BACK TO THE BUZZERS — WHO'S NEXT? | Chris | 200 pts | Paul | 300 pts | Nan | 300 pts | Which Lancashire town is famous for its black pudding?",
+  "phones": [
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | BACK TO THE BUZZERS — WHO'S NEXT? | READY | BUZZ! | Which Lancashire town is famous for its black pudding? | First to buzz gets to answer!",
+    "buzz": "buzz live bzReady",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "11"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | BACK TO THE BUZZERS — WHO'S NEXT? | Which Lancashire town is famous for its black pudding? | You're locked out of this question — back in for the next one.",
+    "buzz": "buzz live hidden",
+    "buzzBox": [
+     0,
+     0,
+     0
+    ],
+    "secs": "11"
+   },
+   {
+    "txt": "⚡ BUZZER ROUND · Q1/5 | BACK TO THE BUZZERS — WHO'S NEXT? | READY | BUZZ! | Which Lancashire town is famous for its black pudding? | First to buzz gets to answer!",
+    "buzz": "buzz live bzReady",
+    "buzzBox": [
+     390,
+     422,
+     416
+    ],
+    "secs": "11"
+   }
+  ]
+ }
+]

@@ -27,14 +27,14 @@ test("extra pack: 100 original multiple-choice questions, all valid, credit JS47
   assert.ok(curve.length >= 6 && curve.length <= 8, "6-8 'who originally recorded/sang' curveballs, got " + curve.length);
 });
 
-test("pooled bank: 660 unique valid questions (628 game questions + 32 tie-breakers), no duplicate stems", () => {
+test("pooled bank: 830 unique valid questions (798 game questions + 32 tie-breakers), no duplicate stems", () => {
   const pooled = loadGamePack();
   assert.deepEqual(validatePack(pooled), []);
-  assert.equal(pooled.questions.length, 628);
+  assert.equal(pooled.questions.length, 798);
   assert.equal(pooled.tiebreakers.length, 32);
   const all = [...pooled.questions, ...pooled.tiebreakers];
-  assert.equal(all.length, 660);
-  assert.equal(new Set(all.map(q => q.id)).size, 660, "unique ids");
+  assert.equal(all.length, 830);
+  assert.equal(new Set(all.map(q => q.id)).size, 830, "unique ids");
   for (const q of all) assert.deepEqual(validateQuestion(q), [], q.id);
   // Stems must be unique across the bank. Pre-existing exceptions (before this pack): picture clues that share a
   // prompt but show different pictures, and the bones question asked once as MCQ and once as Closest Guess.

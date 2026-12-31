@@ -146,13 +146,13 @@ test("fresh_venue (default): persists across rooms for the same venue, no repeat
   } finally { closeSrv(srv); }
 });
 
-test("fresh_venue: wraps around cleanly once the 628-question bank is used up", async () => {
+test("fresh_venue: wraps around cleanly once the 798-question bank is used up", async () => {
   const file = tmpFile();
   const srv = await boot(file);
   try {
     const seen = new Set();
     let wrapped = false;
-    for (let g = 0; g < 22; g++) {
+    for (let g = 0; g < 28; g++) {
       const r = await room(srv.port, "Wrap Arms");
       const ids = await play(srv, r, 30);
       assert.equal(new Set(ids).size, 30, "no repeat inside one game");
@@ -161,7 +161,7 @@ test("fresh_venue: wraps around cleanly once the 628-question bank is used up", 
       for (const id of ids) { assert.ok(!seen.has(id), "repeat before wrap " + id); seen.add(id); }
     }
     assert.ok(wrapped, "deck wraps after the bank runs dry");
-    assert.ok(seen.size > 628 - 30, "almost the whole bank used before wrapping: " + seen.size);
+    assert.ok(seen.size > 798 - 30, "almost the whole bank used before wrapping: " + seen.size);
   } finally { closeSrv(srv); }
 });
 
