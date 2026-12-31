@@ -177,7 +177,16 @@ function interceptLeave(original) {
 }
 
 // First-time ghosted micro-nudge (~2.5s, once per phone).
+// Buzzer round (JS47): the banked-spins hint covered the top of the buzzer screen, so keep it hidden while a buzzer round is on.
+const BUZZER_PHASES = new Set(["tiebreak", "bonus", "tiebreakReveal", "bonusReveal"]);
+function buzzerOn() { try { const st = ctx && ctx.getState(); return !!(st && BUZZER_PHASES.has(st.phase)); } catch { return false; } }
+function hideBanditHintInBuzzer() {
+  const on = buzzerOn();
+  document.body.classList.toggle("aoaBuzzerOn", on);
+  if (on) { const pill = $("banditHint"); if (pill) pill.classList.remove("on"); }
+}
 function nudgeBandit() {
+  if (buzzerOn()) return;
   if (lsGet(HINT_KEY, false) === true) return;
   lsSet(HINT_KEY, true);
   let pill = $("banditHint");
@@ -462,6 +471,7 @@ export function onQuizRender() {
   const st = ctx.getState();
   if (ctx.isJoined() && !walletReady) ensureWallet();
   if (st) syncPreset(st);
+  hideBanditHintInBuzzer();
   bankIfDue();
   paintPills();
   renderPodiumBonus();

@@ -20,6 +20,7 @@ body.reduce .bonusclaim { animation: none; }
 .luckyseat { font-size: 16px; font-weight: 900; color: #ff9ff0; text-align: center; text-shadow: 0 0 8px rgba(255,63,209,.7); }
 .bonusfine { font-size: 11px; opacity: .7; text-align: center; }
 .hintpill.bandithint { z-index: 70; }
+body.aoaBuzzerOn #banditHint { display: none !important; }
 
 /* pop-up */
 .banditpop { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 10px; background: rgba(3,2,8,.62); backdrop-filter: blur(3px); }

@@ -1,3 +1,9 @@
+import { mountQuizDialControls } from "./aoaQuizDials.js?v=qd1";
+
+// Device memory for question repeats (JS47): a random id kept on this phone/TV.
+function aoaDeviceId() {
+  try { let id = localStorage.getItem("npq.deviceId"); if (!id || !/^[a-zA-Z0-9_-]{6,64}$/.test(id)) { id = "d" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem("npq.deviceId", id); } return id; } catch { return undefined; }
+}
 import { mountHud } from "./hudOverhaul.js?v=hud1";
 import { mountLandlordAddons, ensureBreakPhone, paintBreakClock, buzzerIconSVG } from "./landlordAddons.js?v=ll1";
 import { wirePubBots, makeBanterLayer } from "./pubBots.js";
@@ -10,6 +16,8 @@ import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswe
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 import { initQuizBandit, onQuizRender, onQuizJoined, onOwnerUnlocked } from "./quiz-bandit.js";
 import { mountSelfieControls, createWinnerRevealPainter, validSelfie } from "./finale.js?v=fin1";
+import { phoneBuzzer, bindHelpers as bzBind, bindRemaining as bzRem, buzzerClock } from "./aoaBuzzerRound.js?v=bz1";
+bzBind({ answersHTML, paintAnswers }); bzRem(remaining);
 const winnerPainter = createWinnerRevealPainter({ root: "pf", canvas: "pfCanvas", caption: "pfCaption", kicker: "pfKicker", win: "pfWin", name: "pfName", score: "pfScore", confetti: "pfConfetti" });
 
 // ---- Short haptic "spring knock" (Gavin, 26 Dec 2026): crisp physical knock on answer taps / big action buttons.
@@ -85,7 +93,7 @@ const USED_KEY = "npq.usedQuestionIds";
 
 const sock = connect(onMsg, () => {
   // reconnect: rejoin with saved pid
-  if (joined && room && pid) sock.send(Object.assign({ t: "join", room, pid, name: $("nameIn").value, avatar: myAvatar(), selfie: mySelfie() }, ownerBits()));
+  if (joined && room && pid) sock.send(Object.assign({ t: "join", room, pid, name: $("nameIn").value, avatar: myAvatar(), selfie: mySelfie() }, ownerBits(), { deviceId: aoaDeviceId() }));
 });
 
 // ---------- join screen ----------
@@ -158,7 +166,7 @@ function doJoin() {
   room = code;
   pid = lsGet("npq.pid." + room, null);
   if (reservedPlain(myName()) && !isOwnerPhone()) { showReservedPrompt(); return; }
-  sock.send(Object.assign({ t: "join", room, pid, name: myName(), avatar: myAvatar(), selfie: mySelfie() }, ownerBits()));
+  sock.send(Object.assign({ t: "join", room, pid, name: myName(), avatar: myAvatar(), selfie: mySelfie() }, ownerBits(), { deviceId: aoaDeviceId() }));
 }
 $("joinBtn").onclick = () => {
   A.unlock();
@@ -191,7 +199,7 @@ function startSolo(bots) {
   A.unlock();
   lsSet("npq.name", myName());
   if (reservedPlain(myName()) && !isOwnerPhone()) { showReservedPrompt(); return; }
-  sock.send(Object.assign({ t: "solo", name: myName(), avatar: myAvatar(), selfie: mySelfie(), questionCount: soloCount, bots, usedQuestionIds: lsGet(USED_KEY, []) }, ownerBits()));
+  sock.send(Object.assign({ t: "solo", name: myName(), avatar: myAvatar(), selfie: mySelfie(), questionCount: soloCount, bots, usedQuestionIds: lsGet(USED_KEY, []) }, ownerBits(), { deviceId: aoaDeviceId() }));
 }
 $("soloBtn").onclick = () => startSolo(0);
 $("soloPubBtn").onclick = () => startSolo(9);
@@ -286,6 +294,9 @@ function render() {
   if (st && st.settings.revealSeconds && $("hRev") && document.activeElement !== $("hRev")) { $("hRev").value = st.settings.revealSeconds; $("hRevV").textContent = st.settings.revealSeconds; }
   if (st && $("hPixWin")) $("hPixWin").checked = st.settings.pixelatedWinnerReveal !== false;
   if (st && $("hBuzzTie")) $("hBuzzTie").checked = st.settings.buzzerTieBreaker !== false;
+  if (st && $("hBzAns")) { const v = st.settings.buzzerAnswerSeconds || 6; $("hBzAns").value = v; $("hBzAnsV").textContent = v; }
+  if (st && $("hBzPen")) { const v = st.settings.buzzerWrongPenalty || 0; $("hBzPen").value = v; $("hBzPenV").textContent = v; }
+  if (st) syncQuizDialsPhone(st.settings);
   syncPubPlay();
 }
 
@@ -796,14 +807,15 @@ function renderTie() {
     if (q) {
       $("tText").classList.remove("hidden"); $("tAnswers").classList.remove("hidden"); $("tText").textContent = q.text;
       if ($("tAnswers").dataset.rv !== q.text + tie.round) { $("tAnswers").innerHTML = answersHTML(q, { disabled: true }); $("tAnswers").dataset.rv = q.text + tie.round; }
-      paintAnswers($("tAnswers"), q, { reveal: true, wrongPick: last && !last.correct ? last.choice : null });
+      paintAnswers($("tAnswers"), q, { reveal: !(tie.hideAnswer), wrongPick: last && !last.correct ? last.choice : null });
       ensureTumblers();
       tTumbler.update({ active: true, answersEl: $("tAnswers"), q, key: "t" + tie.round + q.text, locked: true, reveal: true, picked: you && you.tieChoice != null ? you.tieChoice : (last ? last.choice : null), wrongPick: last && !last.correct ? last.choice : null, type: "tieAnswer" });
     }
-    $("tNote").textContent = q ? "Answer: " + ["A", "B", "C", "D"][q.answer] + " · " + q.options[q.answer] : "";
+    $("tNote").textContent = q && !tie.hideAnswer ? "Answer: " + ["A", "B", "C", "D"][q.answer] + " · " + q.options[q.answer] : "";
   }
+  try { phoneBuzzer(st, you); } catch (e) { console.warn("buzzer layer", e); }
 }
-$("buzzBtn").onclick = () => { A.unlock(); A.buzzer(); sock.send({ t: "buzz" }); };
+$("buzzBtn").onclick = () => { A.unlock(); sock.send({ t: "buzz" }); }; // desk-buzzer sound plays when the server confirms the first buzz
 
 function renderWinner() {
   const w = st.winner; if (!w) return;
@@ -933,6 +945,8 @@ function loop() {
     $("pTimer").classList.toggle("urgent", rem <= 6 && rem > 0 && !st.paused);
     $("pPaused").classList.toggle("hidden", !st.paused);
     tickCheck(rem);
+  } else if ((st.phase === "tiebreak" || st.phase === "bonus") && st.tie && st.tie.mode === "buzzer" && buzzerClock(st, offset, { secs: "tSecs", bar: "tBar", wrap: "tTimer" })) {
+    // TV-show buzzer clock drawn by the buzzer layer
   } else if (st.phase === "tiebreak") {
     const rem = remaining(st, offset) / 1000 / scale;
     const total = st.tie && st.tie.buzzedPid ? (st.tie.mode === "buzzer" ? 8 : 12) : (st.tie && st.tie.mode === "buzzer" ? 17.5 : 15);
@@ -964,6 +978,8 @@ $("hSecs").oninput = () => { $("hSecsV").textContent = $("hSecs").value; };
 $("hRev").onchange = () => sock.send({ t: "settings", revealSeconds: Number($("hRev").value), pin: hpin });
 if ($("hPixWin")) $("hPixWin").onchange = () => sock.send({ t: "settings", pixelatedWinnerReveal: $("hPixWin").checked, pin: hpin });
 if ($("hBuzzTie")) $("hBuzzTie").onchange = () => sock.send({ t: "settings", buzzerTieBreaker: $("hBuzzTie").checked, pin: hpin });
+if ($("hBzAns")) $("hBzAns").onchange = () => sock.send({ t: "settings", buzzerAnswerSeconds: Number($("hBzAns").value), pin: hpin });
+if ($("hBzPen")) $("hBzPen").onchange = () => sock.send({ t: "settings", buzzerWrongPenalty: Number($("hBzPen").value), pin: hpin });
 $("hRev").oninput = () => { $("hRevV").textContent = $("hRev").value; };
 $("hAdd").onclick = () => sock.send({ t: "bots", add: 10, pin: hpin });
 $("hFill").onclick = () => sock.send({ t: "bots", fill: true, pin: hpin });
@@ -1209,3 +1225,5 @@ function syncPubPlay() {
   document.addEventListener("touchend", onFirstTap, { passive: true });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") requestWake(); });
 }
+
+const syncQuizDialsPhone = mountQuizDialControls((m) => sock.send(Object.assign({ pin: hpin }, m)));

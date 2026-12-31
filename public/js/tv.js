@@ -1,3 +1,8 @@
+
+// Device memory for question repeats (JS47): a random id kept on this phone/TV.
+function aoaDeviceId() {
+  try { let id = localStorage.getItem("npq.deviceId"); if (!id || !/^[a-zA-Z0-9_-]{6,64}$/.test(id)) { id = "d" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem("npq.deviceId", id); } return id; } catch { return undefined; }
+}
 import { wirePubBots, makeBanterLayer } from "./pubBots.js";
 // Neon Pub Quiz — TV / host screen. Credit: JS47.
 import { mountHud } from "./hudOverhaul.js?v=hud1";
@@ -8,6 +13,9 @@ import { createPubAtmosphere, mountPlayerSettings, mountOwnerDials, MANU_TOAST }
 import { $, connect, avatarHTML, esc, wireChrome, toast, answersHTML, paintAnswers, remaining, lsGet, lsSet } from "./common.js";
 import { artSVG, iconSVG, pinsSVG } from "./art.js";
 import { createWinnerRevealPainter } from "./finale.js?v=fin1";
+import { mountQuizDialControls } from "./aoaQuizDials.js?v=qd1";
+import { tvBuzzer, bindHelpers as bzBind, bindRemaining as bzRem, buzzerClock } from "./aoaBuzzerRound.js?v=bz1";
+bzBind({ answersHTML, paintAnswers }); bzRem(remaining);
 import { mountLandlordAddons, ensureBreakTV, paintBreakClock, startShowcaseRotation, stopShowcaseRotation, paintSpotlightTV, clearSpotlightClass, buzzerIconSVG } from "./landlordAddons.js?v=ll1";
 const winnerPainter = createWinnerRevealPainter({ root: "finale", canvas: "finCanvas", caption: "finCaption", kicker: "finKicker", win: "finWin", name: "finName", score: "finScore", confetti: "finConfetti" });
 
@@ -50,7 +58,7 @@ let venueTouched = false; // host pressed Set/Clear on this page: don't re-apply
 
 const sock = connect(onMsg, () => {
   const want = new URLSearchParams(location.search).get("room") || lsGet("npq.tv.room", null);
-  sock.send({ t: "host", room: want || undefined, usedQuestionIds: lsGet(USED_KEY, []) });
+  sock.send({ t: "host", room: want || undefined, usedQuestionIds: lsGet(USED_KEY, []), deviceId: aoaDeviceId() });
   // Apply the remembered / bookmarked pub name to this room (also after a reconnect).
   if (!venueTouched && (savedVenue || tvParams.has("pub"))) sock.send({ t: "setVenueName", venueName: savedVenue });
 });
@@ -287,6 +295,7 @@ function renderTie() {
     else if (buzzerMode && last) res.innerHTML = '<span style="color:#ff5a6e">' + esc(last.name) + " — " + (last.choice < 0 ? "TIME'S UP" : "WRONG") + " — PASSING TO RIVALS!</span>";
     else res.innerHTML = last ? (last.correct ? '<span class="neon-cyan">' + esc(last.name) + " got it right!</span>" : '<span style="color:#ff5a6e">' + esc(last.name) + (last.choice < 0 ? " ran out of time" : " got it wrong") + " — back to the buzzers!</span>") : "";
   } else res.classList.add("hidden");
+  try { tvBuzzer(st); } catch (e) { console.warn("buzzer layer", e); }
 }
 
 function renderWinner() {
@@ -443,6 +452,8 @@ function loop() {
     $("qTimer").classList.toggle("urgent", rem <= 6 && rem > 0 && !st.paused);
     $("qPaused").classList.toggle("hidden", !st.paused);
     tickCheck(rem);
+  } else if ((st.phase === "tiebreak" || st.phase === "bonus") && st.tie && st.tie.mode === "buzzer" && buzzerClock(st, offset, { secs: "tieSecs", bar: "tieBar", wrap: "tieTimer" })) {
+    // TV-show buzzer clock drawn by the buzzer layer
   } else if (st.phase === "tiebreak") {
     const rem = remaining(st, offset) / 1000 / scale;
     const total = st.tie && st.tie.buzzedPid ? (st.tie.mode === "buzzer" ? 8 : 12) : (st.tie && st.tie.mode === "buzzer" ? 17.5 : 15);
@@ -487,6 +498,9 @@ $("revRange").oninput = () => { $("revVal").textContent = $("revRange").value; }
 $("speedTog").onchange = () => owner({ t: "settings", speedBonus: $("speedTog").checked });
 if ($("pixWinTog")) $("pixWinTog").onchange = () => owner({ t: "settings", pixelatedWinnerReveal: $("pixWinTog").checked });
 if ($("buzzTieTog")) $("buzzTieTog").onchange = () => owner({ t: "settings", buzzerTieBreaker: $("buzzTieTog").checked });
+// TV-show buzzer owner dials (behind PIN 4444 via owner())
+if ($("tvBzAns")) $("tvBzAns").onchange = () => owner({ t: "settings", buzzerAnswerSeconds: Number($("tvBzAns").value) });
+if ($("tvBzPen")) $("tvBzPen").onchange = () => owner({ t: "settings", buzzerWrongPenalty: Number($("tvBzPen").value) });
 $("hpAdd10").onclick = () => owner({ t: "bots", add: 10 });
 $("hpFill").onclick = () => owner({ t: "bots", fill: true });
 $("hpClear").onclick = () => owner({ t: "bots", clear: true });
@@ -511,6 +525,9 @@ function syncHost() {
   $("speedTog").checked = !!st.settings.speedBonus;
   if ($("pixWinTog")) $("pixWinTog").checked = st.settings.pixelatedWinnerReveal !== false;
   if ($("buzzTieTog")) $("buzzTieTog").checked = st.settings.buzzerTieBreaker !== false;
+  if ($("tvBzAns")) { const v = st.settings.buzzerAnswerSeconds || 6; $("tvBzAns").value = v; $("tvBzAnsV").textContent = v; }
+  if ($("tvBzPen")) { const v = st.settings.buzzerWrongPenalty || 0; $("tvBzPen").value = v; $("tvBzPenV").textContent = v; }
+  syncQuizDialsTV(st.settings);
   if ($("revRange") && document.activeElement !== $("revRange") && st.settings.revealSeconds) { $("revRange").value = st.settings.revealSeconds; $("revVal").textContent = st.settings.revealSeconds; }
   $("hpPause").textContent = st.paused ? "▶ Resume" : "⏸ Pause";
   $("hpStart").textContent = st.phase === "finished" ? "↩ Back to lobby" : "▶ Start";
@@ -607,3 +624,5 @@ function syncPubTv() {
     paint();
   }
 }
+
+const syncQuizDialsTV = mountQuizDialControls((m) => owner(m));

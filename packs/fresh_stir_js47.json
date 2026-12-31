@@ -1,0 +1,2949 @@
+{
+ "pack": "fresh_stir_js47",
+ "title": "Fresh Stir — original pub questions (JS47)",
+ "rounds": [
+  {
+   "id": "gk",
+   "name": "Warm-Up Pot Pourri",
+   "topic": "General Knowledge"
+  },
+  {
+   "id": "uk",
+   "name": "Blighty & Back Streets",
+   "topic": "UK & Local"
+  },
+  {
+   "id": "music",
+   "name": "Tunes at the Bar",
+   "topic": "Music"
+  },
+  {
+   "id": "film",
+   "name": "Picture House",
+   "topic": "Film & TV"
+  },
+  {
+   "id": "sport",
+   "name": "Terrace & Track",
+   "topic": "Sport"
+  },
+  {
+   "id": "history",
+   "name": "Crowns & Chronicles",
+   "topic": "History"
+  },
+  {
+   "id": "geo",
+   "name": "Maps & Miles",
+   "topic": "Geography"
+  },
+  {
+   "id": "pub",
+   "name": "Grub & Grog",
+   "topic": "Food & Drink"
+  },
+  {
+   "id": "science",
+   "name": "Wild & Wonder",
+   "topic": "Science & Nature"
+  },
+  {
+   "id": "fun",
+   "name": "Daft as a Brush",
+   "topic": "Fun & Daft"
+  }
+ ],
+ "questions": [
+  {
+   "id": "stir001",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "easy",
+   "q": "What colour do you get by mixing blue and yellow?",
+   "options": [
+    "Green",
+    "Purple",
+    "Orange",
+    "Brown"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir002",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "easy",
+   "q": "How many minutes are there in a quarter of an hour?",
+   "options": [
+    "20",
+    "15",
+    "25",
+    "30"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir003",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "easy",
+   "q": "What is the largest ocean on Earth?",
+   "options": [
+    "Atlantic",
+    "Indian",
+    "Pacific",
+    "Arctic"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir004",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "easy",
+   "q": "Which shape has three sides?",
+   "options": [
+    "Square",
+    "Pentagon",
+    "Hexagon",
+    "Triangle"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir005",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "medium",
+   "q": "What is the hardest natural substance on Earth?",
+   "options": [
+    "Diamond",
+    "Quartz",
+    "Granite",
+    "Iron"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir006",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "medium",
+   "q": "What is the square root of 144?",
+   "options": [
+    "14",
+    "12",
+    "11",
+    "16"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir007",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "medium",
+   "q": "How many dots are there on a standard die in total?",
+   "options": [
+    "18",
+    "24",
+    "21",
+    "20"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir008",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "medium",
+   "q": "Which instrument measures air pressure?",
+   "options": [
+    "Thermometer",
+    "Hygrometer",
+    "Altimeter",
+    "Barometer"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir009",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "medium",
+   "q": "What is the Roman numeral for 50?",
+   "options": [
+    "L",
+    "C",
+    "D",
+    "X"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir010",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "hard",
+   "q": "What is the smallest prime number?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir011",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "hard",
+   "q": "How many bones are there in the adult human body?",
+   "options": [
+    "208",
+    "201",
+    "206",
+    "212"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir012",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "hard",
+   "q": "Which element has the chemical symbol W?",
+   "options": [
+    "Tin",
+    "Titanium",
+    "Tantalum",
+    "Tungsten"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir013",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "hard",
+   "q": "What is the fear of spiders called?",
+   "options": [
+    "Arachnophobia",
+    "Claustrophobia",
+    "Acrophobia",
+    "Agoraphobia"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir014",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "hard",
+   "q": "How many faces does a dodecahedron have?",
+   "options": [
+    "10",
+    "12",
+    "20",
+    "8"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir015",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "What is the capital of Scotland?",
+   "options": [
+    "Glasgow",
+    "Aberdeen",
+    "Edinburgh",
+    "Dundee"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir016",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "Which river flows through London?",
+   "options": [
+    "Severn",
+    "Trent",
+    "Mersey",
+    "Thames"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir017",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "What colour are traditional British post boxes?",
+   "options": [
+    "Red",
+    "Blue",
+    "Green",
+    "Black"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir018",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "Which city is famous for the Beatles?",
+   "options": [
+    "Manchester",
+    "Liverpool",
+    "Birmingham",
+    "Leeds"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir019",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "What is the name of the British monarch's London residence with the Changing of the Guard?",
+   "options": [
+    "Windsor Castle",
+    "Kensington Palace",
+    "Buckingham Palace",
+    "Tower of London"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": false
+  },
+  {
+   "id": "stir020",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "medium",
+   "q": "In which English county is the city of York?",
+   "options": [
+    "Lancashire",
+    "Cumbria",
+    "Lincolnshire",
+    "North Yorkshire"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir021",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "medium",
+   "q": "What is the longest river wholly in England?",
+   "options": [
+    "Thames",
+    "Severn",
+    "Trent",
+    "Tyne"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir022",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "medium",
+   "q": "What is the nickname of Newcastle United?",
+   "options": [
+    "The Blades",
+    "The Magpies",
+    "The Owls",
+    "The Toffees"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir023",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "medium",
+   "q": "Which English city has a famous cathedral and is known as the home of mustard?",
+   "options": [
+    "York",
+    "Lincoln",
+    "Norwich",
+    "Ely"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir024",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "hard",
+   "q": "Which Scottish loch is the largest by surface area in Great Britain?",
+   "options": [
+    "Loch Ness",
+    "Loch Tay",
+    "Loch Awe",
+    "Loch Lomond"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir025",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "hard",
+   "q": "In which year did the Great Fire of London take place?",
+   "options": [
+    "1666",
+    "1656",
+    "1676",
+    "1605"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir026",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "hard",
+   "q": "What is the name of the clock tower that houses Big Ben?",
+   "options": [
+    "Victoria Tower",
+    "Elizabeth Tower",
+    "Clock Tower North",
+    "Westminster Tower"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir027",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "Which UK country has a dragon on its flag?",
+   "options": [
+    "Scotland",
+    "England",
+    "Wales",
+    "Northern Ireland"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir028",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "medium",
+   "q": "What is the capital of Northern Ireland?",
+   "options": [
+    "Derry",
+    "Lisburn",
+    "Armagh",
+    "Belfast"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir029",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "hard",
+   "q": "Which English county is known as the Garden of England?",
+   "options": [
+    "Kent",
+    "Surrey",
+    "Sussex",
+    "Hampshire"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir030",
+   "round": "music",
+   "category": "music",
+   "difficulty": "easy",
+   "q": "How many strings does a standard guitar have?",
+   "options": [
+    "Four",
+    "Six",
+    "Five",
+    "Seven"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir031",
+   "round": "music",
+   "category": "music",
+   "difficulty": "easy",
+   "q": "Which band sang \"Hey Jude\"?",
+   "options": [
+    "The Rolling Stones",
+    "The Who",
+    "The Beatles",
+    "Queen"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir032",
+   "round": "music",
+   "category": "music",
+   "difficulty": "easy",
+   "q": "What is the highest female singing voice called?",
+   "options": [
+    "Alto",
+    "Tenor",
+    "Bass",
+    "Soprano"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir033",
+   "round": "music",
+   "category": "music",
+   "difficulty": "easy",
+   "q": "Which instrument has black and white keys?",
+   "options": [
+    "Piano",
+    "Violin",
+    "Trumpet",
+    "Drum"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir034",
+   "round": "music",
+   "category": "music",
+   "difficulty": "medium",
+   "q": "Which singer is known as the \"Queen of Pop\"?",
+   "options": [
+    "Cher",
+    "Madonna",
+    "Kylie Minogue",
+    "Beyonce"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir035",
+   "round": "music",
+   "category": "music",
+   "difficulty": "medium",
+   "q": "Which band released the album \"The Dark Side of the Moon\"?",
+   "options": [
+    "Led Zeppelin",
+    "Genesis",
+    "Pink Floyd",
+    "Yes"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir036",
+   "round": "music",
+   "category": "music",
+   "difficulty": "medium",
+   "q": "What nationality is the singer Adele?",
+   "options": [
+    "American",
+    "Irish",
+    "Australian",
+    "British"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir037",
+   "round": "music",
+   "category": "music",
+   "difficulty": "medium",
+   "q": "Which instrument does a drummer mainly play?",
+   "options": [
+    "Drums",
+    "Harp",
+    "Flute",
+    "Cello"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir038",
+   "round": "music",
+   "category": "music",
+   "difficulty": "medium",
+   "q": "Which composer wrote the \"Moonlight Sonata\"?",
+   "options": [
+    "Mozart",
+    "Beethoven",
+    "Bach",
+    "Chopin"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir039",
+   "round": "music",
+   "category": "music",
+   "difficulty": "hard",
+   "q": "How many symphonies did Beethoven complete?",
+   "options": [
+    "Seven",
+    "Eight",
+    "Nine",
+    "Ten"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir040",
+   "round": "music",
+   "category": "music",
+   "difficulty": "hard",
+   "q": "Which instrument is Yo-Yo Ma famous for playing?",
+   "options": [
+    "Violin",
+    "Piano",
+    "Viola",
+    "Cello"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir041",
+   "round": "music",
+   "category": "music",
+   "difficulty": "hard",
+   "q": "What is the term for a piece written for eight players?",
+   "options": [
+    "Octet",
+    "Quartet",
+    "Sextet",
+    "Septet"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir042",
+   "round": "music",
+   "category": "music",
+   "difficulty": "easy",
+   "q": "Which Christmas song begins \"I'm dreaming of a white Christmas\"?",
+   "options": [
+    "Jingle Bells",
+    "White Christmas",
+    "Silent Night",
+    "Frosty the Snowman"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir043",
+   "round": "music",
+   "category": "music",
+   "difficulty": "hard",
+   "q": "Which opera by Bizet features the \"Habanera\"?",
+   "options": [
+    "La Traviata",
+    "Tosca",
+    "Carmen",
+    "Aida"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir044",
+   "round": "film",
+   "category": "film",
+   "difficulty": "easy",
+   "q": "What is the name of the cowboy toy in Toy Story?",
+   "options": [
+    "Buzz",
+    "Rex",
+    "Hamm",
+    "Woody"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir045",
+   "round": "film",
+   "category": "film",
+   "difficulty": "easy",
+   "q": "Which film features a lion cub named Simba?",
+   "options": [
+    "The Lion King",
+    "Madagascar",
+    "Tarzan",
+    "Jungle Book"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir046",
+   "round": "film",
+   "category": "film",
+   "difficulty": "easy",
+   "q": "Who lives in a pineapple under the sea?",
+   "options": [
+    "Patrick Star",
+    "SpongeBob SquarePants",
+    "Squidward",
+    "Mr Krabs"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir047",
+   "round": "film",
+   "category": "film",
+   "difficulty": "easy",
+   "q": "Which wizard school does Harry Potter attend?",
+   "options": [
+    "Beauxbatons",
+    "Durmstrang",
+    "Hogwarts",
+    "Ilvermorny"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir048",
+   "round": "film",
+   "category": "film",
+   "difficulty": "medium",
+   "q": "Who directed the film Jaws?",
+   "options": [
+    "George Lucas",
+    "James Cameron",
+    "Ridley Scott",
+    "Steven Spielberg"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir049",
+   "round": "film",
+   "category": "film",
+   "difficulty": "medium",
+   "q": "Which actor played Jack in Titanic?",
+   "options": [
+    "Leonardo DiCaprio",
+    "Brad Pitt",
+    "Matt Damon",
+    "Tom Cruise"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir050",
+   "round": "film",
+   "category": "film",
+   "difficulty": "medium",
+   "q": "What is the name of the fictional British spy coded 007?",
+   "options": [
+    "Jason Bourne",
+    "James Bond",
+    "Jack Ryan",
+    "Harry Palmer"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir051",
+   "round": "film",
+   "category": "film",
+   "difficulty": "medium",
+   "q": "Which TV show is set in the Yorkshire village of Darrowby and follows vets?",
+   "options": [
+    "Heartbeat",
+    "Emmerdale",
+    "All Creatures Great and Small",
+    "Last of the Summer Wine"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir052",
+   "round": "film",
+   "category": "film",
+   "difficulty": "medium",
+   "q": "Which long-running British soap is set in Albert Square?",
+   "options": [
+    "Coronation Street",
+    "Hollyoaks",
+    "Brookside",
+    "EastEnders"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir053",
+   "round": "film",
+   "category": "film",
+   "difficulty": "hard",
+   "q": "Which film won the first Academy Award for Best Picture?",
+   "options": [
+    "Wings",
+    "Sunrise",
+    "The Jazz Singer",
+    "Metropolis"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir054",
+   "round": "film",
+   "category": "film",
+   "difficulty": "hard",
+   "q": "Who played the Doctor in Doctor Who immediately before David Tennant?",
+   "options": [
+    "Matt Smith",
+    "Christopher Eccleston",
+    "Paul McGann",
+    "Peter Capaldi"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir055",
+   "round": "film",
+   "category": "film",
+   "difficulty": "hard",
+   "q": "Which director made the films Vertigo and Psycho?",
+   "options": [
+    "Orson Welles",
+    "Stanley Kubrick",
+    "Alfred Hitchcock",
+    "Billy Wilder"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir056",
+   "round": "film",
+   "category": "film",
+   "difficulty": "easy",
+   "q": "Which cartoon cat is always chasing Jerry the mouse?",
+   "options": [
+    "Sylvester",
+    "Garfield",
+    "Felix",
+    "Tom"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir057",
+   "round": "film",
+   "category": "film",
+   "difficulty": "medium",
+   "q": "In Friends, what is the name of Ross's pet monkey?",
+   "options": [
+    "Marcel",
+    "George",
+    "Bob",
+    "Charlie"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir058",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "easy",
+   "q": "How many players are there in a football team on the pitch?",
+   "options": [
+    "10",
+    "11",
+    "12",
+    "9"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir059",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "easy",
+   "q": "In which sport would you use a shuttlecock?",
+   "options": [
+    "Tennis",
+    "Squash",
+    "Badminton",
+    "Table tennis"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir060",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "easy",
+   "q": "What colour is the centre of a dartboard?",
+   "options": [
+    "Green",
+    "Black",
+    "Blue",
+    "Red"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir061",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "medium",
+   "q": "Which country has won the most FIFA World Cups?",
+   "options": [
+    "Brazil",
+    "Germany",
+    "Italy",
+    "Argentina"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir062",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "medium",
+   "q": "How long is a marathon in miles, to the nearest mile?",
+   "options": [
+    "25",
+    "26",
+    "24",
+    "27"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir063",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "medium",
+   "q": "In tennis, what is a score of zero called?",
+   "options": [
+    "Nil",
+    "Duck",
+    "Love",
+    "Blank"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir064",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "medium",
+   "q": "Which sport is played at Wimbledon?",
+   "options": [
+    "Cricket",
+    "Golf",
+    "Polo",
+    "Tennis"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir065",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "medium",
+   "q": "How many holes are there on a standard golf course?",
+   "options": [
+    "18",
+    "9",
+    "12",
+    "20"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir066",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "hard",
+   "q": "Which county cricket club plays at Headingley?",
+   "options": [
+    "Lancashire",
+    "Yorkshire",
+    "Nottinghamshire",
+    "Durham"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir067",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "hard",
+   "q": "Which country hosted the 2012 Summer Olympics?",
+   "options": [
+    "China",
+    "Brazil",
+    "United Kingdom",
+    "Greece"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir068",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "easy",
+   "q": "What do you call the official who controls a football match?",
+   "options": [
+    "Umpire",
+    "Linesman",
+    "Steward",
+    "Referee"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir069",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "hard",
+   "q": "How many players are on court for one team in netball?",
+   "options": [
+    "7",
+    "6",
+    "5",
+    "8"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir070",
+   "round": "history",
+   "category": "history",
+   "difficulty": "easy",
+   "q": "Who was the first man to walk on the Moon?",
+   "options": [
+    "Buzz Aldrin",
+    "Neil Armstrong",
+    "Yuri Gagarin",
+    "Michael Collins"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir071",
+   "round": "history",
+   "category": "history",
+   "difficulty": "easy",
+   "q": "What ship sank on its maiden voyage in 1912?",
+   "options": [
+    "Lusitania",
+    "Britannic",
+    "Titanic",
+    "Queen Mary"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir072",
+   "round": "history",
+   "category": "history",
+   "difficulty": "medium",
+   "q": "Which English king had six wives?",
+   "options": [
+    "Henry VII",
+    "Edward VI",
+    "Richard III",
+    "Henry VIII"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir073",
+   "round": "history",
+   "category": "history",
+   "difficulty": "medium",
+   "q": "In which year did the Battle of Hastings take place?",
+   "options": [
+    "1066",
+    "1055",
+    "1076",
+    "1086"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir074",
+   "round": "history",
+   "category": "history",
+   "difficulty": "medium",
+   "q": "Who was British prime minister for most of the Second World War?",
+   "options": [
+    "Neville Chamberlain",
+    "Winston Churchill",
+    "Clement Attlee",
+    "Anthony Eden"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir075",
+   "round": "history",
+   "category": "history",
+   "difficulty": "medium",
+   "q": "Which wall divided Berlin until 1989?",
+   "options": [
+    "Hadrian's Wall",
+    "Great Wall",
+    "Berlin Wall",
+    "Antonine Wall"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir076",
+   "round": "history",
+   "category": "history",
+   "difficulty": "hard",
+   "q": "Which Roman emperor built a wall across northern Britain?",
+   "options": [
+    "Nero",
+    "Claudius",
+    "Trajan",
+    "Hadrian"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir077",
+   "round": "history",
+   "category": "history",
+   "difficulty": "hard",
+   "q": "In which year was the Magna Carta sealed?",
+   "options": [
+    "1215",
+    "1066",
+    "1314",
+    "1415"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir078",
+   "round": "history",
+   "category": "history",
+   "difficulty": "easy",
+   "q": "Who discovered penicillin?",
+   "options": [
+    "Louis Pasteur",
+    "Alexander Fleming",
+    "Edward Jenner",
+    "Joseph Lister"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir079",
+   "round": "history",
+   "category": "history",
+   "difficulty": "medium",
+   "q": "Which queen reigned over Britain for most of the 19th century?",
+   "options": [
+    "Queen Elizabeth I",
+    "Queen Anne",
+    "Queen Victoria",
+    "Queen Mary I"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir080",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "easy",
+   "q": "What is the capital of France?",
+   "options": [
+    "Lyon",
+    "Marseille",
+    "Nice",
+    "Paris"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir081",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "easy",
+   "q": "Which is the largest continent?",
+   "options": [
+    "Asia",
+    "Africa",
+    "Europe",
+    "North America"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir082",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "easy",
+   "q": "On which continent is Egypt?",
+   "options": [
+    "Asia",
+    "Africa",
+    "Europe",
+    "South America"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir083",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "medium",
+   "q": "What is the capital of Australia?",
+   "options": [
+    "Sydney",
+    "Melbourne",
+    "Canberra",
+    "Perth"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir084",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "medium",
+   "q": "Which is the longest river in the world, by most measures?",
+   "options": [
+    "Amazon",
+    "Yangtze",
+    "Mississippi",
+    "Nile"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir085",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "medium",
+   "q": "What is the capital of Canada?",
+   "options": [
+    "Ottawa",
+    "Toronto",
+    "Vancouver",
+    "Montreal"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir086",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "medium",
+   "q": "Mount Everest lies on the border of Nepal and which other country?",
+   "options": [
+    "India",
+    "China",
+    "Bhutan",
+    "Pakistan"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir087",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "hard",
+   "q": "What is the capital of Mongolia?",
+   "options": [
+    "Astana",
+    "Tashkent",
+    "Ulaanbaatar",
+    "Bishkek"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir088",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "hard",
+   "q": "Which country has the most natural lakes?",
+   "options": [
+    "Russia",
+    "USA",
+    "Finland",
+    "Canada"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir089",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "hard",
+   "q": "What is the smallest country in the world?",
+   "options": [
+    "Vatican City",
+    "Monaco",
+    "San Marino",
+    "Liechtenstein"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir090",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "medium",
+   "q": "Which strait separates England from France?",
+   "options": [
+    "Bering Strait",
+    "Strait of Dover",
+    "Strait of Gibraltar",
+    "Cook Strait"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir091",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "easy",
+   "q": "Which fruit is traditionally used to make cider?",
+   "options": [
+    "Pear",
+    "Plum",
+    "Apple",
+    "Cherry"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir092",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "easy",
+   "q": "What type of food is cheddar?",
+   "options": [
+    "Bread",
+    "Meat",
+    "Cake",
+    "Cheese"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir093",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "easy",
+   "q": "Which drink is made from roasted beans?",
+   "options": [
+    "Coffee",
+    "Tea",
+    "Cocoa",
+    "Cola"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir094",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "medium",
+   "q": "Which Italian dish is made with layers of pasta, sauce and cheese?",
+   "options": [
+    "Risotto",
+    "Lasagne",
+    "Gnocchi",
+    "Polenta"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir095",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "medium",
+   "q": "What is the name of the Scottish dish made from sheep's offal?",
+   "options": [
+    "Black pudding",
+    "Cullen skink",
+    "Haggis",
+    "Stovies"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir096",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "medium",
+   "q": "Which spice gives curry its yellow colour?",
+   "options": [
+    "Paprika",
+    "Cumin",
+    "Cinnamon",
+    "Turmeric"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir097",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "medium",
+   "q": "What is sushi rice traditionally seasoned with?",
+   "options": [
+    "Vinegar",
+    "Soy sauce",
+    "Sugar only",
+    "Salt only"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir098",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "hard",
+   "q": "What is the name of the French sauce made from egg yolks, butter and lemon?",
+   "options": [
+    "Bechamel",
+    "Hollandaise",
+    "Veloute",
+    "Espagnole"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir099",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "hard",
+   "q": "Which grape is traditionally used to make Champagne alongside Pinot Noir and Pinot Meunier?",
+   "options": [
+    "Merlot",
+    "Riesling",
+    "Chardonnay",
+    "Syrah"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": false
+  },
+  {
+   "id": "stir100",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "hard",
+   "q": "What spirit is the base of a Mojito?",
+   "options": [
+    "Vodka",
+    "Gin",
+    "Tequila",
+    "Rum"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir101",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "easy",
+   "q": "Which vegetable makes you cry when you chop it?",
+   "options": [
+    "Onion",
+    "Carrot",
+    "Potato",
+    "Leek"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir102",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "medium",
+   "q": "What is a Cornish pasty traditionally filled with?",
+   "options": [
+    "Chicken and ham",
+    "Beef, potato, swede and onion",
+    "Cheese and tomato",
+    "Fish and peas"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir103",
+   "round": "science",
+   "category": "science",
+   "difficulty": "easy",
+   "q": "What gas do plants take in from the air?",
+   "options": [
+    "Oxygen",
+    "Nitrogen",
+    "Carbon dioxide",
+    "Helium"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir104",
+   "round": "science",
+   "category": "science",
+   "difficulty": "easy",
+   "q": "What is frozen water called?",
+   "options": [
+    "Steam",
+    "Snow only",
+    "Hail only",
+    "Ice"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir105",
+   "round": "science",
+   "category": "science",
+   "difficulty": "easy",
+   "q": "Which organ pumps blood around the body?",
+   "options": [
+    "Heart",
+    "Lungs",
+    "Liver",
+    "Kidney"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir106",
+   "round": "science",
+   "category": "science",
+   "difficulty": "medium",
+   "q": "How many chambers does the human heart have?",
+   "options": [
+    "Two",
+    "Four",
+    "Three",
+    "Five"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir107",
+   "round": "science",
+   "category": "science",
+   "difficulty": "medium",
+   "q": "Which planet is the largest in our solar system?",
+   "options": [
+    "Saturn",
+    "Neptune",
+    "Jupiter",
+    "Uranus"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir108",
+   "round": "science",
+   "category": "science",
+   "difficulty": "medium",
+   "q": "What is the process by which plants make food using sunlight?",
+   "options": [
+    "Respiration",
+    "Germination",
+    "Pollination",
+    "Photosynthesis"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir109",
+   "round": "science",
+   "category": "science",
+   "difficulty": "medium",
+   "q": "What is the largest mammal in the world?",
+   "options": [
+    "Blue whale",
+    "Elephant",
+    "Giraffe",
+    "Hippo"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir110",
+   "round": "science",
+   "category": "science",
+   "difficulty": "hard",
+   "q": "What is the speed of light in a vacuum, to the nearest thousand km per second?",
+   "options": [
+    "150,000",
+    "300,000",
+    "30,000",
+    "3,000"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir111",
+   "round": "science",
+   "category": "science",
+   "difficulty": "hard",
+   "q": "Which part of the cell contains the genetic material?",
+   "options": [
+    "Ribosome",
+    "Membrane",
+    "Nucleus",
+    "Cytoplasm"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir112",
+   "round": "science",
+   "category": "science",
+   "difficulty": "hard",
+   "q": "What is the chemical formula for table salt?",
+   "options": [
+    "KCl",
+    "NaOH",
+    "CaCl",
+    "NaCl"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir113",
+   "round": "science",
+   "category": "science",
+   "difficulty": "easy",
+   "q": "How many colours are there in a rainbow?",
+   "options": [
+    "Seven",
+    "Six",
+    "Five",
+    "Eight"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir114",
+   "round": "science",
+   "category": "science",
+   "difficulty": "medium",
+   "q": "Which bird is the largest in the world?",
+   "options": [
+    "Emu",
+    "Ostrich",
+    "Eagle",
+    "Albatross"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir115",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "easy",
+   "q": "What do you call a fake noodle?",
+   "options": [
+    "A faux-ghetti",
+    "A lie-mein",
+    "An impasta",
+    "A fib-fettuccine"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir116",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "easy",
+   "q": "Why did the scarecrow win an award?",
+   "options": [
+    "He was full of straw ideas",
+    "He scared the judges",
+    "He dressed well",
+    "He was outstanding in his field"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir117",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "easy",
+   "q": "What do you call a sleeping dinosaur?",
+   "options": [
+    "A dino-snore",
+    "A stego-snooze",
+    "A rex-nap",
+    "A fossil-doze"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir118",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "easy",
+   "q": "Which month has 28 days?",
+   "options": [
+    "February only",
+    "All of them",
+    "January",
+    "None"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir119",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "medium",
+   "q": "What do you call a bear with no teeth?",
+   "options": [
+    "A toothless teddy",
+    "A soft bear",
+    "A gummy bear",
+    "A bare bear"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir120",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "medium",
+   "q": "Why don't skeletons fight each other?",
+   "options": [
+    "They are too bony",
+    "They lack backbone",
+    "They are spineless only",
+    "They don't have the guts"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir121",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "medium",
+   "q": "What do you call cheese that isn't yours?",
+   "options": [
+    "Nacho cheese",
+    "Stolen cheddar",
+    "Borrowed brie",
+    "Lost cheese"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir122",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "medium",
+   "q": "Why did the bicycle fall over?",
+   "options": [
+    "It lost a wheel",
+    "It was two tired",
+    "It was too fast",
+    "It had no bell"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir123",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "hard",
+   "q": "What do you call a pile of cats?",
+   "options": [
+    "A cat stack",
+    "A purr-amid",
+    "A meowntain",
+    "A whisker heap"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir124",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "hard",
+   "q": "Why did the tomato blush?",
+   "options": [
+    "It was sunburnt",
+    "It was embarrassed by ketchup",
+    "It was ripe",
+    "It saw the salad dressing"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir125",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "easy",
+   "q": "What kind of tree fits in your hand?",
+   "options": [
+    "A palm",
+    "An oak",
+    "A pine",
+    "A birch"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir126",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "medium",
+   "q": "What do you call an alligator in a vest?",
+   "options": [
+    "A snappy dresser",
+    "An investigator",
+    "A croc in a frock",
+    "A reptile gent"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir127",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "hard",
+   "q": "Why did the golfer bring two pairs of trousers?",
+   "options": [
+    "To keep warm",
+    "For a bet",
+    "In case he got a hole in one",
+    "To look smart"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir128",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "easy",
+   "q": "What do cows like to read?",
+   "options": [
+    "Moo-spapers",
+    "Grass clippings",
+    "Dairy diaries",
+    "Cattle-logues"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir129",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "medium",
+   "q": "Which is heavier, a pound of feathers or a pound of bricks?",
+   "options": [
+    "They weigh the same",
+    "Feathers",
+    "Bricks",
+    "Depends on the bird"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir130",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "easy",
+   "q": "How many hours are there in two days?",
+   "options": [
+    "24",
+    "48",
+    "36",
+    "42"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir131",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "easy",
+   "q": "What is the name of the fairy in Peter Pan?",
+   "options": [
+    "Silvermist",
+    "Rosetta",
+    "Tinker Bell",
+    "Iridessa"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir132",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "medium",
+   "q": "How many players are there in a chess game at the start, counting both sides' pieces?",
+   "options": [
+    "16",
+    "24",
+    "30",
+    "32"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": false
+  },
+  {
+   "id": "stir133",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "medium",
+   "q": "Which language has the most native speakers in the world?",
+   "options": [
+    "Mandarin Chinese",
+    "English",
+    "Spanish",
+    "Hindi"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir134",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "hard",
+   "q": "What is the term for a word that reads the same forwards and backwards?",
+   "options": [
+    "Anagram",
+    "Palindrome",
+    "Acronym",
+    "Homonym"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir135",
+   "round": "gk",
+   "category": "gk",
+   "difficulty": "hard",
+   "q": "How many time zones does the world have, roughly, by standard count?",
+   "options": [
+    "12",
+    "36",
+    "24",
+    "48"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir136",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "What is the name of the monster said to live in a Scottish loch?",
+   "options": [
+    "Morgawr",
+    "Kelpie",
+    "Bunyip",
+    "Nessie"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir137",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "Which London market is famous for fruit, vegetables and flowers near the Thames south bank?",
+   "options": [
+    "Borough Market",
+    "Camden Market",
+    "Portobello Road",
+    "Billingsgate"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": false
+  },
+  {
+   "id": "stir138",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "medium",
+   "q": "Which English city is known for its two universities and the river Cam?",
+   "options": [
+    "Oxford",
+    "Cambridge",
+    "Durham",
+    "Bath"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir139",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "medium",
+   "q": "What is the name of the prehistoric stone circle in Wiltshire?",
+   "options": [
+    "Avebury",
+    "Castlerigg",
+    "Stonehenge",
+    "Rollright Stones"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir140",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "medium",
+   "q": "Which British seaside town is famous for its tower, modelled on the Eiffel Tower?",
+   "options": [
+    "Brighton",
+    "Scarborough",
+    "Bournemouth",
+    "Blackpool"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": false
+  },
+  {
+   "id": "stir141",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "hard",
+   "q": "Which is the largest lake in England by area?",
+   "options": [
+    "Windermere",
+    "Ullswater",
+    "Coniston Water",
+    "Derwentwater"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir142",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "hard",
+   "q": "What is the name of the royal residence in Scotland, the monarch's official Scottish home?",
+   "options": [
+    "Balmoral",
+    "Holyrood Palace",
+    "Stirling Castle",
+    "Edinburgh Castle"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": false
+  },
+  {
+   "id": "stir143",
+   "round": "uk",
+   "category": "uk",
+   "difficulty": "easy",
+   "q": "Which animal is the national animal of Scotland?",
+   "options": [
+    "Lion",
+    "Stag",
+    "Unicorn",
+    "Thistle"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir144",
+   "round": "music",
+   "category": "music",
+   "difficulty": "easy",
+   "q": "Which instrument is associated with Scotland and played by blowing into a bag?",
+   "options": [
+    "Harp",
+    "Fiddle",
+    "Accordion",
+    "Bagpipes"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir145",
+   "round": "music",
+   "category": "music",
+   "difficulty": "medium",
+   "q": "Which singer released the album \"21\"?",
+   "options": [
+    "Adele",
+    "Amy Winehouse",
+    "Duffy",
+    "Paloma Faith"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir146",
+   "round": "music",
+   "category": "music",
+   "difficulty": "hard",
+   "q": "How many lines are there in a musical staff?",
+   "options": [
+    "Four",
+    "Five",
+    "Six",
+    "Three"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir147",
+   "round": "music",
+   "category": "music",
+   "difficulty": "medium",
+   "q": "Which band is known for the song \"Wonderwall\"?",
+   "options": [
+    "Blur",
+    "Pulp",
+    "Oasis",
+    "Suede"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir148",
+   "round": "film",
+   "category": "film",
+   "difficulty": "easy",
+   "q": "What is the name of Shrek's donkey friend?",
+   "options": [
+    "Eddie",
+    "Puss",
+    "Dragon",
+    "Donkey"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir149",
+   "round": "film",
+   "category": "film",
+   "difficulty": "medium",
+   "q": "In which TV series would you find the TARDIS?",
+   "options": [
+    "Doctor Who",
+    "Torchwood",
+    "Blake's 7",
+    "Red Dwarf"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir150",
+   "round": "film",
+   "category": "film",
+   "difficulty": "hard",
+   "q": "Which film features the line \"Here's looking at you, kid\"?",
+   "options": [
+    "Gone with the Wind",
+    "Casablanca",
+    "Citizen Kane",
+    "Rebecca"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir151",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "easy",
+   "q": "In which sport do teams try to knock down pins with a ball?",
+   "options": [
+    "Cricket",
+    "Hockey",
+    "Bowling",
+    "Polo"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir152",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "medium",
+   "q": "Which country invented the sport of cricket?",
+   "options": [
+    "Australia",
+    "India",
+    "South Africa",
+    "England"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir153",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "hard",
+   "q": "How many players are there in a rugby league team on the field?",
+   "options": [
+    "13",
+    "15",
+    "11",
+    "12"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir154",
+   "round": "sport",
+   "category": "sport",
+   "difficulty": "medium",
+   "q": "What is the maximum break in snooker?",
+   "options": [
+    "155",
+    "147",
+    "140",
+    "150"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir155",
+   "round": "history",
+   "category": "history",
+   "difficulty": "easy",
+   "q": "Which famous queen of ancient Egypt was the last active ruler of the Ptolemaic Kingdom?",
+   "options": [
+    "Nefertiti",
+    "Hatshepsut",
+    "Cleopatra",
+    "Nefertari"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": false
+  },
+  {
+   "id": "stir156",
+   "round": "history",
+   "category": "history",
+   "difficulty": "medium",
+   "q": "Which war was fought between the North and South of the United States?",
+   "options": [
+    "War of Independence",
+    "War of 1812",
+    "Mexican War",
+    "American Civil War"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir157",
+   "round": "history",
+   "category": "history",
+   "difficulty": "medium",
+   "q": "Which civilisation built Machu Picchu?",
+   "options": [
+    "Inca",
+    "Aztec",
+    "Maya",
+    "Olmec"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir158",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "easy",
+   "q": "Which is the coldest continent?",
+   "options": [
+    "Europe",
+    "Antarctica",
+    "Asia",
+    "North America"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir159",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "medium",
+   "q": "What is the capital of Spain?",
+   "options": [
+    "Barcelona",
+    "Seville",
+    "Madrid",
+    "Valencia"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir160",
+   "round": "geo",
+   "category": "geo",
+   "difficulty": "hard",
+   "q": "Which African country was formerly called Abyssinia?",
+   "options": [
+    "Eritrea",
+    "Sudan",
+    "Somalia",
+    "Ethiopia"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir161",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "easy",
+   "q": "What is the main ingredient of bread?",
+   "options": [
+    "Flour",
+    "Sugar",
+    "Butter",
+    "Salt"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir162",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "medium",
+   "q": "Which country is the origin of the dish paella?",
+   "options": [
+    "Italy",
+    "Spain",
+    "Portugal",
+    "Mexico"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir163",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "hard",
+   "q": "What is the name of the Italian rice dish cooked slowly with stock?",
+   "options": [
+    "Pasta",
+    "Polenta",
+    "Risotto",
+    "Gnocchi"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir164",
+   "round": "pub",
+   "category": "pub",
+   "difficulty": "easy",
+   "q": "Which fruit is known for having its seeds on the outside?",
+   "options": [
+    "Raspberry",
+    "Blackberry",
+    "Blueberry",
+    "Strawberry"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir165",
+   "round": "science",
+   "category": "science",
+   "difficulty": "hard",
+   "q": "What is the study of earthquakes called?",
+   "options": [
+    "Seismology",
+    "Geology",
+    "Meteorology",
+    "Volcanology"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir166",
+   "round": "science",
+   "category": "science",
+   "difficulty": "medium",
+   "q": "Which gas do humans need to breathe to survive?",
+   "options": [
+    "Carbon dioxide",
+    "Oxygen",
+    "Nitrogen",
+    "Hydrogen"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir167",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "easy",
+   "q": "What do you call a fish wearing a bowtie?",
+   "options": [
+    "A smart fish",
+    "A bowfish",
+    "Sofishticated",
+    "A dressed cod"
+   ],
+   "answer": 2,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir168",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "medium",
+   "q": "Why did the cookie go to the doctor?",
+   "options": [
+    "It was burnt",
+    "It was stale",
+    "It was broken",
+    "It felt crummy"
+   ],
+   "answer": 3,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir169",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "hard",
+   "q": "What do you call a lazy kangaroo?",
+   "options": [
+    "A pouch potato",
+    "A sleepy joey",
+    "A hop-stop",
+    "A roo snooze"
+   ],
+   "answer": 0,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  },
+  {
+   "id": "stir170",
+   "round": "fun",
+   "category": "fun",
+   "difficulty": "easy",
+   "q": "What kind of music do mummies listen to?",
+   "options": [
+    "Rock",
+    "Wrap music",
+    "Jazz",
+    "Pop"
+   ],
+   "answer": 1,
+   "fact": "",
+   "type": "mcq",
+   "buzzerOk": true
+  }
+ ],
+ "tiebreakers": []
+}

@@ -16,7 +16,7 @@ import {
   loadPack, loadGamePack, pickQuestions, withShuffledOptions, shuffle, normaliseChoice, rankPlayers, leadersTied,
   normaliseResponse, scoreQuestion, botResponse, qType, isChoiceType, CHOICE_TYPES, TYPE_LABEL,
   MAX_PLAYERS, QUESTION_COUNTS, SCORE,
-  isReservedOwnerName, RESERVED_NAME_MSG,
+  isReservedOwnerName, RESERVED_NAME_MSG, QUIZ_CATEGORIES, categoryOf,
 } from "../shared/quiz.js";
 import { BONUS_DEFAULTS, cleanBonusSettings, computeBonusAward } from "../shared/bonusAward.js";
 import {
@@ -37,7 +37,10 @@ export const SELFIE_MAX_CHARS = 45 * 1024;
 // Finale timings (unscaled ms)
 export const WINNER_REVEAL_MS = 9500;      // ~6.5 s pixel sharpening + ~3 s "WINNER!!" hold, then the podium
 export const BUZZ_ARM_MS = 2500;           // "FINGERS ON BUZZERS..." before "BUZZ NOW!!"
-export const FALSE_START_LOCK_MS = 2500;   // early buzz locks that player out for this buzz attempt
+export const FALSE_START_LOCK_MS = 1000;   // TV-show buzzer: early buzz locks that player out for 1 second (was 2500)
+export const BUZZ_ANSWER_DEFAULT = 6;      // TV-show buzzer: seconds to answer after buzzing (owner dial 5-7)
+export const BUZZ_REOPEN_MIN_MS = 3000;    // reopened buzzers get at least 3 s so the others can react
+export const BUZZ_WRONG_HOLD_MS = 2200;    // short "wrong" beat before the buzzers re-open
 // Landlord post-quiz add-ons
 export const BONUS_POINTS = 100;            // Buzzer Bonus: fun points for the first correct buzz-in answer
 export const BONUS_COUNTS = [5, 10];
@@ -173,7 +176,7 @@ app.get("/api/live-tv", (_req, res) => {
   function makeRoom() {
     const room = {
       code: newCode(), hosts: new Set(), players: new Map(), createdAt: Date.now(),
-      settings: { questionCount: 20, seconds: 24, speedBonus: true, botsAnswer: true, revealSeconds: REVEAL_HOLD_DEFAULT, pixelatedWinnerReveal: true, buzzerTieBreaker: true, ...BONUS_DEFAULTS },
+      settings: { questionCount: 20, seconds: 24, speedBonus: true, botsAnswer: true, revealSeconds: REVEAL_HOLD_DEFAULT, pixelatedWinnerReveal: true, buzzerTieBreaker: true, buzzerAnswerSeconds: BUZZ_ANSWER_DEFAULT, buzzerWrongPenalty: 0, quizCategoriesOff: [], difficultyMix: "balanced", ...BONUS_DEFAULTS },
       phase: "lobby", questions: [], qIndex: -1, timer: null, botTimers: [],
       phaseEndsAt: 0, phaseStartedAt: 0, paused: false, pausedLeft: 0, tick: 0,
       tie: null, winner: null, lastResult: null, solo: false, gameNo: 0,
@@ -241,6 +244,18 @@ app.get("/api/live-tv", (_req, res) => {
   function board(room) {
     const ranked = rankPlayers([...room.players.values()].map(p => ({ pid: p.pid, score: p.score, correct: p.correct, totalMs: p.totalMs, joinedAt: p.joinedAt })));
     return ranked.map(r => ({ ...publicPlayer(room.players.get(r.pid)), rank: r.rank }));
+  }
+  // "Chris @ The Plough" when the player carries a venue (name + pub step from the shared TV build); plain name otherwise.
+  function buzzLabel(p) {
+    if (!p) return null;
+    const v = typeof p.venue === "string" ? p.venue.trim() : "";
+    return v ? p.name + " @ " + v : p.name;
+  }
+  const BUZZ_LIVE_LINES = ["BUZZERS LIVE!", "BUZZERS LIVE — GO!", "BUZZERS ARE LIVE — IN YOU GO!", "LIVE! FIRST BUZZER ANSWERS!"];
+  const BUZZ_REOPEN_LINES = ["BUZZERS OPEN AGAIN!", "BACK TO THE BUZZERS — WHO'S NEXT?", "BUZZERS LIVE AGAIN!", "OPEN AGAIN — HAVE A GO!"];
+  function nextLine(room, key, lines) {
+    room[key] = ((room[key] ?? -1) + 1 + (Math.random() < 0.3 ? 1 : 0)) % lines.length;
+    return lines[room[key]];
   }
   function isTiePhase(room) { return room.phase === "tiebreak" || room.phase === "tiebreakReveal" || room.phase === "bonus" || room.phase === "bonusReveal"; }
   function currentQ(room) {
@@ -319,6 +334,15 @@ app.get("/api/live-tv", (_req, res) => {
       st.tie = {
         round: room.tie.round, contenders: room.tie.contenders.map(pid => publicPlayer(room.players.get(pid))).filter(Boolean),
         buzzedPid: room.tie.buzzedPid, buzzedName: room.tie.buzzedPid && room.players.get(room.tie.buzzedPid) ? room.players.get(room.tie.buzzedPid).name : null,
+        buzzedLabel: room.tie.buzzedPid ? buzzLabel(room.players.get(room.tie.buzzedPid)) : null,
+        buzzSeq: room.tie.buzzSeq || 0,
+        buzzStamp: room.tie.buzzStamp || null,
+        callLine: room.tie.callLine || null,
+        answerSeconds: room.tie.answerSeconds,
+        hideAnswer: !!room.tie.hideAnswer,
+        reopen: !!room.tie.reopen,
+        wrongPenalty: room.settings.buzzerWrongPenalty || 0,
+        buzzWindowLeftMs: room.tie.buzzWindowLeftMs ?? null,
         stage: room.tie.stage, history: room.tie.history, forced: room.tie.forced, out: room.tie.out.map(pid => room.players.get(pid)?.name).filter(Boolean),
         mode: room.tie.mode || "classic",
         buzzOpensAt: room.tie.mode === "buzzer" ? room.tie.buzzOpensAt || 0 : 0,
@@ -365,7 +389,7 @@ app.get("/api/live-tv", (_req, res) => {
       y.tieBuzzed = room.tie.buzzedPid === p.pid;
       y.tieChoice = room.tie.answers[p.pid] ?? null;
       const fs = room.tie.falseStarts && room.tie.falseStarts[p.pid];
-      y.tieFalseStart = !!(room.tie.mode === "buzzer" && fs && fs > Date.now() && room.phase === "tiebreak" && !room.tie.buzzedPid);
+      y.tieFalseStart = !!(room.tie.mode === "buzzer" && fs && fs > Date.now() && (room.phase === "tiebreak" || room.phase === "bonus") && !room.tie.buzzedPid);
       y.tieOut = room.tie.out.includes(p.pid);
     }
     return y;
@@ -454,6 +478,28 @@ app.get("/api/live-tv", (_req, res) => {
   }
 
   // ---------- game flow ----------
+  const QUIZ_CATEGORY_IDS = QUIZ_CATEGORIES.map(c => c[0]);
+  function pickOpts(room) { return { categoriesOff: room.settings.quizCategoriesOff || [], difficultyMix: room.settings.difficultyMix || "balanced" }; }
+  // Recent question ids remembered per phone/TV device, so the same phones are less likely to see repeats on later nights.
+  const deviceSeen = new Map();
+  function deviceUsed(room) {
+    const out = [];
+    for (const id of room.deviceIds || []) for (const q of deviceSeen.get(id) || []) out.push(q);
+    return out;
+  }
+  function rememberDevices(room) {
+    const ids = room.questions.map(q => q.id);
+    for (const id of room.deviceIds || []) {
+      const prev = deviceSeen.get(id) || [];
+      deviceSeen.set(id, [...prev.filter(x => !ids.includes(x)), ...ids].slice(-600));
+    }
+  }
+  function noteDevice(room, id) {
+    if (typeof id !== "string" || !/^[a-zA-Z0-9_-]{6,64}$/.test(id)) return;
+    room.deviceIds = room.deviceIds || new Set();
+    room.deviceIds.add(id);
+  }
+
   function startGame(room, count) {
     if (room.players.size < 1) return false;
     clearTimers(room);
@@ -464,17 +510,18 @@ app.get("/api/live-tv", (_req, res) => {
     if (mode === "weekly_set") {
       // Same fixed set + order for every game this ISO week with this question count.
       const rnd = seededRandom(weeklySetSeed(decks.week(), room.settings.questionCount));
-      picked = pickQuestions(PACK, room.settings.questionCount, rnd, []);
+      picked = pickQuestions(PACK, room.settings.questionCount, rnd, [], pickOpts(room));
       room.usedQuestionIds = new Set(picked.map(q => q.id));
     } else {
       // Fresh Venue Deck: the venue's own used list for this week (shared across its rooms and nights).
       const venueUsed = decks.used(room.venueName);
-      picked = pickQuestions(PACK, room.settings.questionCount, Math.random, venueUsed);
+      picked = pickQuestions(PACK, room.settings.questionCount, Math.random, [...new Set([...venueUsed, ...deviceUsed(room)])], pickOpts(room));
       decks.setUsed(room.venueName, picked.freshUsed);
       room.usedQuestionIds = new Set(picked.freshUsed);
     }
     room.questions = picked;
     room.recycledLast = !!picked.recycled;
+    rememberDevices(room);
     room.qIndex = -1; room.tie = null; room.winner = null; room.revealWinner = null; room.paused = false; room.lastResult = null;
     clearAddons(room);
     resetScores(room);
@@ -626,7 +673,7 @@ app.get("/api/live-tv", (_req, res) => {
     room.paused = false;
     const bag = shuffle(PACK.tiebreakers);
     const buzzer = room.settings.buzzerTieBreaker !== false;
-    room.tie = { contenders: pids.slice(), out: [], round: 0, buzzedPid: null, question: null, bag, history: [], answers: {}, forced, answerSeconds: buzzer ? 8 : 12, buzzSeconds: 15, mode: buzzer ? "buzzer" : "classic", falseStarts: {}, falseStartSeq: 0, lastFalseStartName: null, passed: false };
+    room.tie = { contenders: pids.slice(), out: [], round: 0, buzzedPid: null, question: null, bag, history: [], answers: {}, forced, answerSeconds: buzzer ? (room.settings.buzzerAnswerSeconds || BUZZ_ANSWER_DEFAULT) : 12, buzzSeconds: 15, mode: buzzer ? "buzzer" : "classic", falseStarts: {}, falseStartSeq: 0, lastFalseStartName: null, passed: false };
     tiebreakBuzz(room);
   }
 
@@ -649,11 +696,14 @@ app.get("/api/live-tv", (_req, res) => {
     room.phase = "tiebreak";
     const arm = tie.mode === "buzzer" ? BUZZ_ARM_MS : 0;
     tie.stage = arm ? "armed" : "buzz";
+    tie.hideAnswer = false;
+    tie.callLine = arm ? "QUESTION COMING — FINGERS ON BUZZERS" : nextLine(room, "buzzLiveIdx", BUZZ_LIVE_LINES);
     tie.buzzOpensAt = Date.now() + arm * timeScale;
     if (arm) {
       const t = setTimeout(() => {
         if (room.phase !== "tiebreak" || tie.stage !== "armed" || room.paused) return;
         tie.stage = "buzz";
+        tie.callLine = nextLine(room, "buzzLiveIdx", BUZZ_LIVE_LINES);
         broadcast(room);
       }, arm * timeScale);
       room.botTimers.push(t);
@@ -668,13 +718,20 @@ app.get("/api/live-tv", (_req, res) => {
     for (const pid of tie.contenders.filter(x => !tie.out.includes(x))) {
       const b = room.players.get(pid);
       if (!b || !b.isHouse) continue;
-      const t = setTimeout(() => { if (room.phase === "tiebreak" && !tie.buzzedPid && !room.paused) onBuzz(room, b); }, (arm + 900 + Math.random() * 3500) * timeScale);
+      const t = setTimeout(() => { if (room.phase === "tiebreak" && !tie.buzzedPid && !room.paused) onBuzz(room, b); }, (arm + houseReactionMs(b)) * timeScale);
       room.botTimers.push(t);
     }
     broadcast(room);
   }
 
-  function onBuzz(room, p) {
+  // House Players buzz like people: mostly 0.5-2.2 s after the buzzers go live, quicker ones a bit faster.
+  function houseReactionMs(b) {
+    const skill = b && b.pubKey ? pubRegular(b.pubKey).accuracy : (b && Number.isFinite(b.skill) ? b.skill : 0.6);
+    const base = 450 + Math.random() * 1100 + Math.random() * 700;
+    return Math.round(base + (1 - Math.max(0, Math.min(1, skill))) * 600);
+  }
+
+  function onBuzz(room, p, stamp) {
     const tie = room.tie;
     if (room.phase !== "tiebreak" || room.paused || !tie || tie.buzzedPid) return false;
     if (!tie.contenders.includes(p.pid) || tie.out.includes(p.pid)) return false;
@@ -695,6 +752,8 @@ app.get("/api/live-tv", (_req, res) => {
     tie.buzzedPid = p.pid;
     tie.stage = "answer";
     tie.buzzedAt = Date.now();
+    tie.buzzStamp = String(stamp ?? process.hrtime.bigint());
+    tie.buzzSeq = (tie.buzzSeq || 0) + 1;
     clearTimers(room);
     schedule(room, tie.answerSeconds * 1000, () => tiebreakAnswer(room, p, -1));
     if (p.isHouse) {
@@ -807,29 +866,45 @@ app.get("/api/live-tv", (_req, res) => {
     const mcq = PACK.questions.filter(q => qType(q) === 'mcq' && Array.isArray(q.options) && q.options.length === 4);
     const fresh = mcq.filter(q => !room.usedQuestionIds.has(q.id));
     const tb = PACK.tiebreakers.filter(q => Array.isArray(q.options) && q.options.length === 4);
-    return shuffle(fresh.length >= 10 ? fresh : mcq).concat(shuffle(tb));
+    const off = new Set(room.settings.quizCategoriesOff || []);
+    const allowed = (q) => !off.has(categoryOf(q));
+    const pool = shuffle(fresh.length >= 10 ? fresh : mcq).concat(shuffle(tb)).filter(allowed);
+    // Buzzer questions should be short and snappy to read aloud: short ones first, longer ones only as backup.
+    const short = pool.filter(q => String(q.q || "").length <= 80);
+    const longer = pool.filter(q => String(q.q || "").length > 80);
+    return short.length >= 10 ? short.concat(longer) : pool;
   }
   function startBonus(room, n) {
     clearTimers(room);
     room.paused = false;
     room.bonusRuns = (room.bonusRuns || 0) + 1;
-    room.tie = { bonus: true, bonusTotal: n, bonusScored: [], contenders: [...room.players.keys()], out: [], round: 0, buzzedPid: null, question: null, bag: bonusPool(room), history: [], answers: {}, forced: false, answerSeconds: 8, buzzSeconds: 12, mode: 'buzzer', falseStarts: {}, falseStartSeq: 0, lastFalseStartName: null, passed: false, reopen: false };
+    room.tie = { bonus: true, bonusTotal: n, bonusScored: [], contenders: [...room.players.keys()], out: [], round: 0, buzzedPid: null, question: null, bag: bonusPool(room), history: [], answers: {}, forced: false, answerSeconds: room.settings.buzzerAnswerSeconds || BUZZ_ANSWER_DEFAULT, buzzSeconds: 12, mode: 'buzzer', falseStarts: {}, falseStartSeq: 0, lastFalseStartName: null, passed: false, reopen: false };
     bonusQuestion(room);
   }
-  function armBonus(room, arm) {
+  // arm > 0: question shown, buzzers "armed" (not live yet) for arm ms, then BUZZERS LIVE.
+  // arm = 0: re-open straight to BUZZERS LIVE with the time left on this question's buzzer window.
+  function armBonus(room, arm, windowMs) {
     const tie = room.tie;
-    tie.stage = 'armed';
+    tie.answerSeconds = room.settings.buzzerAnswerSeconds || BUZZ_ANSWER_DEFAULT;
+    tie.hideAnswer = false;
+    const win = windowMs ?? tie.buzzSeconds * 1000;
+    tie.stage = arm ? 'armed' : 'buzz';
+    tie.callLine = arm ? "QUESTION COMING — FINGERS ON BUZZERS" : nextLine(room, "buzzReopenIdx", BUZZ_REOPEN_LINES);
     tie.buzzOpensAt = Date.now() + arm * timeScale;
-    const t = setTimeout(() => {
-      if (room.phase !== 'bonus' || tie.stage !== 'armed' || room.paused) return;
-      tie.stage = 'buzz';
-      broadcast(room);
-    }, arm * timeScale);
-    room.botTimers.push(t);
-    schedule(room, arm + tie.buzzSeconds * 1000, () => bonusTimeout(room));
+    if (arm) {
+      const t = setTimeout(() => {
+        if (room.phase !== 'bonus' || tie.stage !== 'armed' || room.paused) return;
+        tie.stage = 'buzz';
+        tie.callLine = nextLine(room, "buzzLiveIdx", BUZZ_LIVE_LINES);
+        broadcast(room);
+      }, arm * timeScale);
+      room.botTimers.push(t);
+    }
+    tie.buzzLiveAt = tie.buzzOpensAt;
+    schedule(room, arm + win, () => bonusTimeout(room));
     for (const b of room.players.values()) {
       if (!b.isHouse || tie.out.includes(b.pid)) continue;
-      const bt = setTimeout(() => { if (room.phase === 'bonus' && !tie.buzzedPid && !room.paused && !tie.out.includes(b.pid)) bonusBuzz(room, b); }, (arm + 1200 + Math.random() * 4000) * timeScale);
+      const bt = setTimeout(() => { if (room.phase === 'bonus' && !tie.buzzedPid && !room.paused && !tie.out.includes(b.pid) && tie.stage === 'buzz') bonusBuzz(room, b); }, (arm + houseReactionMs(b)) * timeScale);
       room.botTimers.push(bt);
     }
   }
@@ -838,6 +913,7 @@ app.get("/api/live-tv", (_req, res) => {
     const tie = room.tie;
     tie.round++;
     tie.out = []; tie.buzzedPid = null; tie.answers = {}; tie.falseStarts = {}; tie.passed = false; tie.lastCorrect = null; tie.reopen = false;
+    tie.buzzWindowLeftMs = null; tie.hideAnswer = false;
     const src = tie.bag[(tie.round - 1) % tie.bag.length];
     tie.question = withShuffledOptions(src, ROUND_BY_ID[src.round] || { name: 'Buzzer Bonus', topic: 'Bonus' });
     if (src.id) room.usedQuestionIds.add(src.id);
@@ -854,6 +930,7 @@ app.get("/api/live-tv", (_req, res) => {
     tie.history.push({ round: tie.round, pid: null, name: '', choice: -1, correct: false, answer: tie.question.answer, nobody: true });
     tie.lastCorrect = false;
     tie.reopen = false;
+    tie.hideAnswer = false;
     room.phase = 'bonusReveal';
     schedule(room, BONUS_REVEAL_MS, () => afterBonusReveal(room));
     broadcast(room);
@@ -864,7 +941,7 @@ app.get("/api/live-tv", (_req, res) => {
     if (tie.buzzedPid) { const b = room.players.get(tie.buzzedPid); if (b) return bonusAnswer(room, b, -1); }
     bonusTimeout(room);
   }
-  function bonusBuzz(room, p) {
+  function bonusBuzz(room, p, stamp) {
     const tie = room.tie;
     if (room.phase !== 'bonus' || room.paused || !tie || tie.buzzedPid) return false;
     if (tie.out.includes(p.pid)) return false;
@@ -881,6 +958,11 @@ app.get("/api/live-tv", (_req, res) => {
     tie.buzzedPid = p.pid;
     tie.stage = 'answer';
     tie.buzzedAt = Date.now();
+    // First buzz wins: decided here on the server by arrival order, stamped with the server's receive time.
+    tie.buzzStamp = String(stamp ?? process.hrtime.bigint());
+    tie.buzzSeq = (tie.buzzSeq || 0) + 1;
+    // Freeze the buzzer window: the others get whatever was left when this buzz landed.
+    tie.buzzWindowLeftMs = Math.max(0, Math.round((room.phaseEndsAt - Date.now()) / timeScale));
     clearTimers(room);
     schedule(room, tie.answerSeconds * 1000, () => bonusAnswer(room, p, -1));
     if (p.isHouse) {
@@ -904,8 +986,11 @@ app.get("/api/live-tv", (_req, res) => {
     clearTimers(room);
     const correct = c >= 0 && c === tie.question.answer;
     tie.answers[p.pid] = c;
-    tie.history.push({ round: tie.round, pid: p.pid, name: p.name, choice: c, correct, answer: tie.question.answer, points: correct ? BONUS_POINTS : 0 });
+    const penalty = correct ? 0 : (room.settings.buzzerWrongPenalty || 0);
+    if (penalty) p.score = Math.max(0, p.score - penalty);
+    tie.history.push({ round: tie.round, pid: p.pid, name: p.name, label: buzzLabel(p), choice: c, correct, answer: tie.question.answer, points: correct ? BONUS_POINTS : -penalty, penalty });
     tie.reopen = false;
+    tie.hideAnswer = false;
     if (correct) {
       p.score += BONUS_POINTS;
       tie.bonusScored.push({ pid: p.pid, name: p.name, points: BONUS_POINTS, round: tie.round });
@@ -923,7 +1008,8 @@ app.get("/api/live-tv", (_req, res) => {
     room.phase = 'bonusReveal';
     if (alive.length) {
       tie.reopen = true;
-      schedule(room, 2600, () => {
+      tie.hideAnswer = true; // TV show: the answer stays secret while others can still buzz
+      schedule(room, BUZZ_WRONG_HOLD_MS, () => {
         if (room.phase !== 'bonusReveal' || !tie.reopen) return;
         tie.reopen = false;
         bonusReopen(room);
@@ -938,8 +1024,11 @@ app.get("/api/live-tv", (_req, res) => {
     clearTimers(room);
     const tie = room.tie;
     tie.buzzedPid = null; tie.answers = {}; tie.falseStarts = {}; tie.passed = true;
+    tie.hideAnswer = false;
     room.phase = 'bonus';
-    armBonus(room, Math.round(BUZZ_ARM_MS * 0.6));
+    const left = Math.max(BUZZ_REOPEN_MIN_MS, tie.buzzWindowLeftMs ?? tie.buzzSeconds * 1000);
+    tie.buzzWindowLeftMs = left;
+    armBonus(room, 0, left);
     broadcast(room);
   }
   function afterBonusReveal(room) {
@@ -1009,7 +1098,7 @@ app.get("/api/live-tv", (_req, res) => {
       const bonusArm = ph === "bonus";
       const leftArm = room.tie.buzzOpensAt - Date.now();
       const tie = room.tie;
-      const t = setTimeout(() => { if (room.phase === (bonusArm ? "bonus" : "tiebreak") && tie.stage === "armed" && !room.paused) { tie.stage = "buzz"; broadcast(room); } }, Math.max(0, leftArm));
+      const t = setTimeout(() => { if (room.phase === (bonusArm ? "bonus" : "tiebreak") && tie.stage === "armed" && !room.paused) { tie.stage = "buzz"; tie.callLine = nextLine(room, "buzzLiveIdx", BUZZ_LIVE_LINES); broadcast(room); } }, Math.max(0, leftArm));
       room.botTimers.push(t);
     }
     if (ph === "question" && room.settings.botsAnswer) {
@@ -1045,6 +1134,10 @@ app.get("/api/live-tv", (_req, res) => {
     if (typeof m.botsAnswer === "boolean") room.settings.botsAnswer = m.botsAnswer;
     if (typeof m.pixelatedWinnerReveal === "boolean") room.settings.pixelatedWinnerReveal = m.pixelatedWinnerReveal;
     if (typeof m.buzzerTieBreaker === "boolean") room.settings.buzzerTieBreaker = m.buzzerTieBreaker;
+    if (m.buzzerAnswerSeconds !== undefined && Number.isFinite(Number(m.buzzerAnswerSeconds))) room.settings.buzzerAnswerSeconds = clamp(Math.round(Number(m.buzzerAnswerSeconds)), 5, 7);
+    if (Array.isArray(m.quizCategoriesOff)) room.settings.quizCategoriesOff = m.quizCategoriesOff.filter(c => QUIZ_CATEGORY_IDS.includes(c));
+    if (["balanced", "easy", "hard"].includes(m.difficultyMix)) room.settings.difficultyMix = m.difficultyMix;
+    if (m.buzzerWrongPenalty !== undefined && Number.isFinite(Number(m.buzzerWrongPenalty))) room.settings.buzzerWrongPenalty = clamp(Math.round(Number(m.buzzerWrongPenalty)), 0, 100);
     if (m.revealSeconds !== undefined && Number.isFinite(Number(m.revealSeconds))) room.settings.revealSeconds = clamp(Math.round(Number(m.revealSeconds)), REVEAL_HOLD_MIN, REVEAL_HOLD_MAX);
     retimeReveal(room);
     Object.assign(room.settings, cleanBonusSettings(m)); // Bonus Bandit owner dials
@@ -1083,6 +1176,7 @@ app.get("/api/live-tv", (_req, res) => {
       if (!room) room = makeRoom();
       if (m.settings) applySettings(room, m.settings);
       mergeUsed(room, m.usedQuestionIds);
+      noteDevice(room, m.deviceId);
       room.hosts.add(ws); ws.room = room; ws.role = "host";
       send(ws, { t: "hosted", code: room.code, lan: lanAddresses() }); send(ws, publicState(room));
       return;
@@ -1102,6 +1196,7 @@ app.get("/api/live-tv", (_req, res) => {
       // Quick solo: one phone hosts its own room and plays (house players optional for company).
       const room = makeRoom();
       room.solo = true;
+      noteDevice(room, m.deviceId);
       applySettings(room, m);
       mergeUsed(room, m.usedQuestionIds);
       const pid = rid();
@@ -1119,6 +1214,7 @@ app.get("/api/live-tv", (_req, res) => {
       let room = rooms.get(String(m.room || "").toUpperCase().trim());
       if (!room && m.room === "ANY") room = [...rooms.values()].filter(r => r.phase === "lobby" && !r.solo).sort((a, b) => b.createdAt - a.createdAt)[0];
       if (!room) return send(ws, { t: "error", code: "no_room", msg: "Room not found — scan the QR code on the TV again, or check the 4 letters" });
+      noteDevice(room, m.deviceId);
       let p = m.pid && room.players.get(String(m.pid));
       if (p && p.isHouse) p = null;
       if (reservedBlocked(cleanName(m.name), m)) return send(ws, { t: "error", code: "reserved_name", msg: RESERVED_NAME_MSG });
@@ -1198,7 +1294,7 @@ app.get("/api/live-tv", (_req, res) => {
     if (m.t === "unlock" && !isController(ws)) { if (String(m.pin || "") === OWNER_PIN) ws.ownerOk = true; send(ws, { t: ws.ownerOk ? "unlocked" : "pinBad" }); return; }
 
     if (p && (m.t === "answer")) { recordResponse(room, p, m); return; }
-    if (p && m.t === "buzz") { if (room.phase === "bonus") bonusBuzz(room, p); else onBuzz(room, p); return; }
+    if (p && m.t === "buzz") { const stamp = process.hrtime.bigint(); if (room.phase === "bonus") bonusBuzz(room, p, stamp); else onBuzz(room, p, stamp); return; }
     if (p && m.t === "tieAnswer") { if (room.phase === "bonus") bonusAnswer(room, p, m.choice); else tiebreakAnswer(room, p, m.choice); return; }
     // Optional quick selfie: add / replace / clear anytime (room memory only).
     if (p && m.t === "selfie") {

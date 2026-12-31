@@ -46,6 +46,7 @@ export const POOLED_PACK_FILES = [
   path.join(ROOT, "packs", "rotherham_local_legends_30.json"),
   path.join(ROOT, "packs", "british_pub_extra_100.json"),
   path.join(ROOT, "packs", "batch_300_questions.json"),
+  path.join(ROOT, "packs", "fresh_stir_js47.json"),
 ];
 export function loadGamePack(files = POOLED_PACK_FILES) {
   const packs = files.map(f => loadPack(f));
@@ -179,9 +180,14 @@ export { TYPE_PLAN };
  * only when the unused bank runs dry is the bank recycled (questions already chosen for THIS game are still never repeated).
  * Returns an array of prepared questions; .recycled; .freshUsed (store as the new usedQuestionIds).
  */
-export function pickQuestions(pack, count, rnd = Math.random, used = []) {
+export function pickQuestions(pack, count, rnd = Math.random, used = [], opts = {}) {
   const n = QUESTION_COUNTS.includes(Number(count)) ? Number(count) : 20;
-  const all = pack.questions;
+  let all = pack.questions;
+  if (Array.isArray(opts.categoriesOff) && opts.categoriesOff.length) {
+    const off = new Set(opts.categoriesOff);
+    const kept = all.filter(q => !off.has(categoryOf(q)));
+    if (kept.length >= n) all = kept;
+  }
   let usedSet = new Set((used || []).filter(id => all.some(q => q.id === id)));
   let recycled = false;
   if (all.every(q => usedSet.has(q.id))) { usedSet = new Set(); recycled = true; }
@@ -230,8 +236,9 @@ export function pickQuestions(pack, count, rnd = Math.random, used = []) {
     const t = bag[Math.floor(rnd() * bag.length)];
     seq.push(byType[t].pop()); last = t;
   }
+  const arranged = arrangeNight(seq, rnd, opts);
   const roundById = Object.fromEntries((pack.rounds || []).map(r => [r.id, r]));
-  const out = seq.map(q => prepareQuestion(q, roundById[q.round], rnd));
+  const out = arranged.map(q => prepareQuestion(q, roundById[q.round], rnd));
   out.recycled = recycled;
   out.freshUsed = [...cycleUsed];
   return out;
@@ -439,4 +446,47 @@ export function leadersTied(players) {
   const top = Math.max(...players.map(p => p.score));
   const tied = players.filter(p => p.score === top);
   return tied.length >= 2 ? tied : [];
+}
+
+/** Category bucket for a question: its own category, else its round (Rotherham local rounds count as UK & Local). */
+export function categoryOf(q) {
+  if (q && q.category) return q.category;
+  const r = q ? String(q.round || "") : "";
+  if (["dalton", "town", "wentworth", "legends"].includes(r) || r.startsWith("rotherham_")) return "uk";
+  return r || "gk";
+}
+export const QUIZ_CATEGORIES = [
+  ["gk", "General knowledge"], ["uk", "UK & local"], ["music", "Music"], ["film", "Film & TV"], ["sport", "Sport"],
+  ["history", "History"], ["geo", "Geography"], ["pub", "Food & drink"], ["science", "Science & nature"], ["fun", "Fun & daft"],
+];
+const DIFF_RANK = { easy: 0, medium: 1, hard: 2 };
+/**
+ * Night order: rounds get harder as they go (easy early, hard late, shaped by the difficulty mix),
+ * and the same category never comes twice in a row where the mix allows it.
+ */
+export function arrangeNight(seq, rnd = Math.random, opts = {}) {
+  const n = seq.length;
+  if (n < 2) return seq.slice();
+  const mix = opts.difficultyMix || "balanced";
+  const target = (i) => {
+    const f = i / (n - 1);
+    if (mix === "easy") return f < 0.6 ? 0 : f < 0.9 ? 1 : 2;
+    if (mix === "hard") return f < 0.15 ? 0 : f < 0.5 ? 1 : 2;
+    return f < 0.34 ? 0 : f < 0.7 ? 1 : 2;
+  };
+  const pool = shuffle(seq, rnd);
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const prev = out.length ? categoryOf(out[out.length - 1]) : null;
+    const want = target(i);
+    let best = -1, bestScore = Infinity;
+    pool.forEach((q, k) => {
+      const d = DIFF_RANK[q.difficulty] ?? 1;
+      let score = Math.abs(d - want) * 2 + rnd() * 0.5;
+      if (categoryOf(q) === prev) score += 10;
+      if (score < bestScore) { bestScore = score; best = k; }
+    });
+    out.push(pool.splice(best, 1)[0]);
+  }
+  return out;
 }
