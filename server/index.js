@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
+import { installVenueWs } from "./aoaVenueSide.js";
 import { qrSvgPath } from "../shared/qr.js";
 import { speedStatic, keepMediaCache } from "./speedStatic.js";
 import { createChampionStore } from "./champion.js";
@@ -125,6 +126,13 @@ export function createQuizServer(opts = {}) {
     res.send(AOA_VCARD);
   });
 
+
+// Hello TV (item 10 fold-in, JS47): public list of room codes currently open, for the Hub "Live TV game on right now" shortcut.
+app.get("/api/live-tv", (_req, res) => {
+  let codes = [];
+  try { codes = [...rooms.keys()].map(String); } catch { codes = []; }
+  res.set("Cache-Control", "no-store").json({ rooms: codes });
+});
   app.get("/api/info", (_q, res) => res.set("Cache-Control", "no-store").json({ lan: lanAddresses(), game: "Neon Pub Quiz", credit: "JS47", maxPlayers: MAX_PLAYERS }));
   app.get("/api/avatars", (_q, res) => res.json({ cast: [...AVATAR_IDS], fun: FUN_AVATARS }));
   // PLAYERS & TRAFFIC (JS47): light anonymous room snapshot; counts only, no names or wallet ids.
@@ -1301,6 +1309,7 @@ export function createQuizServer(opts = {}) {
   const gc = setInterval(() => { const now = Date.now(); for (const r of rooms.values()) if (!r.hosts.size && ![...r.players.values()].some(p => p.sockets.size) && now - r.createdAt > 6 * 3600e3) { clearTimers(r); clearTimeout(r.breakTimer); rooms.delete(r.code); } }, 600e3);
   server.on("close", () => { clearInterval(hb); clearInterval(gc); for (const r of rooms.values()) { clearTimers(r); clearTimeout(r.breakTimer); } });
   server.__quizRooms = rooms; server.__wss = wss;
+  installVenueWs(wss, app, "quiz");
   return { app, server, wss, rooms };
 }
 
