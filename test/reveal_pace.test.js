@@ -36,6 +36,9 @@ async function shutdown(server) {
   await new Promise(r => server.close(r));
 }
 const holdOf = (s) => Math.round((s.endsAt - s.startedAt) / (s.timeScale || 1));
+// The server stamps phaseStartedAt and phaseEndsAt with two separate Date.now() calls, so the measured hold can
+// read 1 ms long (e.g. 10001 for 10000). Allow 2 ms; the 8 s / 9 s / nugget differences being checked are seconds.
+const near = (actual, expected, msg) => assert.ok(Math.abs(actual - expected) <= 2, msg + ": " + actual + " vs " + expected);
 
 test("reveal hold: default 8 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dial 3–10 s", async () => {
   assert.equal(REVEAL_HOLD_DEFAULT, 8);
@@ -59,7 +62,7 @@ test("reveal hold: default 8 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dia
   let rv = await host.untilState(s => s.phase === "reveal");
   const q0 = room.questions[room.qIndex];
   const nug0 = String(q0.nugget || q0.fact || "").trim() ? 2 : 0;
-  assert.equal(holdOf(rv), (8 + nug0) * 1000, "default reveal hold (+nugget extra)");
+  near(holdOf(rv), (8 + nug0) * 1000, "default reveal hold (+nugget extra)");
 
   // Wrong PIN cannot move the dial.
   const stranger = client(port); await stranger.open;
@@ -73,7 +76,7 @@ test("reveal hold: default 8 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dia
   await host.wait(m => m.t === "settingsSaved" && m.settings.revealSeconds === 9);
   assert.equal(room.settings.revealSeconds, 9);
   rv = await host.untilState(s => s.phase === "reveal" && s.settings.revealSeconds === 9);
-  assert.equal(holdOf(rv), (9 + nug0) * 1000, "dial change re-times the live reveal");
+  near(holdOf(rv), (9 + nug0) * 1000, "dial change re-times the live reveal");
 
   // Dial range clamps to 3–10.
   host.send({ t: "settings", revealSeconds: 25, pin: "4444" });
@@ -90,7 +93,7 @@ test("reveal hold: default 8 s + 2 s nugget time, Owner PIN 4444 Reveal Hold dia
   rv = await host.untilState(s => s.phase === "reveal" && s.q.index === 1);
   const q1 = room.questions[1];
   const nug1 = String(q1.nugget || q1.fact || "").trim() ? 2 : 0;
-  assert.equal(holdOf(rv), (8 + nug1) * 1000);
+  near(holdOf(rv), (8 + nug1) * 1000, "next reveal uses the dial + nugget extra");
 
   // Dial is exposed behind the owner PIN on TV and phone host panels.
   const tv = fs.readFileSync(new URL("../public/tv.html", import.meta.url), "utf8");

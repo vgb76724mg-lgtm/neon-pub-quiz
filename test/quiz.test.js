@@ -45,6 +45,31 @@ function answerFor(q, right = true) {
   if (t === "closest_guess") return { t: "answer", value: right ? q.answer : Math.min(q.max, q.answer + Math.round((q.max - q.min) * 0.4)) === q.answer ? q.min : Math.min(q.max, q.answer + Math.round((q.max - q.min) * 0.4)), lock: true };
   if (t === "put_in_order") { const correct = [0, 1, 2, 3].map(k => q.itemKeys.indexOf(k)); return { t: "answer", order: right ? correct : correct.slice().reverse(), lock: true }; }
 }
+// Deterministic pacing (2 Jan 2027, JS47): with timeScale 0.02 a reveal lasted ~160 ms, so the host's "skip"
+// often arrived after the reveal had already moved on and cut the NEXT question short before anyone answered.
+// Hold each reveal on the server until the test has checked it, then move on explicitly.
+async function waitRevealHeld(rm, qi, ms = 15000) {
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms) {
+    if (rm.phase === "reveal" && rm.qIndex === qi) { holdReveal(rm, qi); return; }
+    if (rm.phase === "finished" || String(rm.phase).startsWith("tiebreak") || rm.phase === "winner_reveal" || rm.qIndex > qi) return;
+    await new Promise(r => setTimeout(r, 5));
+  }
+}
+function holdReveal(rm, qi) {
+  if (rm && rm.phase === "reveal" && rm.qIndex === qi) { clearTimeout(rm.timer); rm.timer = null; }
+}
+function advanceFromReveal(host, rm, qi) {
+  if (rm && rm.phase === "reveal" && rm.qIndex === qi) host.send({ t: "skip" });
+}
+
+async function advanceAndSettle(host, rm, qi, ms = 8000) {
+  if (!(rm && rm.phase === "reveal" && rm.qIndex === qi)) return;
+  host.send({ t: "skip" });
+  // Wait until the server has actually left this reveal, so the skip can never land on the next question.
+  const t0 = Date.now();
+  while (rm.phase === "reveal" && rm.qIndex === qi && Date.now() - t0 < ms) await new Promise(r => setTimeout(r, 5));
+}
 function bankSize() { return pack.questions.length; }
 
 test("Mk 2 pack: six question types, all valid, 18+ new non-MCQ questions", () => {
@@ -188,8 +213,8 @@ async function shutdown(server) {
   await new Promise(r => server.close(r));
 }
 
-async function boot() {
-  const { server } = createQuizServer({ timeScale: 0.02 });
+async function boot(timeScale = 0.02) {
+  const { server } = createQuizServer({ timeScale });
   await new Promise(r => server.listen(0, "127.0.0.1", r));
   return { server, port: server.address().port };
 }
@@ -248,10 +273,13 @@ test("30 players join, full 10-question quiz, server scoring, winner for all", a
     if (qi === 0) { await new Promise(r => setTimeout(r, 40)); phones[29].send(answerFor(QQ, true)); }
     // double answer ignored
     phones[0].send({ t: "answer", choice: (correct + 2) % 4, x: 1, y: 1, value: 1, order: [0, 1, 2, 3] });
-    const rv = await host.untilState(s => (s.phase === "reveal" && s.q && s.q.index === qi) || s.phase === "finished" || s.phase.startsWith("tiebreak"));
+    await waitRevealHeld(rm, qi);
+    await host.untilState(s => (s.phase === "reveal" && s.q && s.q.index === qi) || s.phase === "finished" || s.phase.startsWith("tiebreak"), 4000).catch(() => {});
+    const rv = host.state;
+    holdReveal(rm, qi);
     if (rv.phase === "reveal" && CHOICE.includes(rv.q.type)) assert.equal(rv.q.answer, correct);
     if (rv.phase === "reveal" && rv.q.type === "wheres_ball") { assert.ok(rv.q.ball); assert.ok(rv.q.pins.length >= 29, "pins shown on reveal"); }
-    host.send({ t: "skip" });
+    await advanceAndSettle(host, rm, qi);
   }
   const fin = await host.untilState(s => s.phase === "finished" || s.phase.startsWith("tiebreak"), 20000);
   if (fin.phase.startsWith("tiebreak")) {
@@ -461,17 +489,9 @@ test("Mk 2 live: drafts can be adjusted, lock-in, house bots play every type, re
     await a.untilState(() => a.you && a.you.locked, 4000);
     // wait until the bots have answered (or the question already revealed), then reveal this same question
     await host.untilState(s => (s.phase === "reveal" && s.q && s.q.index === qi) || (s.phase === "question" && s.q && s.q.index === qi && s.q.responded >= s.playerCount - 1) || s.phase === "finished" || s.phase.startsWith("tiebreak"));
-    if (rm.phase === "question" && rm.qIndex === qi) host.send({ t: "skip" });
-    const tReveal = Date.now();
-    while (!(rm.phase === "reveal" && rm.qIndex === qi) && rm.phase !== "finished" && !String(rm.phase).startsWith("tiebreak") && Date.now() - tReveal < 12000) {
-      await new Promise(r => setTimeout(r, 10));
-    }
-    if (rm.phase === "reveal" && rm.qIndex === qi) {
-      const held = rm.timer;
-      clearTimeout(held);
-      if (rm.phase === "reveal" && rm.qIndex === qi) { rm.timer = null; rm.paused = true; }
-    }
-    if (rm.phase === "question" && rm.paused) { rm.paused = false; host.send({ t: "skip" }); }
+    // Do not send "skip" to force the reveal: if the question reveals on its own first (everyone answered),
+    // a late skip lands on the reveal and jumps to the next question. Wait for the natural reveal and hold it.
+    await waitRevealHeld(rm, qi, 12000);
     const rv = await host.untilState(s => (s.phase === "reveal" && s.q && s.q.index === qi) || s.phase === "finished" || s.phase.startsWith("tiebreak"), 4000);
     if (rv.phase !== "reveal") break; // quiz ended (tie-breaker)
     await a.untilState(() => a.you && a.you.last);
@@ -481,7 +501,7 @@ test("Mk 2 live: drafts can be adjusted, lock-in, house bots play every type, re
     assert.ok(botResults.filter(r => r.value !== null).length >= botResults.length * 0.9, "house bots took part in " + Q.type);
     if (Q.type === "wheres_ball") assert.ok(rv.q.pins.length >= 27, "30-player pin reveal");
     if (Q.type === "put_in_order") assert.equal(rv.q.correctItems.length, 4);
-    if (rm.phase === "reveal") host.send({ t: "skip" });
+    await advanceAndSettle(host, rm, qi);
   }
   assert.ok(seenTypes.size >= 5, "mixed types seen: " + [...seenTypes]);
   for (const p of [a, host]) p.ws.close();
@@ -616,6 +636,17 @@ test("phone payloads carry every TV picture: picture-clue art, odd-one-out icons
   host.send({ t: "start" });
   const rm = [...server.__quizRooms.values()][0];
   const seen = { tv_picture: 0, wheres_ball: 0, odd_icons: 0 };
+  await phone.untilState(s => s.phase === "question" && s.q && s.q.index === 0);
+  // Deterministic coverage (2 Jan 2027, JS47): the random 30-question draw sometimes had no odd-one-out with icons
+  // (only 2 in the bank), so this check failed by chance. Make sure questions 1..3 carry the three picture types;
+  // question 0 is already on the phones and is left alone. The payload checks below are unchanged.
+  [
+    pack.questions.find(q => q.type === "tv_picture"),
+    pack.questions.find(q => q.type === "wheres_ball"),
+    pack.questions.find(q => q.type === "odd_one_out" && q.icons),
+  ].forEach((q, k) => {
+    if (!rm.questions.slice(1).some(x => x.id === q.id)) rm.questions[1 + k] = q;
+  });
   for (let qi = 0; qi < 30; qi++) {
     let st;
     try { st = await phone.untilState(s => s.phase === "question" && s.q && s.q.index === qi, 6000); } catch { break; }
@@ -635,7 +666,7 @@ test("phone payloads carry every TV picture: picture-clue art, odd-one-out icons
     else if (Q.type === "put_in_order") phone.send(answerFor(Q, true));
     else phone.send(answerFor(Q, true));
     await new Promise(r => setTimeout(r, 60));
-    if (rm.phase === "question" && rm.qIndex === qi) host.send({ t: "skip" });
+    await waitRevealHeld(rm, qi, 12000); // hold the reveal instead of a "skip" that can race past it
     let rv;
     try { rv = await phone.untilState(s => (s.phase === "reveal" && s.q && s.q.index === qi) || s.phase === "finished" || String(s.phase).startsWith("tiebreak"), 6000); } catch { break; }
     if (rv.phase !== "reveal") break;
@@ -647,7 +678,7 @@ test("phone payloads carry every TV picture: picture-clue art, odd-one-out icons
       seen.wheres_ball++;
     }
     if (seen.tv_picture && seen.wheres_ball && seen.odd_icons) break;
-    if (rm.phase === "reveal") host.send({ t: "skip" });
+    await advanceAndSettle(host, rm, qi);
   }
   assert.ok(seen.tv_picture >= 1, "saw a TV picture clue on the phone");
   assert.ok(seen.wheres_ball >= 1, "saw a Where's the Ball? reveal on the phone");
